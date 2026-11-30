@@ -9,5 +9,5 @@ picture="thumbnail.png"
 dependencies={
 	"Distant Stars"
 }
-supported_version="v4.*.*"
+supported_version="v4.6.*"
 remote_file_id="3643585757"
