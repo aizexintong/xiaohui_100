@@ -5,9 +5,9 @@ tags={
 	"Fixes"
 }
 name="小灰100%！"
-supported_version="v4.6.*"
-path="mod/xiaohui_100"
 picture="thumbnail.png"
 dependencies={
 	"Distant Stars"
 }
+supported_version="v4.*.*"
+remote_file_id="3643585757"
