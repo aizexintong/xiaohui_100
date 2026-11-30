@@ -11,4 +11,3 @@ picture="thumbnail.png"
 dependencies={
 	"Distant Stars"
 }
-remote_file_id="3643585757"
