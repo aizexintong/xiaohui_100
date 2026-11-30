@@ -2,7 +2,7 @@
 
 > **与银发守望者的永恒羁绊** —— 以 L-星团纳米实体「小灰 / 灰风」为核心的剧情向综合模组。
 
-[![Paradox](https://img.shields.io/badge/Stellaris-v4.5.*-blue)](https://www.paradoxinteractive.com/)
+[![Paradox](https://img.shields.io/badge/Stellaris-v4.6.*-blue)](https://www.paradoxinteractive.com/)
 [![DLC](https://img.shields.io/badge/DLC-Distant%20Stars-orange)](https://store.steampowered.com/app/724070/)
 [![Languages](https://img.shields.io/badge/Languages-9-green)]()
 [![License](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
@@ -34,7 +34,7 @@ L-星门的结局在游戏开局时就被随机锁定。原版中你辛辛苦苦
 
 本模组在**开局时直接锁定结果**，确保必定触发「宁静的星空」。不过她是否愿意加入你的帝国仍需看运气和读档 —— 灰风事件本身的触发概率不受影响。
 
-需要 **Distant Stars** DLC，支持 **v4.5.\*** 及全部 9 种游戏语言。
+需要 **Distant Stars** DLC，支持 **v4.6.\*** 及全部 9 种游戏语言。
 
 ---
 

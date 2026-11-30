@@ -5,7 +5,7 @@ tags={
 	"Fixes"
 }
 name="小灰100%！"
-supported_version="v4.5.*"
+supported_version="v4.6.*"
 path="mod/xiaohui_100"
 picture="thumbnail.png"
 dependencies={
