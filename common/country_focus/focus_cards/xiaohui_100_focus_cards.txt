@@ -83,6 +83,8 @@ xiaohui_focus_nanite_fleet = {
 					has_component = NANO_MISSILE_WEAPON_1
 					has_component = NANO_MISSILE_WEAPON_2
 					has_component = NANO_MISSILE_WEAPON_3
+					# 泰坦主炮（NANO_ENERGY_WEAPON_SET 槽位）同样计入纳米武器
+					has_component = NANO_TITAN_WEAPON_1
 				}
 			}
 		}

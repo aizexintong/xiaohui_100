@@ -695,17 +695,39 @@ building_nanite_jump_center = {
         country_nanites_produces_mult = 250.0
     }
     
+    # 【v6.9.0 修复：未安装 Astral Planes 时无法建造】
+    # astral_threads 是 Astral Planes DLC 的资源，未安装该 DLC 时资源根本不存在，
+    # 而 xiaohui_give_dlc_resources 也会跳过发放。
+    # 因此星界丝缕只在拥有该 DLC 时才是真实成本 / 维持费；
+    # 无 DLC 的玩家改为用纳米与能量承担，保证建筑始终可建。
+    # （potential 里加 owner = { host_has_dlc = ... } 会连建筑都不显示，不作为方案。）
     resources = {
         category = planet_buildings
+        # 有 Astral Planes：原成本
         cost = {
+            trigger = { owner = { host_has_dlc = "Astral Planes" } }
             minerals = 3000
             nanites = 200
             astral_threads = 50
         }
+        # 无 Astral Planes：星界丝缕折算为纳米
+        cost = {
+            trigger = { NOT = { owner = { host_has_dlc = "Astral Planes" } } }
+            minerals = 3000
+            nanites = 450
+        }
+        # 有 Astral Planes：原维持费
         upkeep = {
+            trigger = { owner = { host_has_dlc = "Astral Planes" } }
             energy = 50
             nanites = 10
             astral_threads = 5
+        }
+        # 无 Astral Planes：星界丝缕折算为能量
+        upkeep = {
+            trigger = { NOT = { owner = { host_has_dlc = "Astral Planes" } } }
+            energy = 70
+            nanites = 10
         }
     }
     

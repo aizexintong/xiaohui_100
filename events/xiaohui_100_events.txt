@@ -1229,7 +1229,23 @@ country_event = {
 	immediate = {
 		if = {
 			limit = { NOT = { has_country_flag = xiaohui_crisis_active } }
+			# 【v6.9.0 修复：登神模式不再走旧存档分支】
+			# 登神模式（xiaohui_mode = 2）下 100.19 不会启动天灾链，100.5 永远不会出现，
+			# 因此 xiaohui_crisis_resolved 永远不会被写入 —— 这属于正常设计而非旧存档。
+			# 旧写法会让新档走进"旧存档兼容"分支并记录 xiaohui_100_log_legacy。
+			# 现在为登神模式单列一条明确计时分支：与危机结算后的等待时长一致。
 			if = {
+				limit = {
+					is_variable_set = xiaohui_mode
+					check_variable = { which = xiaohui_mode value = 2 }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = xiaohui_awakening_wait } }
+					set_timed_country_flag = { flag = xiaohui_awakening_wait days = 180 }
+					log = xiaohui_100_log_godhood_wait
+				}
+			}
+			else_if = {
 				limit = { NOT = { has_country_flag = xiaohui_crisis_resolved } }
 				# 旧存档兼容：危机在上一个版本中已经结束，无从得知具体时间，
 				# 这里补记结算并给予一段短暂等待，随后触发最终觉醒
@@ -1371,9 +1387,14 @@ country_event = {
 		has_country_flag = xiaohui_lgate_processed
 		xiaohui_has_gray = yes
 		NOT = { has_country_flag = xiaohui_memory_chain_started }
+		# 【v6.9.0 修复：跨月边界重复触发】
+		# 100.4 要 30 天后才写入 xiaohui_memory_chain_started，这期间本事件每月都会再次命中：
+		# 羁绊会被重复累加，还会排出多份 100.4。这里用排程标记把它锁成"只排一次"。
+		NOT = { has_country_flag = xiaohui_memory_chain_scheduled }
 	}
 
 	immediate = {
+		set_country_flag = xiaohui_memory_chain_scheduled
 		xiaohui_add_bond = { AMOUNT = 3 }
 		country_event = { id = xiaohui_100.4 days = 30 }
 	}
