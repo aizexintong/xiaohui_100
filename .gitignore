@@ -22,6 +22,9 @@ venv/
 *.orig
 source/tools/texconv.exe
 
+# ---- 审核包（可用 source/tools/make_review_pack.py 重新生成）----
+REVIEW_PACK.md
+
 # ---- 游戏运行时 ----
 *.log
 error.log

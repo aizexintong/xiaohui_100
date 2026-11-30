@@ -46,9 +46,9 @@ cd xiaohui_100
 |------|-----------|--------|------|
 | `xiaohui_100_events.txt` | `xiaohui_100` | 54 | 主事件链（编号 0..122） |
 | `xiaohui_100_portrait.txt` | `xiaohui_gray_portrait` | 5 | 立绘/肖像相关 |
-| `!!!xiaohui_gray_transmission_override.txt` | `graygoo` | 6 | 覆盖原版灰风事件 |
+| `a_xiaohui_gray_override.txt` | `graygoo` | 6 | 覆盖原版灰风事件 |
 
-> **`!!!` 前缀是有意为之** —— Clausewitz 引擎按文件名排序加载，`!!!` 确保本文件最后加载以覆盖原版同名事件。**不要改名。**
+> **`a_` 前缀是有意为之** —— Stellaris 的 `events/` 目录是 First-In-Only-Serve（先读到的生效）。原版 `gray_goo_events.txt` 以 `g` 开头，本文件以 `a_`（0x61 < 0x67）开头可确保先被读取从而覆盖原版。**不要改成 g 及之后的字母。**
 
 ### 资源 `gfx/` + `interface/`
 
@@ -78,7 +78,7 @@ cd xiaohui_100
 ### 修改原版的方式
 
 不直接改原版文件，而是：
-- 用 `!!!` 前缀文件覆盖原版**事件**
+- 用排序在前的文件（如 `a_` 前缀）覆盖原版**事件**
 - 用 `interface/xiaohui_100_vanilla_gray_pictures.gfx` 重新定义原版 `GFX_evt_gray_goo` 等**精灵**
 
 这样能最大限度减少与其他模组的冲突。
@@ -90,7 +90,7 @@ cd xiaohui_100
 | 游戏内显示 `xiaohui_100.1.t` 之类原始键名 | 某语言文件缺该 key，或编码不是 UTF-8 BOM |
 | 图片不显示 | `interface/*.gfx` 里没声明 sprite，或路径大小写不符 |
 | 改动没生效 | 正在运行的存档已缓存事件状态，需新开一局验证 |
-| 改了原版事件但没覆盖 | 文件名 `!!!` 前缀被去掉，导致加载顺序靠前被原版覆盖 |
+| 改了原版事件但没覆盖 | 覆盖文件排序在原版之后（events 目录是先读先用），被原版抢先 |
 
 ## 自检命令
 

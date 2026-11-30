@@ -4,11 +4,13 @@
 #  为什么需要这个独立文件（而不是放进 events/xiaohui_100_portrait.txt）：
 #    Stellaris 的 /events 目录是 **First-In-Only-Serve**（先读到的事件 id 生效），
 #    其它所有目录才是 Last-In-Only-Serve。要覆盖一个原版事件而不整体替换原版文件，
-#    覆盖文件的文件名就必须在 UTF-8 排序上排在原版文件【前面】
-#    （社区惯例即给文件名加感叹号前缀，例如 !!vanilla_override_event.txt）。
-#    原版定义在 events/gray_goo_events.txt（"g" 开头）；
-#    events/xiaohui_100_portrait.txt（"x" 开头）排在其后，写在里面会被原版定义盖掉、形同虚设。
-#    本文件名以 "!!!" 开头（0x21 < 'g'），因此一定会被先读到、覆盖生效。
+#    覆盖文件的文件名就必须在排序上排在原版文件【前面】。
+#    原版定义在 events/gray_goo_events.txt（"g" 开头，0x67）；
+#    events/xiaohui_100_portrait.txt（"x" 开头，0x78）排在其后，写在里面会被原版定义盖掉、形同虚设。
+#    本文件名以 "a_" 开头（'a' = 0x61 < 'g' = 0x67），因此一定会被先读到、覆盖生效。
+#
+#    ⚠ 命名约束：本文件必须保持在字母序上排在 gray_goo_events.txt 之前。
+#      若将来改名，请勿使用 g 及之后的字母开头，否则覆盖会静默失效。
 #
 #  为什么要覆盖这 6 个事件：
 #    graygoo.401 ~ 406 就是「信号传输接入（TRANSMISSION）」对话窗口（标题 TRANSMISSION，
