@@ -1,0 +1,47 @@
+# ==========================================
+# 小灰100% - 自定义国家类型：纳米叛军
+# 用途：纳米危机 / 纳米入侵事件中生成的"真正会打过来的敌人"。
+# 说明：以原版 gray_goo（灰蛊风暴）危机国家为蓝本，但去掉了
+#       mid_game_crisis = yes，避免占用原版"中期危机"名额、干扰可汗等事件。
+#       faction = { hostile = yes } + 狂暴军事 AI 让它主动攻击玩家、
+#       摧毁恒星基地、跨星系追击，而不是停在原地。
+# ==========================================
+
+xiaohui_raiders = {
+	attack_unarmed_orbital_stations = yes
+	destroys_starbases = yes
+	show_in_contacts_list = no
+	share_survey_data = no
+	custom_diplomacy = no
+	enforces_borders = no
+	needs_survey = no
+	has_complete_sensor = yes
+	can_have_their_comms_shared = yes
+	government = no
+	observable = no
+
+	ai = {
+		enabled = yes
+		modules = {
+			berserk_military_minister_module
+		}
+	}
+
+	faction = {
+		hostile = yes
+		needs_border_access = no
+		generate_borders = yes
+		needs_colony = no
+	}
+
+	modules = {
+		exclusive_diplomacy_module = {
+			contact_rule = on_action_only
+		} # 不允许外交，但需要该模块来建立关系
+		tiered_technology_module = {
+			tier = 3
+			rare = no
+		}
+		standard_event_module = {}
+	}
+}

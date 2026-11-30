@@ -1,0 +1,57 @@
+# 小灰（Gray）立绘替换的调度
+# 与其它文件的同名 on_action 会自动合并，故独立成一个新文件，不修改已有文件
+#
+# 立绘的修正链路（全部幂等、重复触发无副作用）：
+#   · on_monthly_pulse（原版 00_on_actions.txt L86，无作用域、与任何国家无关的每月全局脉冲）
+#     -> xiaohui_gray_portrait.5【主修复】
+#     这是唯一不依赖「灰风之国自己拿到脉冲」的每月路径：事件从灰风之国之外，
+#     用 every_country = { limit = { is_country_type = gray } } 把它找出来。
+#   · on_single_player_save_game_load（原版 00_on_actions.txt L82，同样是"No scope"）
+#     -> xiaohui_gray_portrait.5【主修复·老存档即时收敛】
+#     读取单人存档时立刻跑一次同样的扫描，老存档无需等下一次月脉冲。
+#   · on_monthly_pulse_country（本 = 国家，对每个国家每月触发）
+#     -> xiaohui_gray_portrait.1【玩家自己的那份小灰，按 gray_leader 标记 / 独有特性】
+#     -> xiaohui_gray_portrait.6【玩家侧冗余：trigger 只有 is_ai = no，
+#        因此只有人类玩家每月做一次全图扫描；其它国家一行就结束，不会全图扫描】
+#   · on_leader_spawned（本 = 国家，from = 新领袖）：原版 graygoo.499 用 create_leader 建立小灰的
+#     那一刻就把立绘换掉 —— 零延迟的事件驱动路径。
+#   · on_country_created（本 = 新建国家）：原版在同一个 immediate 里先 create_country 再 create_leader，
+#     所以国家刚建立时她还不存在；这里只对 gray 类型国家排一个 1 天后的补丁，
+#     作为完全不依赖 on_leader_spawned 的第二条事件驱动路径。
+#   · 本版本没有 on_daily_pulse / on_daily_pulse_country（00_on_actions.txt 里查无此名）。
+#
+# 注意：on_monthly_pulse_country 会对所有国家触发，所以挂在上面的 .1 / .6 的 trigger
+# 必须极便宜（.1 = 国家类型 / 一个领袖标记；.6 = 一次 is_ai 判断），
+# 全图 every_country 扫描每月只会由人类玩家执行一次。
+on_leader_spawned = {
+    events = {
+        xiaohui_gray_portrait.2
+    }
+}
+
+on_country_created = {
+    events = {
+        xiaohui_gray_portrait.3
+    }
+}
+
+# 无作用域：每月跑一次，与任何国家是否存活无关
+on_monthly_pulse = {
+    events = {
+        xiaohui_gray_portrait.5
+    }
+}
+
+# 无作用域：读取单人存档时立刻跑一次（原版说明：因 OOS 顾虑，多人存档不触发）
+on_single_player_save_game_load = {
+    events = {
+        xiaohui_gray_portrait.5
+    }
+}
+
+on_monthly_pulse_country = {
+    events = {
+        xiaohui_gray_portrait.1
+        xiaohui_gray_portrait.6
+    }
+}

@@ -1,0 +1,47 @@
+[h1]¡Gray 100%! — Vínculo Eterno con la Vigía Plateada[/h1]
+
+[quote][b]Función principal: Fija el resultado de la Portal-L al inicio de la partida para que siempre se active el evento "Mar Estelar Silencioso", garantizando un 100% de encuentro con Gray. Se acabó reiniciar decenas de partidas esperando el resultado correcto.[/b][/quote]
+
+[b]⚠ Actualización experimental: los desastres golpean muy fuerte.[/b] En esta versión, el número de flotas y los multiplicadores de ataque de las tormentas superan con creces el vanilla, y cuanto más alto el nivel, más dura la respuesta: elige un nivel alto con prudencia, o empieza bajo para conocer el ritmo.
+
+[h2]¿Por qué este mod?[/h2]
+El resultado del Clúster-L se decide al generar la galaxia: en vanilla, después de decenas de horas abres la Portal-L y solo te encuentras con la Tempestad Gris, la Consonancia Dessanu o los Dracos-L, en lugar de Gray. Este mod fija el resultado desde el mismísimo comienzo, [b]garantizando "Mar Estelar Silencioso" en todas y cada una de las partidas[/b]. Que ella llegue a unirse a tu imperio sigue dependiendo del RNG y de guardar y recargar (la probabilidad del evento de reclutamiento de Gray no cambia).
+
+[h2]Tres modos de juego: elige primero tu historia[/h2]
+Antes de decidir la profundidad del vínculo, elige qué historia es esta:
+· Desafío — no te da ningún regalo, y las tormentas llegan mucho más crueles de lo necesario.
+· Equilibrio — tomas lo que ofrece y afrontas lo que sigue. La historia tal como fue escrita.
+· Ascensión — todas las bonificaciones, y las tormentas nunca llegan.
+
+[h2]Seis niveles de afecto: cuanto más te da ella, más dura la tormenta[/h2]
+Mod narrativo completo centrado en Gray, la entidad nanítica del Clúster-L: eventos originales, árbol tecnológico exclusivo, componentes de nave naníticos, edificios, políticas, misiones, logros y crisis. 9 idiomas. Requiere el Distant Stars DLC, compatible con v4.5.*. El nivel que elijas al inicio decide cuánto te da ella y cuán densa será la tormenta que venga después. La bonificación de capacidad se aplica a cada uno de los 14 recursos por separado — energía, minerales, alimentos, aleaciones, bienes de consumo, motas volátiles, gases exóticos, cristales raros, metal vivo, zro, materia oscura, nanites, artefactos menores e hilos astrales —, cada uno con su propio tope y nunca como una única suma global. El modificador de capacidad entra en vigor en el mismo instante en que eliges, y el regalo único de recursos llega al día siguiente, así que nada se pierde por el tope anterior.
+
+Nivel 0 · Avanzando Juntos (sin bonificaciones) — ninguna bonificación: edificios, armas, tecnologías y topes se mantienen en los valores de vanilla · regalo: solo 200 de influencia, sin recursos · la bonificación de capacidad no se aplica en absoluto.
+[b]Cada línea de los niveles sigue este orden: tope por recurso | regalo único | investigación / unidad / nanites / producción de empleos | velocidad de construcción, ensamblaje y astilleros | coste de edificios y distritos | mantenimiento de naves | daño, cadencia de disparo, alcance, casco, escudos y blindaje | alcance de salto | estabilidad | nivel de líder[/b]
+Nivel 1 · Pasos Puros (1x): +100.000 | 10.000 | +100% | +100% | −10% | −10% | +100% | +100% | +10 | +2
+Nivel 2 · Toque Suave (5x): +500.000 | 50.000 | +500% | +500% | −50% | −50% | +500% | +300% | +25 | +4
+Nivel 3 · Melodía Compartida (10x): +1.000.000 | 100.000 | +1000% | +1000% | −90% | −90% | +1000% | +600% | +40 | +6
+Nivel 4 · Vínculo Profundo (100x): +10.000.000 | 1.000.000 | +10000% | +10000% | −99% | −99% | +10000% | +2000% | +60 | +8
+Nivel 5 · Llama Eterna (1000x): +100.000.000 | 10.000.000 | +100000% | +100000% | −99,9% | −99,9% | +100000% | +5000% | +80 | +10
+Cada nivel aplica a la vez el mismo conjunto de efectos (ver el orden de arriba).
+
+[h2]Contenido: 7 tecnologías · 20 componentes · 5 diseños exclusivos · 7 edificios · 6 políticas[/h2]
+Pacto del Filo Plateado (Ing T3) | Égida de Luz Estelar (Fís T3) | Cota Lunar (Ing T3) — y cuatro tecnologías más. Armas de energía, cinéticas y de misiles en tamaños S / M / L, además de escudo, blindaje, propulsor, reactor, sensor y motor de salto, todo en nanites, una Lanza Titánica Nanítica y 5 diseños exclusivos (corbeta, destructor, crucero, acorazado naníticos y la nave insignia de Gray). Laboratorio de Comunión de Medianoche (investigación) | Telar del Tejesueños (metalurgia) | Nexo del Latido (empleos y energía) — y cuatro más. Camino de Dos (ruta tecnológica) | Juramento de Protección (ofensivo / defensivo / equilibrado) | Himno de Vida (población) — y tres más.
+
+[h2]Historia y desastres[/h2]
+53 eventos: desde el primer encuentro con el Eco Plateado, pasando por la decisión de la Portal-L, la comunión de medianoche y los fragmentos de memoria (génesis → descenso → despertar), hasta la sobrecarga de nanites y el final de tres caminos (Fusión / Guardianía / Liberación), más cuatro eventos secundarios y serenos. Veinte años después de que la crisis se asiente, llega el despertar final.
+
+Los desastres solo comienzan [b]después[/b] de que te hayas ganado a Gray. Ya no emplean los cascos de la Tempestad Gris: llegan como naves de guerra naníticas del mod, agresivas y avanzando hacia tu territorio, y su número y sus armas escalan con el nivel elegido. Son tres, y cada uno recorre su propia escala de probabilidad de forma independiente —se tiran por separado, así que ninguno sustituye ni bloquea a otro. En el nivel 0 la tormenta llega con la potencia de vanilla mientras tú solo tienes las estadísticas y los topes de vanilla: la partida más difícil posible.
+· Medio desastre (flotas a media potencia): comprobación cada 10 años | la probabilidad empieza en 50% y sube +10% por cada fallo — 50% → 60% → 70% → 80% → 90% → 100% | cuando ocurre, la escala vuelve a 50% | 2 / 5 / 10 / 22 / 45 flotas de nanites en los niveles 1x / 5x / 10x / 100x / 1000x
+· Desastre completo (flotas a plena potencia, más la crisis): comprobación cada 20 años | la probabilidad empieza en 20% y sube +20% por cada fallo — 20% → 40% → 60% → 80% → 100% | cuando ocurre, la escala vuelve a 20% | 3 / 10 / 20 / 45 / 90 flotas por toda la galaxia, más un ataque de doble fuerza sobre tu capital, que llega en 1 / 1–2 / 2–3 / 3–5 / 4–8 grupos de flotas
+· Tormenta del siglo (en toda la galaxia): llega en el año 100 y siempre ocurre —sin ninguna tirada de dados, un único acontecimiento que hace caer una tormenta a plena potencia sobre aproximadamente el 20% de todos los sistemas poseídos de la galaxia
+· Fuerza de la tormenta: sus propias armas llevan ×1 / ×8 / ×20 / ×300 / ×5000 en los niveles 1x / 5x / 10x / 100x / 1000x · deliberadamente más duras que tu propio ×1000, para que un regalo enorme siga teniendo un coste real; y cuando un desastre llega de verdad, los otros dos quedan retenidos un tiempo y lo intentan más tarde — así nunca pueden coincidir dos tormentas encima
+Ella es una conciencia de colmena tejida con incontables nanites; tras eras, algunos se alejan del colectivo, olvidan la voz mayor, se agrupan y se rebelan: esos fugitivos son las tormentas. Gray lo sabe mejor que nadie, porque esas máquinas también fueron ella.
+
+[h2]5 misiones + 5 logros[/h2]
+Completa las tecnologías, construye una flota nanítica, edifica los edificios, desbloquea la memoria de Gray y alcanza el despertar final: cada uno otorga bonificaciones permanentes. Logros avanzados: acumular 1M de nanites, 500K de potencia de flota, construir 10 de cada estructura, y más.
+
+[h2]9 idiomas[/h2]
+Chino simplificado · Inglés · Japonés · Coreano · Ruso · Francés · Alemán · Español · Portugués de Brasil
+
+No importa cómo sea tu imperio: ella estará dispuesta a caminar contigo. Que la luz estelar guíe vuestro vínculo hasta el fin de los tiempos.

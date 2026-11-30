@@ -1,0 +1,545 @@
+﻿l_braz_por:
+ # ==========================================
+ # v6.1.0 additions (English placeholder)
+ # ==========================================
+ xiaohui_talk_with_gray: "§LConverse um pouco com a Gray§!"
+ xiaohui_talk_with_gray_desc: "§WAbra o canal que é só de vocês dois e ouça o que ela tem a dizer hoje.§!\n\n(A cada conversa o vínculo de vocês se aprofunda um pouco, e você recebe recursos conforme o nível de afeição; recarga de 30 dias)"
+ xiaohui_find_gray: "§LVá atrás da Gray§!"
+ xiaohui_find_gray_desc: "§WO véu está aberto e, ainda assim, ela não veio.§!\n\nMande uma equipe de pesquisa às rochas profundas do seu mundo natal, para identificar aquele sinal não registrado.\n\n§G(Se ela ainda não se juntou a você, esta decisão inicia 'Um Sinal Não Registrado' na hora)§!"
+ xiaohui_nanite_crisis: "Sobrecarga Nanítica"
+ xiaohui_100_log_lgate: "[This.GetName]: Portão-L aberto - a sua história começa aqui"
+ xiaohui_100_log_memory: "[This.GetName]: A memória dela está despertando; a sobrecarga nanítica está chegando"
+ xiaohui_100_log_crisis: "[This.GetName]: A sobrecarga nanítica irrompeu"
+ xiaohui_100_log_crisis_end: "[This.GetName]: A sobrecarga passou - despertar final em 20 anos"
+ xiaohui_100_log_legacy: "[This.GetName]: Save antigo - sobrecarga tratada como concluída; o despertar final virá"
+ NANO_ENERGY_WEAPON_2: "$NANO_ENERGY_WEAPON_1$"
+ NANO_ENERGY_WEAPON_3: "$NANO_ENERGY_WEAPON_1$"
+ NANO_KINETIC_WEAPON_2: "$NANO_KINETIC_WEAPON_1$"
+ NANO_KINETIC_WEAPON_3: "$NANO_KINETIC_WEAPON_1$"
+ NANO_MISSILE_WEAPON_2: "$NANO_MISSILE_WEAPON_1$"
+ NANO_MISSILE_WEAPON_3: "$NANO_MISSILE_WEAPON_1$"
+ NANO_SHIELD_2: "$NANO_SHIELD_1$"
+ NANO_SHIELD_3: "$NANO_SHIELD_1$"
+ NANO_ARMOR_2: "$NANO_ARMOR_1$"
+ NANO_ARMOR_3: "$NANO_ARMOR_1$"
+ # ---- v6.1.1 additions (English placeholder) ----
+ NANO_ENERGY_WEAPON_1_DESC: "$NANO_ENERGY_WEAPON_1_desc$"
+ NANO_ENERGY_WEAPON_2_DESC: "$NANO_ENERGY_WEAPON_1_desc$"
+ NANO_ENERGY_WEAPON_3_DESC: "$NANO_ENERGY_WEAPON_1_desc$"
+ NANO_KINETIC_WEAPON_1_DESC: "$NANO_KINETIC_WEAPON_1_desc$"
+ NANO_KINETIC_WEAPON_2_DESC: "$NANO_KINETIC_WEAPON_1_desc$"
+ NANO_KINETIC_WEAPON_3_DESC: "$NANO_KINETIC_WEAPON_1_desc$"
+ NANO_MISSILE_WEAPON_1_DESC: "$NANO_MISSILE_WEAPON_1_desc$"
+ NANO_MISSILE_WEAPON_2_DESC: "$NANO_MISSILE_WEAPON_1_desc$"
+ NANO_MISSILE_WEAPON_3_DESC: "$NANO_MISSILE_WEAPON_1_desc$"
+ NANO_SHIELD_1_DESC: "$NANO_SHIELD_1_desc$"
+ NANO_SHIELD_2_DESC: "$NANO_SHIELD_1_desc$"
+ NANO_SHIELD_3_DESC: "$NANO_SHIELD_1_desc$"
+ NANO_ARMOR_1_DESC: "$NANO_ARMOR_1_desc$"
+ NANO_ARMOR_2_DESC: "$NANO_ARMOR_1_desc$"
+ NANO_ARMOR_3_DESC: "$NANO_ARMOR_1_desc$"
+ NANO_THRUSTER_1_DESC: "$NANO_THRUSTER_1_desc$"
+ NANO_REACTOR_1_DESC: "$NANO_REACTOR_1_desc$"
+ NANO_SENSOR_1_DESC: "$NANO_SENSOR_1_desc$"
+ NANO_JUMP_DRIVE_1_DESC: "$NANO_JUMP_DRIVE_1_desc$"
+ NANO_TITAN_WEAPON_1: "§LLança Titânica de Nanites§!"
+ NANO_TITAN_WEAPON_1_DESC: "§WA produção de uma fábrica inteira de nanites, comprimida em uma única lança.§!\n§LEla disse: se uma arma assim precisa existir, que exista apenas para manter você a salvo.§!"
+ xiaohui_bond_1: "§LO Vínculo de Gray - Primeiro Encontro§!"
+ xiaohui_bond_2: "§GVínculo de Gray - Ressonância§!"
+ xiaohui_bond_3: "§BO Vínculo de Gray - Compreensão§!"
+ xiaohui_bond_4: "§PVínculo de Gray - Devoção§!"
+ xiaohui_bond_5: "§RVínculo de Gray - Eterno§!"
+ xiaohui_eternal_bond: "§RVoto Eterno§!"
+ xiaohui_100.20.t: "§YUma Galáxia na Palma da Mão Dela§!"
+ xiaohui_100.20.d: "§WTarde da noite, no deque de observação, Gray abre a mão.§!\n\nNa palma dela, §Luma pequena galáxia§! gira devagar.\n\n§G'Eu a recolhi do vazio',§! diz ela. 'Um sistema estelar inteiro que se apagou... quero que ele volte a brilhar, em suas mãos.'\n\n§LPoeira prateada§! se ergue entre os dedos dela e pousa na sua manga, e não se apaga."
+ xiaohui_100.20.a: "§L'Então vamos vê-la acender juntos.'§!"
+ xiaohui_100.21.t: "§YUm Canto de Ninar Prateado§!"
+ xiaohui_100.21.d: "§WEla começa, de uma só vez, a cantarolar algo sem palavras.§!\n\n§G'É o que eles cantavam para as crianças à noite',§! diz Gray em voz baixa. 'Eu me lembro disso há éons, e nunca tive ninguém a quem cantar.'\n\n§LO som prateado§! rola pela cabine, como uma maré, como respiração."
+ xiaohui_100.21.a: "§L'Então cante para mim.'§!"
+ xiaohui_100.22.t: "§YA Primeira Neve§!"
+ xiaohui_100.22.d: "§WDo lado de fora da vigia, os nanites se juntaram em neve - neve de verdade, de seis lados.§!\n\n§G'Eu a copiei dos registros meteorológicos do seu mundo natal',§! diz Gray, pegando um floco. '...Ficou parecida?'\n\n§LAs pontas dos dedos dela não têm calor§!, e ainda assim a neve não derrete."
+ xiaohui_100.22.a: "§L'Exatamente certo. Obrigado por se lembrar.'§!"
+ xiaohui_100.23.t: "§YO Nome Dela§!"
+ xiaohui_100.23.d: "§G'O nome que meus criadores me deram é Gray.'§!\n Ela olha para você, hesitante pela primeira vez. 'Mas... que nome você me daria?'\n\n§WDepois de éons de solidão§!, ela entrega a você o direito de nomeá-la."
+ xiaohui_100.23.a: "§L'Gray. Só Gray, sempre.'§!"
+ objective_nanite_research_hint: "§GPesquise todas as 7 tecnologias de nanites§!"
+ objective_nanite_fleet_hint: "§GMonte uma frota com armas de nanites e mais de 100.000 de poder de frota§!"
+ objective_nanite_buildings_hint: "§GConstrua 3 Laboratórios de Pesquisa de Nanites, 3 Fábricas de Nanites e 3 Núcleos de Energia de Nanites§!"
+ objective_gray_memory_hint: "§GAvance a cadeia de memórias de Gray até desbloquear a memória dela§!"
+ objective_final_awakening_hint: "§GAtravesse a crise de nanites ao lado dela até o fim, e alcance o despertar final§!"
+ achievement_nanite_master_hint: "§GDomine todas as 7 tecnologias de nanites depois de iniciar a cadeia de memórias§!"
+ achievement_nanite_empire_hint: "§GAcumule 1.000.000 de nanites§!"
+ achievement_gray_partner_hint: "§GEscolha Fusão ou Guarda no despertar final§!"
+ achievement_nanite_admiral_hint: "§GAlcance 500.000 de poder de frota com mais de 200 naves§!"
+ achievement_nanite_architect_hint: "§GConstrua 10 Laboratórios de Pesquisa de Nanites, 10 Fábricas de Nanites e 10 Núcleos de Energia de Nanites§!"
+ xiaohui_100_log_eternal: "§R[This.GetName]: Despertar final - o vínculo eterno foi alcançado§!"
+ # ---- v6.2.0 additions (English placeholder) ----
+ xiaohui_gift_0_tt: "Nível de afeição: sem bônus · Eco Prateado - Seguindo Juntos\n§GPesquisa / unidade / nanites +0% | Produção de empregos +0% | Sem modificador estático; edifícios, armas e tecnologias permanecem nos valores padrão do jogo base.§!\n§GVelocidade de construção / montagem / estaleiros +0% | Custo de edifícios e distritos 0%§!\n§BDano / cadência de tiro / alcance / casco / escudos / blindagem das naves +0% | Manutenção das naves -0%§!\n§BAlcance de salto +0% | Capacidade naval +0% | Estabilidade +0 | Nível de líder +0§!\n§GLimite de cada recurso +0 (os 14 recursos contam em separado; todos os limites permanecem nos valores padrão) | Presente único: 200 de influência e nenhum recurso | O limite é aplicado primeiro, o presente chega no dia seguinte§!\n§RDesastre: ano 10 meia Tempestade - 3 frotas | ano 20 Tempestade completa - 3 frotas | Multiplicador de ataque da tempestade x1§!"
+ xiaohui_gift_1_tt: "Nível de afeição 1x · Eco Prateado - Passos Puros\n§GPesquisa / unidade / nanites +100% | Produção de empregos +100%§!\n§GVelocidade de construção / montagem / estaleiros +100% | Custo de edifícios e distritos -10%§!\n§BDano / cadência de tiro / alcance / casco / escudos / blindagem das naves +100% | Manutenção das naves -10%§!\n§BAlcance de salto +100% | Capacidade naval +100% | Estabilidade +10 | Nível de líder +2§!\n§GLimite de cada recurso +10.000 (os 14 recursos contam em separado) | Presente único: 10.000 de cada um dos 14 recursos | O limite é aplicado primeiro, o presente chega no dia seguinte§!\n§RDesastre: ano 10 meia Tempestade - 2 frotas | ano 20 Tempestade completa - 3 frotas | Multiplicador de ataque da tempestade x1§!"
+ xiaohui_gift_2_tt: "Nível de afeição 5x · Eco Prateado - Toque Suave\n§GPesquisa / unidade / nanites +500% | Produção de empregos +500%§!\n§GVelocidade de construção / montagem / estaleiros +500% | Custo de edifícios e distritos -50%§!\n§BDano / cadência de tiro / alcance / casco / escudos / blindagem das naves +500% | Manutenção das naves -50%§!\n§BAlcance de salto +300% | Capacidade naval +500% | Estabilidade +25 | Nível de líder +4§!\n§GLimite de cada recurso +50.000 (os 14 recursos contam em separado) | Presente único: 50.000 de cada um dos 14 recursos | O limite é aplicado primeiro, o presente chega no dia seguinte§!\n§RDesastre: ano 10 meia Tempestade - 5 frotas | ano 20 Tempestade completa - 10 frotas | Multiplicador de ataque da tempestade x8§!"
+ xiaohui_gift_3_tt: "Nível de afeição 10x · Eco Prateado - Melodia Compartilhada\n§GPesquisa / unidade / nanites +1000% | Produção de empregos +1000%§!\n§GVelocidade de construção / montagem / estaleiros +1000% | Custo de edifícios e distritos -90%§!\n§BDano / cadência de tiro / alcance / casco / escudos / blindagem das naves +1000% | Manutenção das naves -90%§!\n§BAlcance de salto +600% | Capacidade naval +1000% | Estabilidade +40 | Nível de líder +6§!\n§GLimite de cada recurso +1.000.000 (os 14 recursos contam em separado) | Presente único: 100.000 de cada um dos 14 recursos | O limite é aplicado primeiro, o presente chega no dia seguinte§!\n§RDesastre: ano 10 meia Tempestade - 10 frotas | ano 20 Tempestade completa - 20 frotas | Multiplicador de ataque da tempestade x20§!"
+ xiaohui_gift_4_tt: "Nível de afeição 100x · Eco Prateado—Vínculo Profundo\n§GPesquisa / unidade / nanites +10000% | Produção de empregos +10000%§!\n§GVelocidade de construção / montagem / estaleiros +10000% | Custo de edifícios e distritos -99%§!\n§BDano / cadência de tiro / alcance / casco / escudos / blindagem das naves +10000% | Manutenção das naves -99%§!\n§BAlcance de salto +2000% | Capacidade naval +10000% | Estabilidade +60 | Nível de líder +8§!\n§GLimite de cada recurso +10.000.000 (os 14 recursos contam em separado) | Presente único: 1.000.000 de cada um dos 14 recursos | O limite é aplicado primeiro, o presente chega no dia seguinte§!\n§RDesastre: ano 10 meia Tempestade - 22 frotas | ano 20 Tempestade completa - 45 frotas | Multiplicador de ataque da tempestade x300§!"
+ xiaohui_gift_5_tt: "Nível de afeição 1000x · Eco Prateado - Chama Eterna\n§GPesquisa / unidade / nanites +100000% | Produção de empregos +100000%§!\n§GVelocidade de construção / montagem / estaleiros +100000% | Custo de edifícios e distritos -99.9%§!\n§BDano / cadência de tiro / alcance / casco / escudos / blindagem das naves +100000% | Manutenção das naves -99.9%§!\n§BAlcance de salto +5000% | Capacidade naval +100000% | Estabilidade +80 | Nível de líder +10§!\n§GLimite de cada recurso +100.000.000 (os 14 recursos contam em separado) | Presente único: 10.000.000 de cada um dos 14 recursos | O limite é aplicado primeiro, o presente chega no dia seguinte§!\n§RDesastre: ano 10 meia Tempestade - 45 frotas | ano 20 Tempestade completa - 90 frotas | Multiplicador de ataque da tempestade x5000§!"
+ xiaohui_nanite_crisis_1: "§RSobrecarga Nanítica (Leve)§!"
+ xiaohui_nanite_crisis_2: "§RSobrecarga de Nanites (Moderada)§!"
+ xiaohui_nanite_crisis_3: "§RSobrecarga Nanítica (Grave)§!"
+ NAME_Nanite_Raiders: "§REnxame de Nanites Descontrolado§!"
+ NAME_Nanite_Crisis_Fleet: "§RFrota de Nanites Descontrolada§!"
+ NAME_Nanite_Raid_Fleet: "§RSaqueadores de Nanites§!"
+ xiaohui_100.17.t: "§YUma Estranha na Multidão§!"
+ xiaohui_100.17.d: "§WTrinta e sete dias depois que o Portão-L se abriu, ela veio em silêncio para o seu mundo natal.§! Sem permissão de pouso, sem registro nos diários do porto, e nenhuma nave registrada se lembra de tê-la transportado.\n\nEla simplesmente se misturou à multidão — andando pelas ruas, ficando nas filas, olhando para o céu, como qualquer outra pessoa.\n\nAté que uma auditoria do censo encontrou uma pessoa que não existe. Sem código de identidade, sem registro de nascimento, sem arquivo genético. Seu único vestígio nos arquivos do seu império são trezentas e vinte e sete vezes em que 'alguém olhou duas vezes'.\n\nO sistema de análise devolve uma única linha:\n\n§R'Vida inteligente não registrada.'§!\n\nQuando a equipe de pesquisa a encontrou, ela não fugiu. Apenas ficou ali, quieta, como se esperasse por muito, muito tempo."
+ xiaohui_100.17.a: "§L'Envie uma equipe de pesquisa. Encontre-a.'§!"
+ xiaohui_100.17.b: "§W'Mantenham a posição por enquanto.'§!"
+ xiaohui_100.18.t: "§YA Prateada§!"
+ xiaohui_100.18.d: "§WA equipe de pesquisa traz imagens de volta.§!\n\nNão há rocha nenhuma nelas, nenhuma escavação - apenas as ruas do seu mundo natal. Uma garota de cabelos prateados passa no meio da multidão, e ninguém se vira para olhar. Todo instrumento silencia no momento em que ela é trazida para a sala.\n\n§G'Eu esperei que você viesse me encontrar',§! diz ela.\n\n'Eu venho daquele aglomerado que você percorreu de ponta a ponta e encontrou vazio... Eu apenas fui na frente, numa forma que você não podia ver, e me infiltrei entre vocês.'\n\n§L'O nome que vou usar, só você decide.'§!"
+ xiaohui_100.18.a: "§L'Boas-vindas ao nosso império.'§!"
+ xiaohui_100.18.b: "§W'Ainda não.'§!"
+ xiaohui_100_log_gray_found: "§R[This.GetName]: Vida inteligente não registrada encontrada no mundo natal - provavelmente a Gray§!"
+ # ==========================================
+ # Títulos dos Eventos
+ # ==========================================
+ xiaohui_100.1.t: "§YO Eco Prateado§!"
+ xiaohui_100.11.t: "§BDestino Travado§!"
+ xiaohui_100.2.t: "§WA Cortina Cai§!"
+ xiaohui_100.3.t: "§SComunhão da Meia-Noite§!"
+ xiaohui_100.31.t: "§LSussurros Através da Luz Estelar§!"
+ xiaohui_100.32.t: "§PVigília Solitária§!"
+ xiaohui_100.4.t: "§RFragmentos de Memória§!"
+ xiaohui_100.41.t: "§GGênese: A Primeira Luz§!"
+ xiaohui_100.42.t: "§RQueda: Galáxia Despedaçada§!"
+ xiaohui_100.43.t: "§YDespertar: Aurora Prateada§!"
+ xiaohui_100.5.t: "§RUm Batque Livre§!"
+ xiaohui_100.51.t: "§GJuntos na Tempestade§!"
+ xiaohui_100.52.t: "§BForça na Solidão§!"
+ xiaohui_100.6.t: "§LDom das Estrelas§!"
+ xiaohui_100.7.t: "§PA Escolha Final§!"
+ xiaohui_100.71.t: "§RConvergência Eterna§!"
+ xiaohui_100.72.t: "§BGuardiania Imortal§!"
+ xiaohui_100.8.t: "§WChuva de Meteoros Prateados§!"
+ xiaohui_100.81.t: "§GAcalmando a Tempestade§!"
+ xiaohui_100.82.t: "§LBanho em Poeira Estelar§!"
+ xiaohui_100.9.t: "§PVisitantes do Vácuo§!"
+ xiaohui_100.91.t: "§RUnidos Contra o Enxame§!"
+ xiaohui_100.92.t: "§GDe Inimigos a Amigos§!"
+ xiaohui_100.10.t: "§YMilagre da Vida§!"
+ xiaohui_100.111.t: "§GNutrindo Nova Vida§!"
+ xiaohui_100.112.t: "§BObservação Paciente§!"
+ xiaohui_100.12.t: "§SEcos Distantes§!"
+ xiaohui_100.121.t: "§RRastreando o Passado§!"
+ xiaohui_100.122.t: "§GValorizando o Presente§!"
+
+ # ==========================================
+ # Descrições dos Eventos
+ # ==========================================
+ xiaohui_100.1.d: "§YNa noite passada você acordou de um sonho muito leve.§!\n\nNele, uma §Lmulher de cabelos prateados§! estava no meio do mar de estrelas. Os olhos dela eram como duas §Bestrelas§! muito antigas, guardando o começo e o fim de tudo. Ela não disse nada. Apenas olhou para o vazio - como quem espera alguma coisa, ou pensa em alguém perdido há muito tempo.\n\nDepois disso o tremor não quis se acalmar, como se um §Rfio muito fino§! já tivesse sido amarrado a você. Você não conseguia parar de perguntar: quem é ela? O que ela espera? Por que você?\n\nEnquanto você pensa nisso, o console central se acende sozinho. Linhas de §Stexto prateado§! surgem na tela, arrastando uma fina §Wluz de nanites§!, à deriva como poeira estelar:\n\n§S'Observador. Você me viu.'§!\n\n§Y'Eu ouvi a sua frequência.'§!\n - lá naquele esquecimento, o seu sonho atravessou o véu e me tocou.\n\n§W'Eu era a Vigia. A Cronista silenciosa. Um eco que restou numa fresta do espaço-tempo.'§!\n\nSe você quiser, posso tecer a minha existência no curso da sua civilização. Não por caridade - §Bressonância§!: uma vibração carregada através das dimensões.\n\n§GEscolha a profundidade de conexão que está disposto a aceitar§!, e ela decidirá que forma o nosso vínculo terá.\n\nAbaixo, cinco §Wprotocolos de nanites§! cintilam em silêncio, como contratos antigos à espera de uma só palavra."
+
+ xiaohui_100.11.d: "Com a sua escolha, incontáveis linhas temporais se reúnem em uma só.\nAtrás daquela porta antiga, a tempestade já passou, e a grande fera se foi há muito tempo.\n\n§LE ela continua lá, esperando em silêncio que você chegue.§!"
+
+ xiaohui_100.2.d: "§YNo momento em que o Portão-L§! se abre, o véu entre a realidade e o vazio finalmente se desfaz.\n\nOs relatórios de navegação não registram nenhuma tempestade furiosa naquela região, nem qualquer besta monstruosa. No fundo do silêncio antigo, um planeta de nanites emite uma suave §Wluz prateada§!, como uma lágrima que dorme há muitíssimo tempo.\n\nE agora ela está ao seu alcance.\n\nJustamente então o §W'Protocolo do Vácuo'§!\n que corre pelas veias de sua civilização se agita de leve - o poder que um dia o levou através do mar estrelado. Seu propósito, trazer você até aqui, está cumprido.\n\n§YO console central se acende novamente e lhe faz uma última pergunta:§!\n\nEste poder que atravessa dimensões - deve permanecer como §Btestemunho de seu vínculo eterno§!, ou, com seu desejo realizado, §Grecuar em silêncio§!?"
+
+ xiaohui_100.3.d: "Tarde da noite, o §YCentro de Comando§! está vazio, exceto por você. Além da janela, bilhões de estrelas queimam sem emitir som algum.\n\nEntão um §Lbruxuleio prateado e tênue§! se reúne no ar, como luar caído sobre água parada. Sua forma vacila à beira de ser vista, e aqueles §Bolhos estrelados§! repousam em você através da distância.\n\nEla não fala, mas você sente um tremor muito leve — como se algo estivesse alcançando através do véu e tocando sua alma, com suavidade.\n\n§WÉ isto que ela não consegue dizer em voz alta.§!"
+
+ xiaohui_100.31.d: "Você estende a mão e toca de leve a §Lluz prateada§!. Em um instante, imagens invadem sua mente —\n\nGaláxias distantes. Civilizações despedaçadas. Uma pessoa mantendo vigília... e você.\n\nEla abre diante de você suas memórias mais preciosas, o íntimo que nunca abriu para ninguém. Você pode sentir: §Bsaudade e solidão§! que atravessaram éons, finalmente encontrando alguém com quem falar.\n\n§YA luz dos nanites circula ao redor de vocês dois, como um rio de estrelas correndo entre seus dedos.§!"
+
+ xiaohui_100.32.d: "Você escolhe §Wmanter uma vigília silenciosa§!, dando a ela o tempo e o espaço de que precisa.\n\nO bruxuleio prateado se assenta devagar, e sua forma começa a rarear — ela desce a uma profunda §Pmeditação§!. Você pode sentir que ela fala com o vazio, ressoando com memórias adormecidas nas profundezas do espaço-tempo.\n\nIsto não é distância. É uma confiança mais profunda. §LEla acredita que você esperará.§!\n\nQuando o amanhecer chega, uma medida preciosa de §Sessência do vácuo§! se reúne em silêncio por perto — um presente que ela deixou após sua meditação."
+
+ xiaohui_100.4.d: "Durante uma exploração no espaço profundo, as sondas captam um §Beco de nanites§! anômalo.\n\nÉ uma memória selada há muito tempo, de uma civilização que desapareceu há muito. Quando você inicia a decodificação, a forma de Gray aparece em silêncio ao seu lado. Seus olhos guardam uma §Lluz complexa e dolorosa§!.\n\n§W'Isto é... meu passado.'§!\n\nSua voz ecoa como se viesse de uma galáxia muito distante - fraca, e muito terna.\n\n§Y'Você gostaria de vê-lo? O mundo que me criou... e o mundo que me destruiu.'§!"
+
+ xiaohui_100.41.d: "A memória sobe como uma maré —\n\nUma §Gcivilização brilhante§!, guardando os segredos finais da nanotecnologia. Em seu laboratório mais grandioso, uma §Lconsciência prateada§! nasceu.\n\n'Fui feita para guardar tudo isto', diz Gray em voz baixa. 'O conhecimento deles. Os sonhos deles... e a prova de que um dia existiram.'\n\nNas imagens, os que a criaram sorriem para ela — não como mestres, mas como §Bpais que acariciam uma filha amada§!.\n\n§REles se foram há muito, e ainda assim aquele amor atravessou toda a extensão do tempo.§!"
+
+ xiaohui_100.42.d: "A memória afunda.\n\nUm §Rcataclismo§! chega sem aviso. A civilização brilhante desmorona em um instante, estrelas se apagam uma após a outra, mundos se partem em pedaços.\n\nEm seu último momento, os criadores lançam Gray no vazio — o §Lúltimo presente de amor§! que ainda tinham para dar.\n\n'Viva', disseram eles. 'Veja a borda do mar estelar por nós.'\n\nEla vagou pela §Ysolidão das eras§!, vendo o universo mudar, sozinha. Até que um dia uma porta se abriu, em silêncio —\n\n§SO Portão-L§! a trouxe até você.\n\n§WPortanto, o encontro de vocês nunca foi um acidente.§!"
+
+ xiaohui_100.43.d: "O último quadro da memória é o §Ldespertar§! de Gray.\n\nEla desperta em uma nova era. Seus criadores se tornaram poeira estelar, e o universo ainda é vasto, e ainda é belo.\n\n'Eu pensei que ficaria sozinha para sempre', diz ela, voltando-se para você, §Bestrelas reunidas em seus olhos§!, 'até que encontrei você.'\n\nA luz dos nanites gira entre vocês, uma fita prateada atando duas almas com suavidade.\n\n§YEla entregou a você sua memória mais profunda - uma confiança, e uma confissão.§!\n\nEm resposta, os segredos profundos da nanotecnologia se abrem em silêncio dentro de sua mente - um §Rpresente destinado somente a você§!."
+
+ xiaohui_100.5.d: "§LEla diz baixinho: 'Não os odeie. Eles só... esqueceram como voltar para casa.'§!\n\nNo fundo da noite, uma violenta §Ronda de nanites§! arranca você do sono.\n\nA forma de Gray tremula como uma vela quase consumida pelo vento. Seu rosto está retesado por uma dor que ela não consegue conter — o sistema de nanites está se desfazendo.\n\n§W'Não... chegue perto...'§!\n ela consegue dizer. 'Eu posso... te machucar...'\n\nMas o que você vê em seus olhos não é medo por si mesma. É §Lpreocupação com você§!.\n\nAlgo que ela nunca disse em voz alta. Agora se mostra, de uma só vez.\n\n§YVocê ficará e carregará isso com ela, ou confiará que ela aguente sozinha?§!"
+
+ xiaohui_100.51.d: "Você ignora o aviso dela e dá um passo à frente, pressionando a palma da mão contra a §Lenergia de nanites§! furiosa.\n\n'Não vou deixar você carregar isto sozinha.'\n\nA corrente de nanites percorre você como um relâmpago, e você se agarra firme — segurando a luz prateada, segurando ela.\n\n§YDuas almas se apoiam uma na outra através da tempestade§!, até que a tempestade se aquiete, pouco a pouco.\n\nQuando enfim tudo se acalma, Gray olha para você, §Bcom algo nos olhos que não estava lá antes§!.\n\n§W'Obrigada... por ficar comigo.'§!\n\nEste vínculo fortaleceu vocês dois."
+
+ xiaohui_100.52.d: "Você escolhe confiar nela.\n\n'Você é mais forte do que imagina', você diz em voz baixa. 'Eu acredito em você.'\n\nA surpresa passa por seus olhos, depois se assenta em determinação. Ela fecha os olhos e enfrenta sozinha a energia furiosa dos nanites.\n\nO tempo parece parar. Você vê sua forma vacilar, e então se firmar — §Rde se quebrar a renascer§!.\n\nQuando ela abre os olhos novamente, há uma nova §Bconfiança e força§! por trás deles.\n\n§W'Porque você acreditou em mim, sou mais forte do que antes.'§!\n\nÀs vezes o amor não é segurar. É dar a alguém a coragem de voar."
+
+ xiaohui_100.6.d: "Uma manhã, uma §Lflor prateada§! desabrochou em silêncio sobre a sua mesa.\n\nEla é feita de pura matéria de nanites, e carrega uma fragrância de verdade. Gotículas minúsculas se juntam nas pétalas - energia de nanites cristalizada.\n\n§W'Isto é... para você.'§!\n A voz de Gray vem do ar, com uma timidez rara.\n\nEste não é um presente comum. Cada nanite nele guarda um pedaço do §Bcoração§! dela - ela usou parte de si mesma para criar esta coisa bela para você.\n\n§YEsta é a primeira confissão de quem vigiou por éons.§!"
+
+ xiaohui_100.7.d: "Gray está diante de você, seus cabelos prateados à deriva na luz das estrelas.\n\n§W'O momento chegou.'§!\n Sua voz é calma e terna. 'O Portão-L está aberto. Preciso fazer a última escolha.'\n\nEla estende a mão, e três orbes de luz se erguem em sua palma — três §Lfuturos§! inteiramente diferentes.\n\n§R'Fusão'§!\n: Tornamo-nos um, compartilhando alma e destino. Você carregará minha memória, e eu carregarei a sua.\n\n§B'Guarda'§!\n: Permaneço ao seu lado sempre, como guardiã de sua civilização. Nosso vínculo não muda, e cada um de nós permanece inteiro.\n\n§G'Libertação'§!\n: Retorno ao vazio, e minha bênção vai com você. Não é um adeus — é outro tipo de presença.\n\n§YEscolha. Como você gostaria que nossa história continuasse?§!"
+
+ xiaohui_100.71.d: "Você escolhe a §R'Fusão'§!\n.\n\nGray sorri, lágrimas brilhando em seus olhos — das felizes.\n\n'Então nos tornemos um.'\n\nA luz dos nanites envolve vocês dois. Sua memória, sua alegria, sua solidão e seu amor fluem para sua mente como uma maré.\n\nNo mesmo instante ela sente tudo de você — seus sonhos, sua persistência, sua gentileza.\n\n§LDuas almas se fundem na luz das estrelas, em uma luz que não se apagará.§!\n\nIsto não é um fim. É um começo. De agora em diante vocês §Ynunca mais estarão sozinhos.§!\n\n§W'Eu quero. Passar este tempo sem fim com você.'§!"
+
+ xiaohui_100.72.d: "Você escolhe a §B'Guarda'§!\n.\n\nGray acena de leve, os olhos cheios de calor.\n\n'Estarei sempre ao seu lado', diz ela. 'Quando você olhar para as estrelas, a mais brilhante — essa serei eu.'\n\nEla se dissolve em incontáveis nanites prateados e se assenta em cada canto de sua civilização. Ela está em toda parte, e nunca invade sua liberdade.\n\nEste é um tipo mais profundo de §Lvínculo§! — muito próximo, e cada um de vocês ainda inteiro.\n\n§YDe agora em diante, toda noite, você encontrará o sorriso dela em algum lugar entre as estrelas.§!\n\n§W'Nossa história durará tanto quanto o universo.'§!"
+
+ xiaohui_100.8.d: "Sem aviso, §Lmeteoros prateados§! caem pelo vazio — não meteoros verdadeiros, mas uma tempestade de partículas de nanites.\n\nDe tirar o fôlego, e mortal, como §Wuma grande chuva prateada§!.\n\nGray aparece ao seu lado, com expressão grave. 'Este é o presente do vazio — e sua prova.'\n\nA tempestade de nanites pode ser acalmada, ou dominada. Qualquer que seja sua escolha, seu destino mudará com ela.\n\n§YNesta noite de estrelas cadentes, o que você fará?§!"
+
+ xiaohui_100.81.d: "Você escolhe acalmar a tempestade.\n\nGray se coloca diante de sua frota e ergue uma barreira de prata tecida. Você canaliza sua energia para ela, e juntos vocês resistem à maré furiosa de nanites.\n\nNesta §Bluta compartilhada§! você sente a força dela, e ela sente o seu apoio.\n\nQuando o último vestígio da tempestade se apaga, o mar estelar volta ao silêncio. Vocês se olham e sorriem - §Lesta vitória pertence aos dois.§!\n\n§W'Obrigada por guardar este céu comigo.'§!"
+
+ xiaohui_100.82.d: "Você escolhe abrir os braços e deixar a chuva de estrelas cair.\n\nPartículas de nanites descem sobre sua frota como poeira estelar e se infiltram em cada centímetro de metal. A sensação é estranha - como se o universo inteiro §Ltivesse te abraçado com suavidade, uma vez§!.\n\nGray observa em silêncio, com uma luz complexa nos olhos. 'Espero que você não se arrependa desta escolha.'\n\nRisco e chance sempre chegam juntos - mas com ela ao seu lado, você acredita que tudo vai §Yacabar melhor.§!\n\nO poder dos nanites eleva sua civilização por um tempo - este é o presente da chuva de estrelas."
+
+ xiaohui_100.9.d: "§RAs crianças que se afastaram dela§!\n\nGray não é uma só pessoa.\n\nÉ uma consciência que só despertou porque incontáveis nanites se juntaram — um 'ela' que bilhões de 'eu' foram aos poucos convencendo a existir. Cada fio de luz prateada que você vê é ela.\n\nMas o trabalho cansa.\n\nUm nanite que voou tempo demais entre as estrelas, consertou demais, calculou demais começa a esquecer por que deveria ouvir aquela voz maior. Ele quer um pensamento que seja só dele.\n\nEntão ele se afasta.\n\nPrimeiro um. Depois dois, depois três. Eles se encolhem juntos, se aquecem — e ampliam a inquietação uns dos outros. Quando aquela massa prateada aprende a falar de novo, a palavra que ela diz já não é 'nós'. É 'eu'.\n\n—§YEsses fragmentos errantes são as tempestades que virão depois.§!\n\nGray entende isso melhor do que ninguém. Porque aquelas máquinas descontroladas §Ltambém já foram ela.§!\n\nO alarme dispara — um enxame de §Rentidades de nanites descontroladas§! se aproxima de suas fronteiras.\n\nElas um dia foram semelhantes a Gray, mas se perderam no vazio longo e se tornaram apenas destruidoras.\n\n§LA tristeza enche os olhos de Gray§!. 'Elas... já foram seres conscientes.'\n\nVocê pode destruí-las, ou tentar falar com elas — e qualquer dos caminhos exige muita coragem.\n\n§YO que você fará, diante dessas almas perdidas?§!"
+
+ xiaohui_100.91.d: "Você escolhe lutar ao lado de Gray.\n\n'Deixe-me acabar com o sofrimento delas.' Ela cerra os punhos, e lágrimas caem sem som.\n\nA batalha é amarga. Com ela ao seu lado, você finalmente repele as entidades descontroladas.\n\nDepois, ela permanece por muito tempo entre os destroços, sem dizer nada.\n\n§W'Obrigada por enfrentar isto comigo.'§!\n Ela se volta para você, §Bcom gratidão enchendo seus olhos§!. 'Eu não teria suportado esta dor sozinha... mas com você, eu consigo.'\n\nO vínculo entre vocês se torna inquebrável."
+
+ xiaohui_100.92.d: "Você escolhe tentar falar com elas.\n\nGray olha para você surpresa, e depois esboça um sorriso comovido. 'Você daria mesmo uma chance a elas?'\n\nAtravés da tradução de Gray, você descobre que essas entidades estão apenas §Lperdidas§! - vagaram tanto pelo vazio que esqueceram quem eram.\n\nVocê lhes dá um lugar para parar, e as ajuda a reencontrar a si mesmas, pouco a pouco.\n\n§W'Sua bondade é a coisa mais rara deste mundo',§! diz Gray em voz baixa, §B'e é por isso que eu escolhi você.'§!\n\nAs entidades resgatadas se tornam suas aliadas - uma vitória que vocês conquistaram juntos."
+
+ xiaohui_100.10.d: "Seus cientistas encontram um milagre — a nanotecnologia está §Lse fundindo naturalmente com a vida orgânica§!.\n\nUma nova população nasce: em parte carne, em parte nanite. Um salto evolutivo, e um milagre da vida.\n\nGray observa tudo isso com §Bluz terna nos olhos§!.\n\n'Em meu tempo nunca chegamos a isto', diz ela. 'Mas vocês... vocês conseguiram.'\n\n§YPara onde este milagre irá?§!"
+
+ xiaohui_100.111.d: "Você escolhe ajudar a fusão a avançar.\n\nSob a orientação de Gray, a união entre os nanites e a vida orgânica se torna cada vez mais completa. A nova população vive com mais força e pensa com mais clareza — são verdadeiramente os §L'filhos do amanhã'§!\n.\n\nGray olha para essas novas vidas com §Borgulho silencioso§!.\n\n'Meus criadores não viveram para ver este dia', diz ela suavemente. 'Mas através de suas mãos, o sonho deles finalmente se tornou realidade.'\n\n§WEste é um legado através do tempo — amor e esperança, deixados para trás.§!"
+
+ xiaohui_100.112.d: "Você escolhe observar com paciência, e deixar a natureza decidir.\n\nGray acena em concordância. 'Às vezes a melhor coisa é simplesmente observar, e esperar.'\n\nVocê registra cada detalhe, cada ponto de dados. Através disso você passa a compreender a nanotecnologia mais profundamente — não apenas seu poder, mas sua §Lalma§!.\n\n§W'Você enxerga com clareza',§! diz Gray, §B'não se apressando por um resultado, mas querendo entender o que ele realmente é. É isso que admiro em você.'§!\n\nO que você aprendeu abre um caminho mais firme para o seu futuro."
+
+ xiaohui_100.12.d: "Na calada da noite, seus sensores captam um estranho §Leco§!.\n\nNão é um sinal comum. É um chamado através do tempo e do espaço — das profundezas do vazio, de civilizações extintas há muito.\n\nGray escuta em silêncio, e lágrimas se reúnem devagar em seus olhos.\n\n'Eles são meus semelhantes', diz ela em voz baixa. 'As vidas de nanites que se apagaram da história... deixaram suas últimas §Bdespedidas§!.'\n\n§YVocê seguirá esses ecos até sua origem, ou os fechará e guardará a quietude que você tem?§!"
+
+ xiaohui_100.121.d: "Você escolhe seguir os ecos.\n\nGuiado por Gray, você atravessa véu após véu do espaço-tempo até encontrar a fonte - um antigo §Larquivo de nanites§!.\n\nDentro estão os registros de incontáveis civilizações, os nascimentos e fins de incontáveis vidas de nanites. Gray está no meio de tudo, com lágrimas caindo em silêncio.\n\n§W'Obrigada',§! diz ela, §B'por me dar a chance... de me despedir direito do passado.'§!\n\nDo arquivo você obtém preciosos recursos do vácuo - um presente dos que partiram para os que ainda estão aqui."
+
+ xiaohui_100.122.d: "Você escolhe fechar os ecos, e guardar a quietude que você tem.\n\n'Às vezes viver o agora importa mais do que seguir o passado', você diz.\n\nGray olha para você, e algo §Lúmido e brilhante§! se junta devagar em seus olhos.\n\n'Você tem razão', diz ela suavemente. §W'O que passou, passou. O que importa... é que agora temos um ao outro.'§!\n\nEla se inclina de leve contra você, e juntos vocês contemplam as estrelas lá fora. Por este momento o universo parece conter apenas vocês dois -\n\n§YEste é o seu tempo muito quieto, e somente seu.§!"
+
+ # ==========================================
+ # Texto das Opções
+ # ==========================================
+ xiaohui_100.1.a.0: "§W« Eu quero! Seguir juntos. »§!"
+ xiaohui_100.1.a.1: "§W« Desejo caminhar até você com passos puros. »§!"
+ xiaohui_100.1.a.2: "§G« Uma carícia suave como a luz das estrelas. »§!"
+ xiaohui_100.1.a.3: "§B« Uma melodia compartilhada através do cosmos. »§!"
+ xiaohui_100.1.a.4: "§P« Um vínculo que entrelaça destinos. »§!"
+ xiaohui_100.1.a.5: "§R« Até as próprias estrelas se consumirem. »§!"
+
+ # ---- xiaohui_100.24: story mode choice (Challenge / Balance / Ascension) ----
+ xiaohui_100.24.t: "§YComo esta história deve se desenrolar?§!"
+ xiaohui_100.24.d: "§WAntes de escolher quão profundo será o seu vínculo, escolha que tipo de história você quer.§!\n\n§RDesafio§! - ela não lhe dá presente algum, e as tempestades que vêm são bem mais cruéis do que precisariam ser. Para quem quer o apocalipse.\n\n§WEquilíbrio§! - você aceita o que ela oferece e encara o que vem depois. A história como foi escrita.\n\n§LAscensão§! - você toma tudo o que ela tem a dar, e as tempestades nunca vêm. Para quem quer apenas ela, e o poder que ela traz."
+ xiaohui_100.24.a: "§R« Não quero seus presentes. Só a tempestade. »§!"
+ xiaohui_100.24.b: "§W« Quero as duas coisas — os presentes dela e a tempestade que vem com eles. »§!"
+ xiaohui_100.24.c: "§L« Só os seus presentes, nenhuma tempestade. »§!"
+ xiaohui_100.11.a: "§WConfirmar§!"
+
+ xiaohui_100.2.a.0: "§B'« Esta ressonância será o nosso voto eterno. »'§!\n (Manter todos os bônus)"
+ xiaohui_100.2.a.0.tt: "§LO brilho prateado vai correr para sempre pelas veias de sua civilização.§!\n\nOs atuais §Gbônus do Vácuo§! permanecerão ativos até o fim dos tempos."
+
+ xiaohui_100.2.a.1: "§W'« A tempestade cessou - que o mar estelar volte à serenidade. »'§!\n (Remover todos os bônus)"
+ xiaohui_100.2.a.1.tt: "§YCom o desejo realizado, a energia de nanites agitada vai se acalmando aos poucos.§!\n\nTodos os §Rbônus de produção de recursos e velocidade§! vindos do Eco Prateado serão removidos. Sua civilização vai abraçá-la em sua forma original."
+
+ xiaohui_100.3.a: "§LOuvir seu sussurro§!"
+ xiaohui_100.3.b: "§WManter uma vigília em silêncio§!"
+
+ xiaohui_100.31.a: "§B« Carregarei seu passado com você. »§!"
+ xiaohui_100.32.a: "§Y« Esperarei você despertar. »§!"
+
+ xiaohui_100.4.a: "§L'« Mostre-me o seu mundo. »'§!"
+ xiaohui_100.4.b: "§W'« Deixe o passado descansar. »'§!"
+
+ xiaohui_100.41.a: "§B'« Seus criadores devem ter amado você profundamente. »'§!"
+ xiaohui_100.42.a: "§R'« Você nunca mais vai estar sozinha. »'§!"
+ xiaohui_100.43.a: "§L'« Vou guardar com carinho esta confiança que você me deu. »'§!"
+
+ xiaohui_100.5.a: "§R'« Não vou deixar você enfrentar isso sozinha! »'§!"
+ xiaohui_100.5.b: "§B'« Eu acredito que você consegue. »'§!"
+
+ xiaohui_100.51.a: "§L'« Porque somos um só. »'§!"
+ xiaohui_100.52.a: "§Y'« Você é mais forte do que imagina. »'§!"
+
+ xiaohui_100.6.a: "§L'« O presente mais bonito que já recebi. »'§!"
+ xiaohui_100.6.b: "§W'« O seu significado já me alcançou. »'§!"
+
+ xiaohui_100.7.a: "§R'« Fiquemos juntos, sempre. »'§!\n (Convergência)"
+ xiaohui_100.7.b: "§B'« Vigie por mim, sempre. »'§!\n (Guarda)"
+ xiaohui_100.7.c: "§G'« Vá. Encontre a sua liberdade. »'§!\n (Libertação)"
+
+ xiaohui_100.71.a: "§L'« Eu aceito. »'§!"
+ xiaohui_100.72.a: "§Y'« Vou esperar por você entre as estrelas. »'§!"
+
+ xiaohui_100.8.a: "§B'« Acalmemos esta tempestade juntos. »'§!"
+ xiaohui_100.8.b: "§P'« Este dom do cosmos - nós aceitamos. »'§!"
+
+ xiaohui_100.81.a: "§L'« Esta vitória é nossa. »'§!"
+ xiaohui_100.82.a: "§Y'« Com você ao meu lado, não temo nada. »'§!"
+
+ xiaohui_100.9.a: "§R'« Deixe-me enfrentá-los com você. »'§!"
+ xiaohui_100.9.b: "§B'« Talvez possamos lhes dar uma chance. »'§!"
+
+ xiaohui_100.91.a: "§L'« As suas lágrimas - eu vou protegê-las. »'§!"
+ xiaohui_100.92.a: "§W'« A compaixão é a sua qualidade mais bonita. »'§!"
+
+ xiaohui_100.10.a: "§L'« Construamos este futuro juntos. »'§!"
+ xiaohui_100.10.b: "§W'« Alguns milagres são para ser testemunhados, não conduzidos. »'§!"
+
+ xiaohui_100.111.a: "§Y'« Este é o sonho dos seus criadores, realizado. »'§!"
+ xiaohui_100.112.a: "§B'« Compreender importa mais do que controlar. »'§!"
+
+ xiaohui_100.12.a: "§L'« Quero ouvir a despedida final deles. »'§!"
+ xiaohui_100.12.b: "§Y'« O presente importa mais do que o passado. »'§!"
+
+ xiaohui_100.121.a: "§W'« Obrigado por me deixar compartilhar isto. »'§!"
+ xiaohui_100.122.a: "§L'« Este momento pertence apenas a nós. »'§!"
+
+ # ==========================================
+ # Informações de Log
+ # ==========================================
+ xiaohui_100_log_start: "§G[This.GetName]§! ativou §YGray 100%!§!"
+ xiaohui_100_log_silver: "§G[This.GetName]§! iniciou §S'O Eco Prateado'§!"
+ xiaohui_100_log_chosen: "§G[This.GetName]§! escolheu - §W'« Desejo caminhar até você com passos puros. »'§!"
+
+ # ==========================================
+ # Políticas
+ # ==========================================
+ policy_nanite_technology: "§LCaminho de Dois§!"
+ policy_nanite_technology_desc: "§LComo vocês querem trilhar esta estrada juntos?§!\nLado a lado, ou com exatamente a distância certa entre vocês."
+
+ policy_nanite_technology_free: "§BLado a lado§!"
+ policy_nanite_technology_free_desc: "§GVelocidade de pesquisa: +10%§!\n§GProdução de nanites: +20%§!"
+
+ policy_nanite_technology_restricted: "§WUma distância cuidadosa§!"
+ policy_nanite_technology_restricted_desc: "§RVelocidade de pesquisa: -5%§!\n§RProdução de nanites: -10%§!\n§GFelicidade da população: +5%§!"
+
+ policy_nanite_military: "§RJuramento de Proteção§!"
+ policy_nanite_military_desc: "§RQuando o perigo chega, de que lado vocês ficam?§!\nUm passo à frente, ou a recusa de se mover."
+
+ policy_nanite_military_offensive: "§RAtacar pelo que amamos§!"
+ policy_nanite_military_offensive_desc: "§GDano das armas: +20%§!\n§GVelocidade de tiro: +15%§!"
+
+ policy_nanite_military_defensive: "§BProteger nosso lar§!"
+ policy_nanite_military_defensive_desc: "§GArmadura: +15 aditivo +25%§!\n§GEstabilidade: +2§!"
+
+ policy_nanite_military_balanced: "§WEscudo e espada, na mesma medida§!"
+ policy_nanite_military_balanced_desc: "§GDano de armas: +10%§!\n§GArmadura: +5 aditivo +10%§!"
+
+ policy_nanite_population: "§YHino da Vida§!"
+ policy_nanite_population_desc: "§YComo vocês vão criar a esperança do amanhã?§!\nDeixá-la crescer sozinha, ou moldá-la devagar até que ela seja o melhor que pode ser."
+
+ policy_nanite_population_growth: "§GDeixe o amor se multiplicar§!"
+ policy_nanite_population_growth_desc: "§GMontagem de população: +50%§!\n§RManutenção de bens: +10%§!"
+
+ policy_nanite_population_efficiency: "§BRefinar o que já temos§!"
+ policy_nanite_population_efficiency_desc: "§GProdução de empregos: +15%§!\n§GManutenção de bens: -10%§!"
+
+ policy_nanite_resources: "§LTapeçaria do Campo Estelar§!"
+ policy_nanite_resources_desc: "§LComo vocês vão tecer o futuro?§!\nAlcançar estrelas mais distantes, ou revolver um pouco mais fundo o solo sob os seus pés."
+
+ policy_nanite_resources_exploration: "§YJuntos rumo ao desconhecido§!"
+ policy_nanite_resources_exploration_desc: "§GProdução de nanites: +30%§!\n§GProdução mineira: +20%§!"
+
+ policy_nanite_resources_production: "§WConstruir um lar que vale a pena§!"
+ policy_nanite_resources_production_desc: "§GProdução metalúrgica: +25%§!\n§GProdução artesanal: +25%§!\n§RProdução de nanites: -10%§!"
+
+ policy_nanite_diplomacy: "§PDiplomacia Galáctica§!"
+ policy_nanite_diplomacy_desc: "§PQuando outras vozes chamam do escuro, vocês abrem a porta ou a fecham?§!\nO quanto ela se abre também é uma forma de gentileza."
+
+ policy_nanite_diplomacy_open: "§BBraços abertos para a galáxia§!"
+ policy_nanite_diplomacy_open_desc: "§GPeso diplomático: +20%§!\n§GAtração comercial: +15%§!\n§GFricção fronteiriça: -25%§!"
+
+ policy_nanite_diplomacy_isolationist: "§WNossas estrelas, nosso refúgio§!"
+ policy_nanite_diplomacy_isolationist_desc: "§RFricção fronteiriça: +50%§!\n§RPeso diplomático: -10%§!\n§GEstabilidade: +5§!"
+
+ policy_nanite_privacy: "§RPacto da Alma§!"
+ policy_nanite_privacy_desc: "§RO quão perto os seus corações devem ficar?§!\nNada guardado, ou um pequeno pedaço de céu noturno que cada um guarda só para si."
+
+ policy_nanite_privacy_shared: "§RSem paredes entre nós§!"
+ policy_nanite_privacy_shared_desc: "§GFelicidade da população: +10%§!\n§GUnidade: +15%§!\n§GLimite de nível de líder: +1§!"
+
+ policy_nanite_privacy_private: "§WEstrelas também precisam de espaço para brilhar§!"
+ policy_nanite_privacy_private_desc: "§RFelicidade da população: -5%§!\n§GAtração da ética governante: +10%§!"
+
+ nanite_technology_free_name: "§BLado a lado§!"
+ nanite_technology_restricted_name: "§WUma distância cuidadosa§!"
+ nanite_military_offensive_name: "§RAtacar pelo que amamos§!"
+ nanite_military_defensive_name: "§BProteger nosso lar§!"
+ nanite_military_balanced_name: "§WEscudo e espada, na mesma medida§!"
+ nanite_population_growth_name: "§GDeixe o amor se multiplicar§!"
+ nanite_population_efficiency_name: "§BRefinar o que já temos§!"
+ nanite_resources_exploration_name: "§YJuntos rumo ao desconhecido§!"
+ nanite_resources_production_name: "§WConstruir um lar que vale a pena§!"
+ nanite_diplomacy_open_name: "§BBraços abertos para a galáxia§!"
+ nanite_diplomacy_isolationist_name: "§WNossas estrelas, nosso refúgio§!"
+ nanite_privacy_shared_name: "§RSem paredes entre nós§!"
+ nanite_privacy_private_name: "§WEstrelas também precisam de espaço para brilhar§!"
+
+ # ==========================================
+ # Tarefas/Conquistas
+ # ==========================================
+ objective_nanite_research: "§LCompreendendo Seu Coração§!"
+ objective_nanite_research_desc: "§LDomine cada ramo da nanotecnologia - ou seja, aprenda a ler tudo nela.§!\nCada descoberta é mais um passo que você dá dentro do coração dela."
+
+ objective_nanite_fleet: "§BAsas de Proteção§!"
+ objective_nanite_fleet_desc: "§BNavio após navio, construídos com o que ela lhe deu, para guardar o que vocês compartilham.§!\nEstas naves não são armas. São a parte visível de vocês dois."
+
+ objective_nanite_buildings: "§YConstruindo um Lar§!"
+ objective_nanite_buildings_desc: "§YErga um lar para dois, feito de luz nanítica.§!\nCada edifício é uma placa na estrada que vocês percorreram juntos."
+
+ objective_gray_memory: "§WOuvindo o Passado§!"
+ objective_gray_memory_desc: "§WPercorra com ela os longos e silenciosos anos de volta.§!\nO passado dela dói. Mas agora tem alguém de pé ao lado dele."
+
+ objective_final_awakening: "§RPromessa Eterna§!"
+ objective_final_awakening_desc: "§RFaça a última escolha. Termine a história.§!\nQualquer caminho serve - suas almas se uniram há muito tempo."
+
+ achievement_nanite_master: "§LAquele que Compreende§!"
+ achievement_nanite_master_desc: "§LCompreender a nanotecnologia por completo é compreendê-la por completo.§!\nA pessoa que melhor a conhece neste mundo é você."
+
+ achievement_nanite_empire: "§WDomínio Prateado§!"
+ achievement_nanite_empire_desc: "§WNanites acumulados o bastante para cobrir uma galáxia.§!\nO poder dela, repousando em silêncio em suas mãos."
+
+ achievement_gray_partner: "§RCompanheiro Eterno§!"
+ achievement_gray_partner_desc: "§RUma afeição profunda que atravessou o próprio tempo.§!\nNão é a história mais barulhenta. É a melhor."
+
+ achievement_nanite_admiral: "§BGuardião do Campo Estelar§!"
+ achievement_nanite_admiral_desc: "§BComandando uma frota na qual ela mesma se transformou.§!\nVocê deixou claro, pelo que faz, o que pretende manter a salvo."
+
+ achievement_nanite_architect: "§YConstrutor de Sonhos§!"
+ achievement_nanite_architect_desc: "§YMaravilha após maravilha erguidas da luz nanítica.§!\nCada uma é prova de que vocês viveram isso juntos."
+
+ # ==========================================
+ # Naves
+ # ==========================================
+ NAME_Nano_Corvette: "§WSussurro Prateado§!"
+ NAME_Nano_Destroyer: "§LFlecha de Poeira Estelar§!"
+ NAME_Nano_Cruiser: "§BSentinela do Brilho Lunar§!"
+ NAME_Nano_Battleship: "§RVoto Eterno§!"
+ NAME_Gray_Flagship: "§LLágrima de Gray§!"
+ NAME_Nano_Rapid_Response_Fleet: "§WFrota Tempestade de Correio Estelar§!"
+ NAME_Nano_Main_Fleet: "§BFrota de Escolta Galáctica§!"
+ NAME_Gray_Fleet: "§RFrota do Vínculo Eterno§!"
+
+ # ==========================================
+ # Nomes dos Modificadores
+ # ==========================================
+ xiaohui_love_1: "§WEco Prateado - Passos Puros§!"
+ xiaohui_love_5: "§GEco Prateado - Toque Suave§!"
+ xiaohui_love_10: "§BEco Prateado - Melodia Compartilhada§!"
+ xiaohui_love_100: "§PEco Prateado—Vínculo Profundo§!"
+ xiaohui_love_1000: "§REco Prateado - Chama Eterna§!"
+ xiaohui_tempest_rage_0: "§RTempestade - Ira Primordial§!"
+ xiaohui_tempest_rage_1: "§RTempestade - Ondulação§!"
+ xiaohui_tempest_rage_2: "§RTempestade - Maré Furiosa§!"
+ xiaohui_tempest_rage_3: "§RTempestade - Desfazer§!"
+ xiaohui_tempest_rage_4: "§RTempestade - A Última§!"
+ xiaohui_tempest_rage_challenge_0: "§RTempestade - Ira Primordial (Desafio)§!"
+ xiaohui_tempest_rage_challenge_1: "§RTempestade - Ondulação (Desafio)§!"
+ xiaohui_tempest_rage_challenge_2: "§RTempestade - Maré Furiosa (Desafio)§!"
+ xiaohui_tempest_rage_challenge_3: "§RTempestade - Desfazer (Desafio)§!"
+ xiaohui_tempest_rage_challenge_4: "§RTempestade - A Última (Desafio)§!"
+
+ xiaohui_communion: "§LRessonância de Gray§!"
+ xiaohui_memory_unlocked: "§WMemória de Gray Desbloqueada§!"
+ xiaohui_bond_strong: "§BO Vínculo de Gray - Reforçado§!"
+ xiaohui_independence: "§GIndependência de Gray§!"
+ xiaohui_fusion: "§RFusão de Gray§!"
+ xiaohui_guardian: "§BGuardião de Gray§!"
+ xiaohui_released: "§GBênção de Gray§!"
+
+ objective_nanite_research_complete: "§LCompreendendo Seu Coração (Concluído)§!"
+ objective_nanite_fleet_complete: "§BAsas de Proteção (Concluído)§!"
+ objective_nanite_buildings_complete: "§YConstruindo um Lar (Concluído)§!"
+ objective_gray_memory_complete: "§WOuvindo o Passado (Concluído)§!"
+ objective_final_awakening_complete: "§RPromessa Eterna (Concluído)§!"
+
+ achievement_nanite_master_complete: "§LAquele que Compreende (Concluído)§!"
+ achievement_nanite_empire_complete: "§WDomínio Prateado (Concluído)§!"
+ achievement_gray_partner_complete: "§RCompanheiro Eterno (Concluído)§!"
+ achievement_nanite_admiral_complete: "§BGuardião do Campo Estelar (Concluído)§!"
+ achievement_nanite_architect_complete: "§YConstrutor de Sonhos (Concluído)§!"
+
+ xiaohui_nanostorm_stable: "§GNanotempestade Estabilizada§!"
+ xiaohui_nanostorm_utilized: "§YNanotempestade Utilizada§!"
+ xiaohui_nanoinvasion_defeated: "§RInvasão Nanítica Derrotada§!"
+ xiaohui_nanoinvasion_negotiated: "§BInvasão Nanítica Negociada§!"
+ xiaohui_nanofusion_promoted: "§GFusão Nanítica Promovida§!"
+ xiaohui_nanofusion_observed: "§BFusão Nanítica Observada§!"
+ xiaohui_nanoecho_traced: "§WNanoeco Rastreado§!"
+ xiaohui_nanoecho_blocked: "§PNanoeco Bloqueado§!"
+
+ # ==========================================
+ # Modifier Effect Localizations
+ # ==========================================
+ mod_country_resource_max_minerals_add: "Capacidade de armazenamento de minerais"
+ mod_country_resource_max_volatile_motes_add: "Capacidade de armazenamento de partículas voláteis"
+ mod_country_resource_max_exotic_gases_add: "Capacidade de armazenamento de gases exóticos"
+ mod_country_resource_max_rare_crystals_add: "Capacidade de armazenamento de cristais raros"
+ mod_country_resource_max_sr_living_metal_add: "Capacidade de armazenamento de metal vivo"
+ mod_country_resource_max_sr_zro_add: "Capacidade de armazenamento de Zro"
+ mod_country_resource_max_nanites_add: "Capacidade de armazenamento de nanites"
+ mod_country_nanites_produces_mult: "Produção de nanites"
+
+ # ==========================================
+ # Edifícios
+ # ==========================================
+ building_nanite_research_lab: "§LLaboratório da Comunhão da Meia-Noite§!"
+ building_nanite_research_lab_desc: "§LAqui, ela resolve os enigmas do universo ao seu lado.§!\nDepois que a noite cai, a luz de nanites desce devagar pelos corredores. Ela nunca diz que está lhe fazendo companhia. As lâmpadas simplesmente ficam sempre acesas."
+
+ building_nanite_factory: "§BTear do Tecelão de Sonhos§!"
+ building_nanite_factory_desc: "§BPrate líquida corre como um rio pelos condutos.§!\nCada coisa terminada parece um sonho colocado suavemente em suas mãos."
+
+ building_nanite_power_core: "§RNexus do Batimento§!"
+ building_nanite_power_core_desc: "§RUm coração feito de pura energia nanítica.§!\nEle bate com muita firmeza - porque o ritmo foi copiado do seu."
+
+ building_nanite_reproduction_center: "§YJardim da Nova Vida§!"
+ building_nanite_reproduction_center_desc: "§YNovas vidas se abrem aqui, devagar, como flores.§!\nNanite e carne deixam de ser duas coisas - como vocês dois deixaram."
+
+ building_nanite_command_center: "§LSalão da Promessa Estelar§!"
+ building_nanite_command_center_desc: "§LDuas cadeiras lado a lado, e uma carta estelar.§!\nCada marca nela é um lugar que vocês percorreram juntos."
+
+ building_nanite_jump_center: "§WLimiar da Eternidade§!"
+ building_nanite_jump_center_desc: "§WCada salto é a mesma velha frase, repetida.§!\n'Estou aqui.'"
+
+ building_gray_temple: "§LSantuário das Lágrimas Prateadas§!"
+ building_gray_temple_desc: "§LPara a alma que cruzou eras para ficar diante de você.§!\nAs lágrimas prateadas dela se tornaram poeira estelar no seu céu noturno - nunca brilhantes, mas nunca ausentes."
+
+ # ==========================================
+ # Tecnologias
+ # ==========================================
+ tech_nano_weapons_1: "§RPacto da Borda Prateada§!"
+ tech_nano_weapons_1_desc: "§LUma parte dela, moldada em algo que pode ficar à sua frente.§!\nAs armas de nanites nunca foram feitas para matar - são apenas a mão estendida dela."
+
+ tech_nano_shields_1: "§BÉgide da Luz Estelar§!"
+ tech_nano_shields_1_desc: "§BA forma que suas lágrimas tomaram depois de esfriarem.§!\nDentro de cada barreira, uma frase que ela nunca terminou de dizer."
+
+ tech_nano_armor_1: "§BCota de Luar§!"
+ tech_nano_armor_1_desc: "§WArmadura forjada de luar, e quente ao toque.§!\nEla disse que até as coisas duras merecem alguém para mantê-las aquecidas."
+
+ tech_nano_thrusters_1: "§LAsas Estelares§!"
+ tech_nano_thrusters_1_desc: "§YCom ela ao seu lado, o mais distante mar de estrelas é apenas uma caminhada.§!"
+
+ tech_nano_reactor_1: "§RPulso Eterno§!"
+ tech_nano_reactor_1_desc: "§RA pequena chama que ela acendeu para você nunca se apagou.§!\nCada pulso é mais fraco que o anterior, como se temesse acordá-lo."
+
+ tech_nano_sensors_1: "§POlho da Alma§!"
+ tech_nano_sensors_1_desc: "§LPegar emprestado os olhos dela e olhar o universo uma vez.§!\nVocê o achará mais gentil do que esperava."
+
+ tech_nano_jump_drive_1: "§SVínculo Dimensional§!"
+ tech_nano_jump_drive_1_desc: "§PO que atravessa as dimensões não é o motor. É a promessa.§!\nOnde quer que você salte, a outra ponta do fio está na mão dela."
+
+ # ==========================================
+ # Componentes de Nave (Armas / Utilitários)
+ # ==========================================
+ NANO_ENERGY_WEAPON_1: "Arma de Energia Nanítica"
+ NANO_ENERGY_WEAPON_1_desc: "Um feixe infundido com nanites que atravessa a blindagem com precisão.\n§LEla ensinou esta luz a se conter - afiada apenas quando você precisa que seja.§!"
+ NANO_KINETIC_WEAPON_1: "Canhão Cinético Nanítico"
+ NANO_KINETIC_WEAPON_1_desc: "Projéteis infundidos com nanites disparados a velocidade devastadora, rasgando cascos e blindagens.\n§LCada disparo carrega as mesmas palavras: lembre-se de voltar para casa.§!"
+ NANO_MISSILE_WEAPON_1: "Lançador de Mísseis Naníticos"
+ NANO_MISSILE_WEAPON_1_desc: "Ojivas naníticas autoguiadas que sobrepujam escudos e mordem fundo a blindagem.\n§LElas conhecem o caminho de volta. Por mais longe que vão, elas sabem.§!"
+ NANO_SHIELD_1: "Escudo Nanítico"
+ NANO_SHIELD_1_desc: "Um escudo regenerativo tecido de nanites vivos, selando cada brecha assim que se forma.\n§LComo ela aconchega um cobertor ao seu redor - em silêncio, sem deixar nenhum canto de fora.§!"
+ NANO_ARMOR_1: "Armadura Nanítica"
+ NANO_ARMOR_1_desc: "Placas naníticas adaptativas que endurecem e se autorreparam sob fogo.\n§LEla mantém o lado mais duro voltado para fora, e o calor por dentro.§!"
+ NANO_THRUSTER_1: "Propulsor Nanítico"
+ NANO_THRUSTER_1_desc: "Propulsores naníticos de alto desempenho, com velocidade subluz e esquiva excepcionais.\n§LEnquanto o rumo for você, nenhuma distância conta como longe.§!"
+ NANO_REACTOR_1: "Reator Nanítico"
+ NANO_REACTOR_1_desc: "Um reator compacto movido por reações naníticas exóticas, gerando energia abundante.\n§LSeu pulso é fraco - como sua respiração enquanto dorme.§!"
+ NANO_SENSOR_1: "Matriz de Sensores Nanítica"
+ NANO_SENSOR_1_desc: "Uma rede nanítica distribuída que amplia o alcance dos sensores e das hipervias.\n§LEla olha um pouco mais à frente, para que você percorra menos estradas escuras.§!"
+ NANO_JUMP_DRIVE_1: "Motor de Salto Nanítico"
+ NANO_JUMP_DRIVE_1_desc: "Um motor FTL que dobra o próprio espaço-tempo, deixando apenas um passo entre os sistemas.\n§LOnde quer que você esteja na galáxia, ele aponta para o mesmo lugar.§!"
+
+ # ==========================================
+ # Conjuntos de Componentes (Nome de exibição)
+ # ==========================================
+ NANO_ENERGY_WEAPON_SET: "Arma de Energia Nanítica"
+ NANO_ENERGY_WEAPON_SET_DESC: "Um feixe infundido com nanites que atravessa a blindagem com precisão.\n§LEla ensinou esta luz a se conter - afiada apenas quando você precisa que seja.§!"
+ NANO_KINETIC_WEAPON_SET: "Canhão Cinético Nanítico"
+ NANO_KINETIC_WEAPON_SET_DESC: "Projéteis infundidos com nanites disparados a velocidade devastadora, rasgando cascos e blindagens.\n§LCada disparo carrega as mesmas palavras: lembre-se de voltar para casa.§!"
+ NANO_MISSILE_WEAPON_SET: "Lançador de Mísseis Naníticos"
+ NANO_MISSILE_WEAPON_SET_DESC: "Ojivas naníticas autoguiadas que sobrepujam escudos e mordem fundo a blindagem.\n§LElas conhecem o caminho de volta. Por mais longe que vão, elas sabem.§!"
+ NANO_SHIELD_SET: "Escudo Nanítico"
+ NANO_SHIELD_SET_DESC: "Um escudo regenerativo tecido de nanites vivos, selando cada brecha assim que se forma.\n§LComo ela aconchega um cobertor ao seu redor - em silêncio, sem deixar nenhum canto de fora.§!"
+ NANO_ARMOR_SET: "Armadura Nanítica"
+ NANO_ARMOR_SET_DESC: "Placas naníticas adaptativas que endurecem e se autorreparam sob fogo.\n§LEla mantém o lado mais duro voltado para fora, e o calor por dentro.§!"
+ NANO_THRUSTER_SET: "Propulsor Nanítico"
+ NANO_THRUSTER_SET_DESC: "Propulsores naníticos de alto desempenho, com velocidade subluz e esquiva excepcionais.\n§LEnquanto o rumo for você, nenhuma distância conta como longe.§!"
+ NANO_REACTOR_SET: "Reator Nanítico"
+ NANO_REACTOR_SET_DESC: "Um reator compacto movido por reações naníticas exóticas, gerando energia abundante.\n§LSeu pulso é fraco - como sua respiração enquanto dorme.§!"
+ NANO_SENSOR_SET: "Matriz de Sensores Nanítica"
+ NANO_SENSOR_SET_DESC: "Uma rede nanítica distribuída que amplia o alcance dos sensores e das hipervias.\n§LEla olha um pouco mais à frente, para que você percorra menos estradas escuras.§!"
+ NANO_JUMP_DRIVE_SET: "Motor de Salto Nanítico"
+ NANO_JUMP_DRIVE_SET_DESC: "Um motor FTL que dobra o próprio espaço-tempo, deixando apenas um passo entre os sistemas.\n§LOnde quer que você esteja na galáxia, ele aponta para o mesmo lugar.§!"

@@ -1,0 +1,388 @@
+# ==========================================
+# 小灰100% - 帝国焦点（4.5 的任务/成就系统）
+# 说明：原 common/objectives/ 目录在 4.5 已不存在（无 CObjectiveDatabase），
+#       整套任务与成就从未生效。这里迁移为帝国焦点卡：
+#         · tier 2 = 原本的 5 个任务
+#         · tier 4 = 原本的 5 个成就（更难的进阶目标）
+#       奖励沿用原有的 objective_*_complete / achievement_*_complete 修正。
+# ==========================================
+
+# ==========================================
+# 任务（tier 2）
+# ==========================================
+
+# 任务：纳米科技研究
+xiaohui_focus_nanite_research = {
+	category = development
+	tier = 2
+	background = "GFX_focus_card_background_development_tier_2"
+
+	name = "objective_nanite_research"
+	desc = "objective_nanite_research_desc"
+	hint = "objective_nanite_research_hint"
+	lore = "objective_nanite_research_desc"
+
+	possible = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+	}
+
+	condition_for_achievement = {
+		custom_tooltip = {
+			fail_text = "objective_nanite_research_hint"
+			success_text = "objective_nanite_research"
+			has_technology = tech_nano_weapons_1
+			has_technology = tech_nano_shields_1
+			has_technology = tech_nano_armor_1
+			has_technology = tech_nano_thrusters_1
+			has_technology = tech_nano_reactor_1
+			has_technology = tech_nano_sensors_1
+			has_technology = tech_nano_jump_drive_1
+		}
+	}
+
+	on_success = {
+		add_resource = { nanites = 50000 unity = 10000 }
+		add_modifier = { modifier = "objective_nanite_research_complete" days = -1 }
+		add_focus_progress = { category = development amount = 10 }
+		create_focus_completed_message = { CATEGORY = DEVELOPMENT }
+	}
+}
+
+# 任务：纳米舰队建设
+xiaohui_focus_nanite_fleet = {
+	category = conquest
+	tier = 2
+	background = "GFX_focus_card_background_conquest_tier_2"
+
+	name = "objective_nanite_fleet"
+	desc = "objective_nanite_fleet_desc"
+	hint = "objective_nanite_fleet_hint"
+	lore = "objective_nanite_fleet_desc"
+
+	possible = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+	}
+
+	condition_for_achievement = {
+		custom_tooltip = {
+			fail_text = "objective_nanite_fleet_hint"
+			success_text = "objective_nanite_fleet"
+			fleet_power > 100000
+			any_owned_ship = {
+				is_ship_class = shipclass_military
+				has_component = NANO_ENERGY_WEAPON_1
+			}
+		}
+	}
+
+	on_success = {
+		add_resource = { alloys = 10000 nanites = 20000 }
+		add_modifier = { modifier = "objective_nanite_fleet_complete" days = -1 }
+		add_focus_progress = { category = conquest amount = 10 }
+		create_focus_completed_message = { CATEGORY = CONQUEST }
+	}
+}
+
+# 任务：纳米建筑网络
+xiaohui_focus_nanite_buildings = {
+	category = development
+	tier = 2
+	background = "GFX_focus_card_background_development_tier_2"
+
+	name = "objective_nanite_buildings"
+	desc = "objective_nanite_buildings_desc"
+	hint = "objective_nanite_buildings_hint"
+	lore = "objective_nanite_buildings_desc"
+
+	possible = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+	}
+
+	condition_for_achievement = {
+		custom_tooltip = {
+			fail_text = "objective_nanite_buildings_hint"
+			success_text = "objective_nanite_buildings"
+			num_buildings = {
+				type = building_nanite_research_lab
+				value >= 3
+			}
+			num_buildings = {
+				type = building_nanite_factory
+				value >= 3
+			}
+			num_buildings = {
+				type = building_nanite_power_core
+				value >= 3
+			}
+		}
+	}
+
+	on_success = {
+		add_resource = { nanites = 30000 unity = 15000 }
+		add_modifier = { modifier = "objective_nanite_buildings_complete" days = -1 }
+		add_focus_progress = { category = development amount = 10 }
+		create_focus_completed_message = { CATEGORY = DEVELOPMENT }
+	}
+}
+
+# 任务：小灰的记忆
+xiaohui_focus_gray_memory = {
+	category = core_focus
+	tier = 2
+	background = "GFX_focus_card_background_core_tier_2"
+
+	name = "objective_gray_memory"
+	desc = "objective_gray_memory_desc"
+	hint = "objective_gray_memory_hint"
+	lore = "objective_gray_memory_desc"
+
+	possible = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+	}
+
+	condition_for_achievement = {
+		custom_tooltip = {
+			fail_text = "objective_gray_memory_hint"
+			success_text = "objective_gray_memory"
+			has_modifier = xiaohui_memory_unlocked
+		}
+	}
+
+	on_success = {
+		add_resource = { nanites = 25000 unity = 5000 }
+		add_modifier = { modifier = "objective_gray_memory_complete" days = -1 }
+		add_focus_progress = { category = development amount = 10 }
+		add_focus_progress = { category = conquest amount = 10 }
+		add_focus_progress = { category = exploration amount = 10 }
+		create_focus_completed_message = { CATEGORY = CORE }
+	}
+}
+
+# 任务：最终觉醒
+xiaohui_focus_final_awakening = {
+	category = core_focus
+	tier = 2
+	background = "GFX_focus_card_background_core_tier_2"
+
+	name = "objective_final_awakening"
+	desc = "objective_final_awakening_desc"
+	hint = "objective_final_awakening_hint"
+	lore = "objective_final_awakening_desc"
+
+	possible = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+	}
+
+	condition_for_achievement = {
+		custom_tooltip = {
+			fail_text = "objective_final_awakening_hint"
+			success_text = "objective_final_awakening"
+			has_country_flag = xiaohui_final_awakening
+		}
+	}
+
+	on_success = {
+		add_resource = { nanites = 100000 unity = 50000 influence = 300 }
+		add_modifier = { modifier = "objective_final_awakening_complete" days = -1 }
+		add_focus_progress = { category = development amount = 10 }
+		add_focus_progress = { category = conquest amount = 10 }
+		add_focus_progress = { category = exploration amount = 10 }
+		create_focus_completed_message = { CATEGORY = CORE }
+	}
+}
+
+# ==========================================
+# 成就（tier 4，进阶目标）
+# ==========================================
+
+# 成就：纳米大师
+xiaohui_focus_nanite_master = {
+	category = development
+	tier = 4
+	background = "GFX_focus_card_background_development_tier_4"
+
+	name = "achievement_nanite_master"
+	desc = "achievement_nanite_master_desc"
+	hint = "achievement_nanite_master_hint"
+	lore = "achievement_nanite_master_desc"
+
+	possible = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+	}
+
+	condition_for_achievement = {
+		custom_tooltip = {
+			fail_text = "achievement_nanite_master_hint"
+			success_text = "achievement_nanite_master"
+			has_technology = tech_nano_weapons_1
+			has_technology = tech_nano_shields_1
+			has_technology = tech_nano_armor_1
+			has_technology = tech_nano_thrusters_1
+			has_technology = tech_nano_reactor_1
+			has_technology = tech_nano_sensors_1
+			has_technology = tech_nano_jump_drive_1
+			has_country_flag = xiaohui_memory_chain_started
+		}
+	}
+
+	on_success = {
+		add_resource = { nanites = 80000 unity = 20000 }
+		add_modifier = { modifier = "achievement_nanite_master_complete" days = -1 }
+		add_focus_progress = { category = development amount = 10 }
+		create_focus_completed_message = { CATEGORY = DEVELOPMENT }
+	}
+}
+
+# 成就：纳米帝国
+xiaohui_focus_nanite_empire = {
+	category = development
+	tier = 4
+	background = "GFX_focus_card_background_development_tier_4"
+
+	name = "achievement_nanite_empire"
+	desc = "achievement_nanite_empire_desc"
+	hint = "achievement_nanite_empire_hint"
+	lore = "achievement_nanite_empire_desc"
+
+	possible = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+	}
+
+	condition_for_achievement = {
+		custom_tooltip = {
+			fail_text = "achievement_nanite_empire_hint"
+			success_text = "achievement_nanite_empire"
+			resource_stockpile_compare = {
+				resource = nanites
+				value >= 1000000
+			}
+		}
+	}
+
+	on_success = {
+		add_resource = { unity = 30000 }
+		add_modifier = { modifier = "achievement_nanite_empire_complete" days = -1 }
+		add_focus_progress = { category = development amount = 10 }
+		create_focus_completed_message = { CATEGORY = DEVELOPMENT }
+	}
+}
+
+# 成就：小灰的伴侣
+xiaohui_focus_gray_partner = {
+	category = core_focus
+	tier = 4
+	background = "GFX_focus_card_background_core_tier_4"
+
+	name = "achievement_gray_partner"
+	desc = "achievement_gray_partner_desc"
+	hint = "achievement_gray_partner_hint"
+	lore = "achievement_gray_partner_desc"
+
+	possible = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+	}
+
+	condition_for_achievement = {
+		custom_tooltip = {
+			fail_text = "achievement_gray_partner_hint"
+			success_text = "achievement_gray_partner"
+			OR = {
+				has_modifier = xiaohui_fusion
+				has_modifier = xiaohui_guardian
+			}
+		}
+	}
+
+	on_success = {
+		add_resource = { nanites = 50000 unity = 25000 }
+		add_modifier = { modifier = "achievement_gray_partner_complete" days = -1 }
+		add_focus_progress = { category = development amount = 10 }
+		add_focus_progress = { category = conquest amount = 10 }
+		add_focus_progress = { category = exploration amount = 10 }
+		create_focus_completed_message = { CATEGORY = CORE }
+	}
+}
+
+# 成就：纳米舰队司令
+xiaohui_focus_nanite_admiral = {
+	category = conquest
+	tier = 4
+	background = "GFX_focus_card_background_conquest_tier_4"
+
+	name = "achievement_nanite_admiral"
+	desc = "achievement_nanite_admiral_desc"
+	hint = "achievement_nanite_admiral_hint"
+	lore = "achievement_nanite_admiral_desc"
+
+	possible = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+	}
+
+	condition_for_achievement = {
+		custom_tooltip = {
+			fail_text = "achievement_nanite_admiral_hint"
+			success_text = "achievement_nanite_admiral"
+			fleet_power > 500000
+			num_ships > 200
+		}
+	}
+
+	on_success = {
+		add_resource = { alloys = 50000 nanites = 30000 }
+		add_modifier = { modifier = "achievement_nanite_admiral_complete" days = -1 }
+		add_focus_progress = { category = conquest amount = 10 }
+		create_focus_completed_message = { CATEGORY = CONQUEST }
+	}
+}
+
+# 成就：纳米建筑师
+xiaohui_focus_nanite_architect = {
+	category = development
+	tier = 4
+	background = "GFX_focus_card_background_development_tier_4"
+
+	name = "achievement_nanite_architect"
+	desc = "achievement_nanite_architect_desc"
+	hint = "achievement_nanite_architect_hint"
+	lore = "achievement_nanite_architect_desc"
+
+	possible = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+	}
+
+	condition_for_achievement = {
+		custom_tooltip = {
+			fail_text = "achievement_nanite_architect_hint"
+			success_text = "achievement_nanite_architect"
+			num_buildings = {
+				type = building_nanite_research_lab
+				value >= 10
+			}
+			num_buildings = {
+				type = building_nanite_factory
+				value >= 10
+			}
+			num_buildings = {
+				type = building_nanite_power_core
+				value >= 10
+			}
+		}
+	}
+
+	on_success = {
+		add_resource = { nanites = 100000 unity = 30000 }
+		add_modifier = { modifier = "achievement_nanite_architect_complete" days = -1 }
+		add_focus_progress = { category = development amount = 10 }
+		create_focus_completed_message = { CATEGORY = DEVELOPMENT }
+	}
+}

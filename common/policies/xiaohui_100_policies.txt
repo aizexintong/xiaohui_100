@@ -1,0 +1,207 @@
+# ==========================================
+# 小灰纳米主题政策
+# ==========================================
+# v6.9.0 修复：
+#   · ai_weight 的正确写法是 { weight = 0 }（旧写法 base = 0 在 4.5 无效）
+#   · ship_armor_add 是「固定值」，写 0.15 等于只加 0.15 点装甲，应为 ship_armor_mult
+#   · leader_skill_levels 在 4.5 已不存在，改为 leader_skill_add
+#   · country_trade_attractiveness 在 4.5 已不存在，改为 country_trade_produces_mult
+# ==========================================
+
+# 纳米技术政策
+nanite_technology = {
+    potential = {
+        is_ai = no
+        has_technology = tech_nano_weapons_1
+    }
+    option = {
+        ai_weight = { weight = 0 }
+        name = policy_nanite_technology_free
+        policy_flags = {
+            nanite_technology_free
+        }
+        modifier = {
+            all_technology_research_speed = 0.1
+            country_nanites_produces_mult = 0.2
+        }
+    }
+    option = {
+        ai_weight = { weight = 0 }
+        name = policy_nanite_technology_restricted
+        policy_flags = {
+            nanite_technology_restricted
+        }
+        modifier = {
+            all_technology_research_speed = -0.05
+            country_nanites_produces_mult = -0.1
+            pop_happiness = 0.05
+        }
+    }
+}
+
+# 纳米军事政策
+nanite_military = {
+    potential = {
+        is_ai = no
+        has_technology = tech_nano_weapons_1
+    }
+    option = {
+        ai_weight = { weight = 0 }
+        name = policy_nanite_military_offensive
+        policy_flags = {
+            nanite_military_offensive
+        }
+        modifier = {
+            ship_weapon_damage = 0.2
+            ship_fire_rate_mult = 0.15
+        }
+    }
+    option = {
+        ai_weight = { weight = 0 }
+        name = policy_nanite_military_defensive
+        policy_flags = {
+            nanite_military_defensive
+        }
+        modifier = {
+            # 原为 ship_armor_add = 0.15 + ship_armor_mult = 0.25，合并为 40% 装甲
+            ship_armor_mult = 0.40
+            planet_stability_add = 2
+        }
+    }
+    option = {
+        ai_weight = { weight = 0 }
+        name = policy_nanite_military_balanced
+        policy_flags = {
+            nanite_military_balanced
+        }
+        modifier = {
+            ship_weapon_damage = 0.1
+            # 原为 ship_armor_add = 0.05 + ship_armor_mult = 0.1，合并为 15% 装甲
+            ship_armor_mult = 0.15
+        }
+    }
+}
+
+# 纳米人口政策
+nanite_population = {
+    potential = {
+        is_ai = no
+        has_technology = tech_nano_thrusters_1
+    }
+    option = {
+        ai_weight = { weight = 0 }
+        name = policy_nanite_population_growth
+        policy_flags = {
+            nanite_population_growth
+        }
+        modifier = {
+            planet_pop_assembly_mult = 0.5
+            planet_pops_consumer_goods_upkeep_mult = 0.1
+        }
+    }
+    option = {
+        ai_weight = { weight = 0 }
+        name = policy_nanite_population_efficiency
+        policy_flags = {
+            nanite_population_efficiency
+        }
+        modifier = {
+            planet_jobs_produces_mult = 0.15
+            planet_pops_consumer_goods_upkeep_mult = -0.1
+        }
+    }
+}
+
+# 纳米资源政策
+nanite_resources = {
+    potential = {
+        is_ai = no
+        has_technology = tech_nano_reactor_1
+    }
+    option = {
+        ai_weight = { weight = 0 }
+        name = policy_nanite_resources_exploration
+        policy_flags = {
+            nanite_resources_exploration
+        }
+        modifier = {
+            country_nanites_produces_mult = 0.3
+            planet_miners_produces_mult = 0.2
+        }
+    }
+    option = {
+        ai_weight = { weight = 0 }
+        name = policy_nanite_resources_production
+        policy_flags = {
+            nanite_resources_production
+        }
+        modifier = {
+            planet_metallurgists_produces_mult = 0.25
+            planet_artisans_produces_mult = 0.25
+            country_nanites_produces_mult = -0.1
+        }
+    }
+}
+
+# 纳米外交政策
+nanite_diplomacy = {
+    potential = {
+        is_ai = no
+        has_technology = tech_nano_sensors_1
+    }
+    option = {
+        ai_weight = { weight = 0 }
+        name = policy_nanite_diplomacy_open
+        policy_flags = {
+            nanite_diplomacy_open
+        }
+        modifier = {
+            diplo_weight_mult = 0.2
+            country_trade_produces_mult = 0.15
+            country_border_friction_mult = -0.25
+        }
+    }
+    option = {
+        ai_weight = { weight = 0 }
+        name = policy_nanite_diplomacy_isolationist
+        policy_flags = {
+            nanite_diplomacy_isolationist
+        }
+        modifier = {
+            country_border_friction_mult = 0.5
+            diplo_weight_mult = -0.1
+            planet_stability_add = 5
+        }
+    }
+}
+
+# 纳米隐私政策
+nanite_privacy = {
+    potential = {
+        is_ai = no
+        has_country_flag = xiaohui_memory_chain_started
+    }
+    option = {
+        ai_weight = { weight = 0 }
+        name = policy_nanite_privacy_shared
+        policy_flags = {
+            nanite_privacy_shared
+        }
+        modifier = {
+            pop_happiness = 0.1
+            country_unity_produces_mult = 0.15
+            leader_skill_add = 1
+        }
+    }
+    option = {
+        ai_weight = { weight = 0 }
+        name = policy_nanite_privacy_private
+        policy_flags = {
+            nanite_privacy_private
+        }
+        modifier = {
+            pop_happiness = -0.05
+            pop_government_ethic_attraction = 0.1
+        }
+    }
+}

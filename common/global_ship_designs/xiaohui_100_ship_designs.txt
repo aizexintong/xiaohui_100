@@ -1,0 +1,389 @@
+# ==========================================
+# 小灰纳米舰队舰船设计（v6.1.0 重写）
+# 说明：原文件放在 common/ship_design/（4.5 不读取该目录），且使用 2.x 语法
+#       （corvette_stern_1 等 section 模板不存在、槽位名必须大写、design 内
+#        不能写 required_component_set），因此纳米舰船从未真正存在。
+#       这里改为 common/global_ship_designs 的现代语法，供事件
+#       （xiaohui_give_nano_fleet）直接发放。
+# ==========================================
+
+# 纳米护卫舰
+ship_design = {
+	name = "NAME_Nano_Corvette"
+	ship_size = corvette
+	is_event_design = yes
+
+	section = {
+		template = "CORVETTE_MID_S3"
+		slot = "mid"
+
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "NANO_ENERGY_WEAPON_1"
+		}
+		component = {
+			slot = "SMALL_GUN_02"
+			template = "NANO_ENERGY_WEAPON_1"
+		}
+		component = {
+			slot = "SMALL_GUN_03"
+			template = "NANO_ENERGY_WEAPON_1"
+		}
+		component = {
+			slot = "SMALL_UTILITY_1"
+			template = "NANO_SHIELD_1"
+		}
+		component = {
+			slot = "SMALL_UTILITY_2"
+			template = "NANO_SHIELD_1"
+		}
+		component = {
+			slot = "SMALL_UTILITY_3"
+			template = "NANO_ARMOR_1"
+		}
+	}
+
+	required_component = "NANO_REACTOR_1"
+	required_component = "NANO_THRUSTER_1"
+	required_component = "NANO_SENSOR_1"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_SWARM_BASIC"
+}
+
+# 纳米驱逐舰
+ship_design = {
+	name = "NAME_Nano_Destroyer"
+	ship_size = destroyer
+	is_event_design = yes
+
+	section = {
+		template = "DESTROYER_BOW_M1S2"
+		slot = "bow"
+
+		component = {
+			slot = "MEDIUM_GUN_01"
+			template = "NANO_KINETIC_WEAPON_2"
+		}
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "NANO_ENERGY_WEAPON_1"
+		}
+		component = {
+			slot = "SMALL_GUN_02"
+			template = "NANO_ENERGY_WEAPON_1"
+		}
+		component = {
+			slot = "SMALL_UTILITY_1"
+			template = "NANO_SHIELD_1"
+		}
+		component = {
+			slot = "SMALL_UTILITY_2"
+			template = "NANO_SHIELD_1"
+		}
+		component = {
+			slot = "SMALL_UTILITY_3"
+			template = "NANO_SHIELD_1"
+		}
+		component = {
+			slot = "SMALL_UTILITY_4"
+			template = "NANO_ARMOR_1"
+		}
+		component = {
+			slot = "SMALL_UTILITY_5"
+			template = "NANO_ARMOR_1"
+		}
+		component = {
+			slot = "SMALL_UTILITY_6"
+			template = "NANO_ARMOR_1"
+		}
+	}
+
+	section = {
+		template = "DESTROYER_STERN_M1"
+		slot = "stern"
+
+		component = {
+			slot = "MEDIUM_GUN_01"
+			template = "NANO_KINETIC_WEAPON_2"
+		}
+	}
+
+	required_component = "NANO_REACTOR_1"
+	required_component = "NANO_THRUSTER_1"
+	required_component = "NANO_SENSOR_1"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_LINE_BASIC"
+}
+
+# 纳米巡洋舰
+ship_design = {
+	name = "NAME_Nano_Cruiser"
+	ship_size = cruiser
+	is_event_design = yes
+
+	section = {
+		template = "CRUISER_BOW_M2"
+		slot = "bow"
+
+		component = {
+			slot = "MEDIUM_GUN_01"
+			template = "NANO_KINETIC_WEAPON_2"
+		}
+		component = {
+			slot = "MEDIUM_GUN_02"
+			template = "NANO_MISSILE_WEAPON_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_1"
+			template = "NANO_SHIELD_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_2"
+			template = "NANO_SHIELD_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_3"
+			template = "NANO_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_4"
+			template = "NANO_ARMOR_2"
+		}
+	}
+
+	section = {
+		template = "CRUISER_MID_M3"
+		slot = "mid"
+
+		component = {
+			slot = "MEDIUM_GUN_01"
+			template = "NANO_ENERGY_WEAPON_2"
+		}
+		component = {
+			slot = "MEDIUM_GUN_02"
+			template = "NANO_ENERGY_WEAPON_2"
+		}
+		component = {
+			slot = "MEDIUM_GUN_03"
+			template = "NANO_MISSILE_WEAPON_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_1"
+			template = "NANO_SHIELD_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_2"
+			template = "NANO_SHIELD_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_3"
+			template = "NANO_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_4"
+			template = "NANO_ARMOR_2"
+		}
+	}
+
+	section = {
+		template = "CRUISER_STERN_M1"
+		slot = "stern"
+
+		component = {
+			slot = "MEDIUM_GUN_01"
+			template = "NANO_KINETIC_WEAPON_2"
+		}
+	}
+
+	required_component = "NANO_REACTOR_1"
+	required_component = "NANO_THRUSTER_1"
+	required_component = "NANO_SENSOR_1"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_LINE_BASIC"
+}
+
+# 纳米战列舰
+ship_design = {
+	name = "NAME_Nano_Battleship"
+	ship_size = battleship
+	is_event_design = yes
+
+	section = {
+		template = "BATTLESHIP_BOW_L2"
+		slot = "bow"
+
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "NANO_MISSILE_WEAPON_3"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "NANO_MISSILE_WEAPON_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "NANO_SHIELD_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "NANO_SHIELD_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "NANO_ARMOR_3"
+		}
+	}
+
+	section = {
+		template = "BATTLESHIP_MID_L3"
+		slot = "mid"
+
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "NANO_ENERGY_WEAPON_3"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "NANO_KINETIC_WEAPON_3"
+		}
+		component = {
+			slot = "LARGE_GUN_03"
+			template = "NANO_MISSILE_WEAPON_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "NANO_SHIELD_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "NANO_ARMOR_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "NANO_ARMOR_3"
+		}
+	}
+
+	section = {
+		template = "BATTLESHIP_STERN_L1"
+		slot = "stern"
+
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "NANO_KINETIC_WEAPON_3"
+		}
+	}
+
+	required_component = "NANO_REACTOR_1"
+	required_component = "NANO_THRUSTER_1"
+	required_component = "NANO_SENSOR_1"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_BASIC"
+}
+
+# 小灰专属旗舰（泰坦）
+ship_design = {
+	name = "NAME_Gray_Flagship"
+	ship_size = titan
+	is_event_design = yes
+
+	section = {
+		template = "TITAN_BOW"
+		slot = "bow"
+
+		component = {
+			slot = "TITANIC_01"
+			template = "NANO_TITAN_WEAPON_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "NANO_SHIELD_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "NANO_SHIELD_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "NANO_SHIELD_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_4"
+			template = "NANO_ARMOR_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_5"
+			template = "NANO_ARMOR_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_6"
+			template = "NANO_ARMOR_3"
+		}
+	}
+
+	section = {
+		template = "TITAN_MID"
+		slot = "mid"
+
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "NANO_ENERGY_WEAPON_3"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "NANO_ENERGY_WEAPON_3"
+		}
+		component = {
+			slot = "LARGE_GUN_03"
+			template = "NANO_MISSILE_WEAPON_3"
+		}
+		component = {
+			slot = "LARGE_GUN_04"
+			template = "NANO_MISSILE_WEAPON_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "NANO_SHIELD_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "NANO_SHIELD_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "NANO_SHIELD_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_4"
+			template = "NANO_ARMOR_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_5"
+			template = "NANO_ARMOR_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_6"
+			template = "NANO_ARMOR_3"
+		}
+	}
+
+	section = {
+		template = "TITAN_STERN"
+		slot = "stern"
+
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "NANO_KINETIC_WEAPON_3"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "NANO_KINETIC_WEAPON_3"
+		}
+	}
+
+	required_component = "NANO_REACTOR_1"
+	required_component = "NANO_THRUSTER_1"
+	required_component = "NANO_SENSOR_1"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+}

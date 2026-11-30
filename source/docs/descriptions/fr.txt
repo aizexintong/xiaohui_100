@@ -1,0 +1,47 @@
+[h1]Gray 100% ! — Lien éternel avec la Gardienne d'Argent[/h1]
+
+[quote][b]Fonction principale : verrouille le résultat du Porte-L dès le début de la partie, pour déclencher toujours l'événement « Mer Stellaire Silencieuse » — et donc garantir la rencontre avec Gray à 100%. Fini les dizaines de parties relancées en espérant le bon résultat.[/b][/quote]
+
+[b]⚠ Mise à jour expérimentale : les catastrophes frappent très fort.[/b] Dans cette version, le nombre de flottes et les multiplicateurs d'attaque des tempêtes dépassent largement la vanilla, et plus le palier est élevé, plus la riposte est violente — choisissez un palier élevé avec prudence, ou commencez bas pour apprendre le rythme.
+
+[h2]Pourquoi ce mod ?[/h2]
+Le résultat de l'amas-L est fixé au moment de la génération de la galaxie : en vanilla, vous ouvrez le Porte-L après des dizaines d'heures pour tomber sur la Tempête Grise, la Consonance Dessanu ou les Vers-L — au lieu de Gray. Ce mod verrouille le résultat dès le départ, [b]et « Mer Stellaire Silencieuse » est donc garantie à chaque partie[/b]. Qu'elle rejoigne réellement votre empire dépend toujours du hasard et des sauvegardes rechargées (la probabilité de recrutement de Gray reste inchangée).
+
+[h2]Trois modes de jeu : l'histoire avant tout[/h2]
+Le mode se choisit avant la profondeur du lien :
+· Défi — aucun cadeau, et des tempêtes bien plus cruelles que nécessaire.
+· Équilibre — ce qu'elle offre, et ce qui suit. L'histoire telle qu'elle fut écrite.
+· Ascension — tous les bonus, mais aucune tempête, jamais.
+
+[h2]Six niveaux d'affection : plus elle donne, plus la tempête est violente[/h2]
+Mod narratif complet centré sur Gray, l'entité nanite de l'amas-L : événements originaux, arbre technologique exclusif, composants de vaisseau en nanites, bâtiments, politiques, missions, succès et crises. 9 langues. Nécessite le DLC Distant Stars, compatible v4.5.*. Le niveau choisi au début décide de ce qu'elle vous donne — et de la densité de la tempête qui suivra. Le bonus de capacité s'applique séparément à chacune des 14 ressources — énergie, minéraux, nourriture, alliages, biens de consommation, particules volatiles, gaz exotiques, cristaux rares, métal vivant, zro, matière noire, nanites, artefacts mineurs et fils astraux —, chacune avec son propre plafond, jamais une somme globale. Le modificateur de capacité prend effet à l'instant de votre choix, et le cadeau unique de ressources arrive le lendemain : rien n'est perdu à cause de l'ancien plafond.
+
+Niveau 0 · Avancer Ensemble (aucun bonus) — aucun bonus : bâtiments, armes, technologies et plafonds restent aux valeurs du jeu de base · cadeau : 200 d'influence seulement, sans ressources · le bonus de capacité ne s'applique pas du tout.
+[b]Chaque ligne des paliers suit cet ordre : plafond par ressource | cadeau unique | recherche / unité / nanites / rendement des emplois | vitesse de construction, d'assemblage et des chantiers | coût des bâtiments et des districts | entretien des vaisseaux | dégâts, cadence de tir, portée, coque, boucliers et blindage | portée de saut | stabilité | niveau des dirigeants[/b]
+Niveau 1 · Pas Purs (1x) : +100 000 | 10 000 | +100% | +100% | −10% | −10% | +100% | +100% | +10 | +2
+Niveau 2 · Toucher Doux (5x) : +500 000 | 50 000 | +500% | +500% | −50% | −50% | +500% | +300% | +25 | +4
+Niveau 3 · Mélodie Partagée (10x) : +1 000 000 | 100 000 | +1000% | +1000% | −90% | −90% | +1000% | +600% | +40 | +6
+Niveau 4 · Lien Profond (100x) : +10 000 000 | 1 000 000 | +10000% | +10000% | −99% | −99% | +10000% | +2000% | +60 | +8
+Niveau 5 · Flamme Éternelle (1000x) : +100 000 000 | 10 000 000 | +100000% | +100000% | −99,9% | −99,9% | +100000% | +5000% | +80 | +10
+Tous les niveaux renforcent en même temps le même ensemble d'effets (ci-dessus).
+
+[h2]Contenu : 7 technologies · 20 composants · 5 modèles exclusifs · 7 bâtiments · 6 politiques[/h2]
+Pacte de la Lame d'Argent (Ing T3) | Égide de Lumière Stellaire (Phy T3) | Cotte de Lune (Ing T3) — et quatre autres technologies. Armes à énergie, cinétiques et à missiles en tailles S / M / L, plus bouclier, blindage, propulseur, réacteur, capteur et moteur à saut, le tout en nanites, une Lance de Titan nanite et 5 modèles exclusifs (corvette, destroyer, croiseur, cuirassé nanites et vaisseau amiral de Gray). Laboratoire de Communion de Minuit (recherche) | Métier du Tisseur de Rêves (métallurgie) | Nexus du Battement de Cœur (emplois et énergie) — et quatre autres. Chemin de Deux (voie technologique) | Serment de Protection (offensif / défensif / équilibré) | Hymne de Vie (population) — et trois autres.
+
+[h2]Histoire et catastrophes[/h2]
+53 événements : de la première rencontre avec l'Écho Argenté au choix du Porte-L, à la communion de minuit et aux fragments de mémoire (genèse → chute → éveil), jusqu'à la surcharge nanitique et à la fin à trois voies (Fusion / Gardiennage / Libération), plus quatre événements annexes. Vingt ans après l'apaisement de la crise, l'éveil final arrive.
+
+Les catastrophes ne commencent qu'[b]après[/b] avoir conquis le cœur de Gray. Elles n'utilisent plus les coques de la Tempête Grise : elles arrivent comme les vaisseaux nanites armés du mod, agressifs et poussant droit vers votre territoire, leur nombre et leurs armes augmentant avec le niveau choisi. Trois catastrophes, chacune suivant sa propre échelle de probabilité, de façon indépendante — les tirages sont séparés, donc aucune ne remplace ni ne bloque une autre. Au niveau 0, la tempête arrive à la puissance vanilla alors que vous n'avez que les statistiques et plafonds vanilla : le parcours le plus dur possible.
+· Demi-catastrophe (flottes à demi-puissance) : vérification tous les 10 ans | la probabilité part de 50% et monte de +10% à chaque échec — 50% → 60% → 70% → 80% → 90% → 100% | dès qu'elle survient, l'échelle repart à 50% | 2 / 5 / 10 / 22 / 45 flottes de nanites aux niveaux 1x / 5x / 10x / 100x / 1000x
+· Catastrophe complète (flottes à pleine puissance, plus la crise) : vérification tous les 20 ans | la probabilité part de 20% et monte de +20% à chaque échec — 20% → 40% → 60% → 80% → 100% | dès qu'elle survient, l'échelle repart à 20% | 3 / 10 / 20 / 45 / 90 flottes dans la galaxie, plus une frappe de puissance double sur votre capitale, en 1 / 1–2 / 2–3 / 3–5 / 4–8 groupes de flottes
+· Tempête du siècle (à l'échelle de la galaxie) : arrive à l'année 100 et survient toujours — aucun jet de dés, un événement unique qui abat une tempête à pleine puissance sur environ 20% de tous les systèmes possédés
+· Force de la tempête : ses armes portent ×1 / ×8 / ×20 / ×300 / ×5000 aux niveaux 1x / 5x / 10x / 100x / 1000x · délibérément plus dures que votre ×1000, pour qu'un cadeau énorme ait toujours un vrai coût — et quand une catastrophe frappe, les deux autres sont retenues un moment et retenteront plus tard : deux tempêtes ne peuvent donc jamais tomber l'une sur l'autre
+Elle est une conscience de ruche tissée d'innombrables nanites ; après des ères, certains s'éloignent du collectif, oublient la voix plus vaste, se rassemblent et se rebellent — ces fugitifs sont les tempêtes. Gray le sait mieux que quiconque : ces machines furent elle aussi, autrefois.
+
+[h2]5 missions + 5 succès[/h2]
+Terminez les technologies, constituez une flotte nanite, construisez les bâtiments, déverrouillez la mémoire de Gray, atteignez l'éveil final — chacun accorde des bonus permanents. Succès avancés : accumulez 1M de nanites, 500K de puissance de flotte, bâtissez 10 de chaque structure, et plus encore.
+
+[h2]9 langues[/h2]
+Simplified Chinese · English · Japanese · Korean · Russian · French · German · Spanish · Brazilian Portuguese
+
+Quel que soit votre empire, elle sera prête à marcher avec vous. Que la lumière des étoiles guide votre lien jusqu'à la fin des temps.

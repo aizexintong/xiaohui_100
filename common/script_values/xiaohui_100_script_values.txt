@@ -1,0 +1,152 @@
+# ==========================================
+# 小灰100% - 覆写原版「运行储备上限」（Nomads DLC）
+# ==========================================
+# 为什么必须覆写：
+#   游牧帝国（is_nomadic = yes）的能量币 / 矿物并不存在 country_resource_max_* 里，
+#   而是走「运行储备（Operational Reserves）」这一局势数值，
+#   上限由原版 script_value nomad_max_operational_reserves 决定
+#   （common/script_values/08_script_values_nomads.txt）。
+#   本 MOD 的五个爱意档位只加了 country_resource_max_*_add，
+#   对游牧帝国完全不起作用 —— 这就是「游牧储备上限好像没变」的原因。
+#
+# 实现方式：
+#   common 目录是 Last-In-Only-Serve（后读到的同名定义覆盖先读到的），
+#   所以这里定义同名 script_value，把原版公式【逐字复制】后，
+#   再追加本 MOD 的档位加成（与 love_* 修正里的 country_resource_max_* 同阶梯）。
+#   没有安装 Nomads DLC 时，本文件里的 script_value 没有任何引用，纯粹是死数据，不会报错。
+#
+# 档位加成（与 xiaohui_love_1 / _5 / _10 / _100 / _1000 的资源上限同一阶梯）：
+#   1 档 +100,000 / 2 档 +500,000 / 3 档 +1,000,000 / 4 档 +10,000,000 / 5 档 +100,000,000
+#   变量 xiaohui_tier 未设置（旧存档）时全部不生效，维持原版 15,000 的基础上限。
+#   必须带 is_variable_set：check_variable 作用在不存在的变量上会刷脚本错误。
+# ==========================================
+
+nomad_max_operational_reserves = {
+	base = @nomad_reserves_base
+
+	# ---- 以下六段为原版公式，逐字复制（08_script_values_nomads.txt） ----
+	# 每艘 I 级方舟舰
+	complex_trigger_modifier = {
+		trigger = count_owned_fleet
+		parameters = {
+			limit = {
+				any_owned_ship = {
+					is_arkship_tier_1 = yes
+				}
+			}
+		}
+		mode = add
+		multiplier = @nomad_reserves_per_tier_1
+	}
+	# 每艘 II 级方舟舰
+	complex_trigger_modifier = {
+		trigger = count_owned_fleet
+		parameters = {
+			limit = {
+				any_owned_ship = {
+					is_arkship_tier_2 = yes
+				}
+			}
+		}
+		mode = add
+		multiplier = @nomad_reserves_per_tier_2
+	}
+	# 每艘 III 级方舟舰
+	complex_trigger_modifier = {
+		trigger = count_owned_fleet
+		parameters = {
+			limit = {
+				any_owned_ship = {
+					is_arkship_tier_3 = yes
+				}
+			}
+		}
+		mode = add
+		multiplier = @nomad_reserves_per_tier_3
+	}
+	# 民用方舟舰：I 级
+	complex_trigger_modifier = {
+		trigger = count_owned_fleet
+		parameters = {
+			limit = {
+				any_owned_ship = {
+					is_arkship_tier_1 = yes
+					is_civilian_arkship = yes
+				}
+			}
+		}
+		mode = add
+		multiplier = @nomad_reserves_civilian_per_tier_1
+	}
+	# 民用方舟舰：II 级
+	complex_trigger_modifier = {
+		trigger = count_owned_fleet
+		parameters = {
+			limit = {
+				any_owned_ship = {
+					is_arkship_tier_2 = yes
+					is_civilian_arkship = yes
+				}
+			}
+		}
+		mode = add
+		multiplier = @nomad_reserves_civilian_per_tier_2
+	}
+	# 民用方舟舰：III 级
+	complex_trigger_modifier = {
+		trigger = count_owned_fleet
+		parameters = {
+			limit = {
+				any_owned_ship = {
+					is_arkship_tier_3 = yes
+					is_civilian_arkship = yes
+				}
+			}
+		}
+		mode = add
+		multiplier = @nomad_reserves_civilian_per_tier_3
+	}
+	# ---- 原版公式到此为止 ----
+
+	# ---- 本 MOD 档位加成（五段互斥） ----
+	# 1 档 · 纯白足迹
+	modifier = {
+		add = 100000
+		has_country_flag = xiaohui_100_mod_active
+		is_nomadic = yes
+		is_variable_set = xiaohui_tier
+		check_variable = { which = xiaohui_tier value >= 1 value < 2 }
+	}
+	# 2 档 · 温柔触碰
+	modifier = {
+		add = 500000
+		has_country_flag = xiaohui_100_mod_active
+		is_nomadic = yes
+		is_variable_set = xiaohui_tier
+		check_variable = { which = xiaohui_tier value >= 2 value < 3 }
+	}
+	# 3 档 · 共鸣旋律
+	modifier = {
+		add = 1000000
+		has_country_flag = xiaohui_100_mod_active
+		is_nomadic = yes
+		is_variable_set = xiaohui_tier
+		check_variable = { which = xiaohui_tier value >= 3 value < 4 }
+	}
+	# 4 档 · 深度羁绊
+	modifier = {
+		add = 10000000
+		has_country_flag = xiaohui_100_mod_active
+		is_nomadic = yes
+		is_variable_set = xiaohui_tier
+		check_variable = { which = xiaohui_tier value >= 4 value < 5 }
+	}
+	# 5 档 · 永恒之火
+	modifier = {
+		add = 100000000
+		has_country_flag = xiaohui_100_mod_active
+		is_nomadic = yes
+		is_variable_set = xiaohui_tier
+		check_variable = { which = xiaohui_tier value >= 5 }
+	}
+}

@@ -1,0 +1,297 @@
+# ==========================================
+# 小灰纳米科技树
+# ==========================================
+# 纳米科技基础
+tech_nano_weapons_1 = {
+	icon = "GFX_xiaohui_tech_nano_weapons_1"
+	cost = 5000
+	area = engineering
+	tier = 3
+	category = {
+		materials
+	}
+	prerequisites = {
+		"tech_ship_armor_3"
+		"tech_lasers_4"
+	}
+	potential = {
+		is_ai = no
+	}
+	weight = 100
+	gateway = materials
+	modifier = {
+		ship_weapon_damage = 0.1
+	}
+	weight_modifier = {
+		factor = 1.5
+		modifier = {
+			factor = 1.25
+			any_owned_leader = {
+				leader_class = scientist
+				has_trait = leader_trait_expertise_materials
+			}
+		}
+	}
+	ai_weight = {
+		factor = 2
+		modifier = {
+			factor = 1.25
+			any_owned_leader = {
+				leader_class = scientist
+				has_trait = leader_trait_expertise_materials
+			}
+		}
+	}
+}
+
+# 纳米护盾技术
+tech_nano_shields_1 = {
+	icon = "GFX_xiaohui_tech_nano_shields_1"
+	cost = 4000
+	area = physics
+	tier = 3
+	category = {
+		field_manipulation
+	}
+	prerequisites = {
+		"tech_shields_3"
+	}
+	potential = {
+		is_ai = no
+	}
+	weight = 100
+	gateway = field_manipulation
+	modifier = {
+		ship_shield_add = 0.2
+	}
+	weight_modifier = {
+		factor = 1.5
+		modifier = {
+			factor = 1.25
+			any_owned_leader = {
+				leader_class = scientist
+				has_trait = leader_trait_expertise_field_manipulation
+			}
+		}
+	}
+	ai_weight = {
+		factor = 2
+		modifier = {
+			factor = 1.25
+			any_owned_leader = {
+				leader_class = scientist
+				has_trait = leader_trait_expertise_field_manipulation
+			}
+		}
+	}
+}
+
+# 纳米装甲技术
+tech_nano_armor_1 = {
+	icon = "GFX_xiaohui_tech_nano_armor_1"
+	cost = 4000
+	area = engineering
+	tier = 3
+	category = {
+		materials
+	}
+	prerequisites = {
+		"tech_ship_armor_4"
+	}
+	potential = {
+		is_ai = no
+	}
+	weight = 100
+	gateway = materials
+	modifier = {
+		ship_armor_mult = 0.2
+	}
+	weight_modifier = {
+		factor = 1.5
+		modifier = {
+			factor = 1.25
+			any_owned_leader = {
+				leader_class = scientist
+				has_trait = leader_trait_expertise_materials
+			}
+		}
+	}
+	ai_weight = {
+		factor = 2
+		modifier = {
+			factor = 1.25
+			any_owned_leader = {
+				leader_class = scientist
+				has_trait = leader_trait_expertise_materials
+			}
+		}
+	}
+}
+
+# 纳米推进器技术
+tech_nano_thrusters_1 = {
+	icon = "GFX_xiaohui_tech_nano_thrusters_1"
+	cost = 4000
+	area = engineering
+	tier = 3
+	category = {
+		propulsion
+	}
+	prerequisites = {
+		"tech_thrusters_4"
+	}
+	potential = {
+		is_ai = no
+	}
+	weight = 100
+	gateway = propulsion
+	modifier = {
+		ship_speed_mult = 0.2
+		ship_evasion_mult = 0.1
+	}
+	weight_modifier = {
+		factor = 1.5
+		modifier = {
+			factor = 1.25
+			any_owned_leader = {
+				leader_class = scientist
+				has_trait = leader_trait_expertise_propulsion
+			}
+		}
+	}
+	ai_weight = {
+		factor = 2
+		modifier = {
+			factor = 1.25
+			any_owned_leader = {
+				leader_class = scientist
+				has_trait = leader_trait_expertise_propulsion
+			}
+		}
+	}
+}
+
+# 纳米反应堆技术
+tech_nano_reactor_1 = {
+	icon = "GFX_xiaohui_tech_nano_reactor_1"
+	cost = 5000
+	area = physics
+	tier = 3
+	category = {
+		particles
+	}
+	prerequisites = {
+		"tech_reactor_boosters_3"
+	}
+	potential = {
+		is_ai = no
+	}
+	weight = 100
+	gateway = particles
+	weight_modifier = {
+		factor = 1.5
+		modifier = {
+			factor = 1.25
+			any_owned_leader = {
+				leader_class = scientist
+				has_trait = leader_trait_expertise_particles
+			}
+		}
+	}
+	ai_weight = {
+		factor = 2
+		modifier = {
+			factor = 1.25
+			any_owned_leader = {
+				leader_class = scientist
+				has_trait = leader_trait_expertise_particles
+			}
+		}
+	}
+}
+
+# 纳米传感器技术
+tech_nano_sensors_1 = {
+	icon = "GFX_xiaohui_tech_nano_sensors_1"
+	cost = 3000
+	area = physics
+	tier = 2
+	category = {
+		computing
+	}
+	prerequisites = {
+		"tech_sensors_3"
+	}
+	potential = {
+		is_ai = no
+	}
+	weight = 100
+	gateway = computing
+	modifier = {
+		ship_sensor_range_add = 1
+		ship_hyperlane_range_add = 1
+	}
+	weight_modifier = {
+		factor = 1.5
+		modifier = {
+			factor = 1.25
+			any_owned_leader = {
+				leader_class = scientist
+				has_trait = leader_trait_expertise_computing
+			}
+		}
+	}
+	ai_weight = {
+		factor = 2
+		modifier = {
+			factor = 1.25
+			any_owned_leader = {
+				leader_class = scientist
+				has_trait = leader_trait_expertise_computing
+			}
+		}
+	}
+}
+
+# 纳米跳跃驱动技术
+tech_nano_jump_drive_1 = {
+	icon = "GFX_xiaohui_tech_nano_jump_drive_1"
+	cost = 10000
+	area = physics
+	tier = 4
+	category = {
+		field_manipulation
+	}
+	prerequisites = {
+		"tech_hyper_drive_3"
+		"tech_nano_shields_1"
+	}
+	potential = {
+		is_ai = no
+	}
+	weight = 50
+	gateway = field_manipulation
+	modifier = {
+		ship_windup_mult = -0.25
+	}
+	weight_modifier = {
+		factor = 1.5
+		modifier = {
+			factor = 1.25
+			any_owned_leader = {
+				leader_class = scientist
+				has_trait = leader_trait_expertise_field_manipulation
+			}
+		}
+	}
+	ai_weight = {
+		factor = 2
+		modifier = {
+			factor = 1.25
+			any_owned_leader = {
+				leader_class = scientist
+				has_trait = leader_trait_expertise_field_manipulation
+			}
+		}
+	}
+}

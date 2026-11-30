@@ -1,0 +1,87 @@
+# ==========================================
+# 小灰100% - 决议
+# 说明：
+#   · 与小灰交流：进入日常互动事件，并提升"羁绊"（可在帝国修正列表查看等级）
+#   · 寻找灰风：主动唤醒原版 L 星团中的灰风（原版 graygoo 事件链）
+# 全部决议仅玩家可用（is_ai = no），且 ai_weight = 0
+# ==========================================
+
+# 与小灰交流（L 星门开启后可用，30 天冷却，羁绊 +3）
+xiaohui_talk_with_gray = {
+	icon = decision_resources
+	sound = event_administrative_work
+
+	potential = {
+		owner = {
+			is_ai = no
+			has_country_flag = xiaohui_100_mod_active
+			has_country_flag = xiaohui_lgate_processed
+			NOT = { has_country_flag = xiaohui_talk_cooldown }
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		owner = {
+			set_timed_country_flag = { flag = xiaohui_talk_cooldown days = 30 }
+			xiaohui_add_bond = { AMOUNT = 3 }
+			# 小灰的礼物按馈赠档位缩放
+			xiaohui_tier_gift = yes
+			random_list = {
+				15 = { country_event = { id = xiaohui_100.3 } }
+				12 = { country_event = { id = xiaohui_100.6 } }
+				10 = { country_event = { id = xiaohui_100.10 } }
+				10 = { country_event = { id = xiaohui_100.12 } }
+				10 = { country_event = { id = xiaohui_100.31 } }
+				8 = { country_event = { id = xiaohui_100.32 } }
+				12 = { country_event = { id = xiaohui_100.20 } }
+				10 = { country_event = { id = xiaohui_100.21 } }
+				8 = { country_event = { id = xiaohui_100.22 } }
+				5 = { country_event = { id = xiaohui_100.23 } }
+			}
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+# 寻找灰风（尚未与灰风相遇时可用，90 天冷却）
+xiaohui_find_gray = {
+	icon = decision_deal
+	sound = event_administrative_work
+
+	potential = {
+		owner = {
+			is_ai = no
+			has_country_flag = xiaohui_100_mod_active
+			has_country_flag = xiaohui_lgate_processed
+			NOT = { has_country_flag = xiaohui_find_gray_cooldown }
+			NOT = { any_country = { is_country_type = gray } }
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		owner = {
+			set_timed_country_flag = { flag = xiaohui_find_gray_cooldown days = 90 }
+			# 事件 100.17 自带 720 天「防止反复弹窗」冷却；决议是玩家主动催她，
+			# 所以先清掉该标记，让这一次必定能触发。
+			remove_country_flag = xiaohui_gray_offer_cooldown
+			# 先触发"母星发现未注册智能生命"剧情，再由玩家邀请她加入
+			# （最终会启动原版灰风获取事件链 graygoo.401 -> graygoo.499）
+			country_event = { id = xiaohui_100.17 }
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}

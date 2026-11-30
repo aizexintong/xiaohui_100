@@ -1,0 +1,56 @@
+# ==========================================
+# 小灰100% 科技图标定义
+# 所有图标尺寸：52×52 DDS
+# 放置路径：gfx/interface/icons/technologies/
+# ==========================================
+
+spriteTypes = {
+    spriteType = {
+        name = "GFX_xiaohui_tech_nano_weapons_1"
+        textureFile = "gfx/interface/icons/technologies/tech_nano_weapons_1.dds"
+        noOfFrames = 1
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "GFX_xiaohui_tech_nano_shields_1"
+        textureFile = "gfx/interface/icons/technologies/tech_nano_shields_1.dds"
+        noOfFrames = 1
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "GFX_xiaohui_tech_nano_armor_1"
+        textureFile = "gfx/interface/icons/technologies/tech_nano_armor_1.dds"
+        noOfFrames = 1
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "GFX_xiaohui_tech_nano_thrusters_1"
+        textureFile = "gfx/interface/icons/technologies/tech_nano_thrusters_1.dds"
+        noOfFrames = 1
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "GFX_xiaohui_tech_nano_reactor_1"
+        textureFile = "gfx/interface/icons/technologies/tech_nano_reactor_1.dds"
+        noOfFrames = 1
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "GFX_xiaohui_tech_nano_sensors_1"
+        textureFile = "gfx/interface/icons/technologies/tech_nano_sensors_1.dds"
+        noOfFrames = 1
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "GFX_xiaohui_tech_nano_jump_drive_1"
+        textureFile = "gfx/interface/icons/technologies/tech_nano_jump_drive_1.dds"
+        noOfFrames = 1
+        alwaysTransparent = yes
+    }
+}

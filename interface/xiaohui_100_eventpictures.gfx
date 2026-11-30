@@ -1,0 +1,103 @@
+# ==========================================
+# 小灰100% 事件图片定义
+# 所有图标尺寸：450×150 PNG
+# 放置路径：gfx/event_pictures/
+# ==========================================
+
+spriteTypes = {
+    spriteType = {
+        name = "xiaohui_encounter"
+        textureFile = "gfx/event_pictures/xiaohui_encounter.png"
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_future"
+        textureFile = "gfx/event_pictures/xiaohui_future.png"
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_present"
+        textureFile = "gfx/event_pictures/xiaohui_present.png"
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_nanite_research"
+        textureFile = "gfx/event_pictures/xiaohui_nanite_research.png"
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_nanite_factory"
+        textureFile = "gfx/event_pictures/xiaohui_nanite_factory.png"
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_nanite_power_core"
+        textureFile = "gfx/event_pictures/xiaohui_nanite_power_core.png"
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_nanite_reproduction"
+        textureFile = "gfx/event_pictures/xiaohui_nanite_reproduction.png"
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_nanite_command"
+        textureFile = "gfx/event_pictures/xiaohui_nanite_command.png"
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_nanite_jump"
+        textureFile = "gfx/event_pictures/xiaohui_nanite_jump.png"
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_gray_temple"
+        textureFile = "gfx/event_pictures/xiaohui_gray_temple.png"
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_nanostorm"
+        textureFile = "gfx/event_pictures/xiaohui_nanostorm.png"
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_nanoinvasion"
+        textureFile = "gfx/event_pictures/xiaohui_nanoinvasion.png"
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_nanofusion"
+        textureFile = "gfx/event_pictures/xiaohui_nanofusion.png"
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_nanoecho"
+        textureFile = "gfx/event_pictures/xiaohui_nanoecho.png"
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_starfield"
+        textureFile = "gfx/event_pictures/xiaohui_starfield.png"
+        alwaysTransparent = yes
+    }
+
+    spriteType = {
+        name = "xiaohui_gray_portrait"
+        textureFile = "gfx/event_pictures/xiaohui_gray_portrait.png"
+        alwaysTransparent = yes
+    }
+}

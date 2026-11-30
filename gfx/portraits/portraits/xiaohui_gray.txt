@@ -1,0 +1,5 @@
+# 小灰（Gray）专用立绘声明
+# 平铺 2D 立绘：贴图本身是带透明背景的抠图，游戏会自动合成到房间背景上
+portraits = {
+    xiaohui_gray = { texturefile = "gfx/models/portraits/xiaohui_gray.dds" }
+}

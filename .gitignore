@@ -1,0 +1,41 @@
+# ---- 系统 ----
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ---- 编辑器 ----
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- 构建中间产物 ----
+*.tmp
+*.bak
+*.orig
+source/tools/texconv.exe
+
+# ---- 游戏运行时 ----
+*.log
+error.log
+exceptions.log
+crashes/
+logs/
+user_data/
+settings.txt
+mod/*.json
+overrides/
+
+# ---- 个人草稿（不应进入仓库）----
+work/
+drafts/
+scratch/
+_*.py
+!source/tools/build_assets.py

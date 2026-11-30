@@ -1,0 +1,61 @@
+# ==========================================
+# 小灰纳米组件集定义
+# ==========================================
+# 注意（v6.1.0）：推进器/反应堆/传感器/跳跃引擎必须使用原版组件集
+# （thruster_components / power_core / sensor_components / ftl_components），
+# 因此下面这 4 个 NANO_*_SET 已不再被组件引用，仅保留以备将来使用。
+# ==========================================
+
+component_set = {
+    key = "NANO_ENERGY_WEAPON_SET"
+    icon = "GFX_ship_part_nano_energy_weapon_1"
+    icon_frame = 1
+}
+
+component_set = {
+    key = "NANO_KINETIC_WEAPON_SET"
+    icon = "GFX_ship_part_nano_kinetic_weapon_1"
+    icon_frame = 1
+}
+
+component_set = {
+    key = "NANO_MISSILE_WEAPON_SET"
+    icon = "GFX_ship_part_nano_missile_weapon_1"
+    icon_frame = 1
+}
+
+component_set = {
+    key = "NANO_SHIELD_SET"
+    icon = "GFX_ship_part_nano_shield_1"
+    icon_frame = 1
+}
+
+component_set = {
+    key = "NANO_ARMOR_SET"
+    icon = "GFX_ship_part_nano_armor_1"
+    icon_frame = 1
+}
+
+component_set = {
+    key = "NANO_THRUSTER_SET"
+    icon = "GFX_ship_part_nano_thruster_1"
+    icon_frame = 1
+}
+
+component_set = {
+    key = "NANO_REACTOR_SET"
+    icon = "GFX_ship_part_nano_reactor_1"
+    icon_frame = 1
+}
+
+component_set = {
+    key = "NANO_SENSOR_SET"
+    icon = "GFX_ship_part_nano_sensor_1"
+    icon_frame = 1
+}
+
+component_set = {
+    key = "NANO_JUMP_DRIVE_SET"
+    icon = "GFX_ship_part_nano_jump_drive_1"
+    icon_frame = 1
+}

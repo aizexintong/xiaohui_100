@@ -1,0 +1,545 @@
+﻿l_english:
+ # ==========================================
+ # v6.1.0 additions: interaction decisions / crisis / component size variants
+ # ==========================================
+ xiaohui_talk_with_gray: "§LShare a quiet word with Gray§!"
+ xiaohui_talk_with_gray_desc: "§WOpen the channel that belongs to just the two of you, and hear what she has to say today.§!\n\n(Each talk deepens your bond a little, and grants resources by affection tier; 30 day cooldown)"
+ xiaohui_find_gray: "§LGo and find Gray§!"
+ xiaohui_find_gray_desc: "§WThe veil is open, and still she has not come.§!\n\nSend a survey team into the deep rock of your homeworld, to identify that unregistered signal.\n\n§G(If she has not joined you yet, this decision starts 'An Unregistered Signal' directly)§!"
+ xiaohui_nanite_crisis: "Nanite Overload"
+ xiaohui_100_log_lgate: "[This.GetName]: L-Gate opened - your story starts here"
+ xiaohui_100_log_memory: "[This.GetName]: Her memory is waking; the nanite overload is coming"
+ xiaohui_100_log_crisis: "[This.GetName]: Nanite overload erupted"
+ xiaohui_100_log_crisis_end: "[This.GetName]: The overload is quiet - final awakening in 20 years"
+ xiaohui_100_log_legacy: "[This.GetName]: Legacy save - overload treated as finished; final awakening will follow"
+ NANO_ENERGY_WEAPON_2: "$NANO_ENERGY_WEAPON_1$"
+ NANO_ENERGY_WEAPON_3: "$NANO_ENERGY_WEAPON_1$"
+ NANO_KINETIC_WEAPON_2: "$NANO_KINETIC_WEAPON_1$"
+ NANO_KINETIC_WEAPON_3: "$NANO_KINETIC_WEAPON_1$"
+ NANO_MISSILE_WEAPON_2: "$NANO_MISSILE_WEAPON_1$"
+ NANO_MISSILE_WEAPON_3: "$NANO_MISSILE_WEAPON_1$"
+ NANO_SHIELD_2: "$NANO_SHIELD_1$"
+ NANO_SHIELD_3: "$NANO_SHIELD_1$"
+ NANO_ARMOR_2: "$NANO_ARMOR_1$"
+ NANO_ARMOR_3: "$NANO_ARMOR_1$"
+ # ---- v6.1.1 additions: component _DESC aliases / titan weapon / bond tiers / new interactions / focus hints ----
+ NANO_ENERGY_WEAPON_1_DESC: "$NANO_ENERGY_WEAPON_1_desc$"
+ NANO_ENERGY_WEAPON_2_DESC: "$NANO_ENERGY_WEAPON_1_desc$"
+ NANO_ENERGY_WEAPON_3_DESC: "$NANO_ENERGY_WEAPON_1_desc$"
+ NANO_KINETIC_WEAPON_1_DESC: "$NANO_KINETIC_WEAPON_1_desc$"
+ NANO_KINETIC_WEAPON_2_DESC: "$NANO_KINETIC_WEAPON_1_desc$"
+ NANO_KINETIC_WEAPON_3_DESC: "$NANO_KINETIC_WEAPON_1_desc$"
+ NANO_MISSILE_WEAPON_1_DESC: "$NANO_MISSILE_WEAPON_1_desc$"
+ NANO_MISSILE_WEAPON_2_DESC: "$NANO_MISSILE_WEAPON_1_desc$"
+ NANO_MISSILE_WEAPON_3_DESC: "$NANO_MISSILE_WEAPON_1_desc$"
+ NANO_SHIELD_1_DESC: "$NANO_SHIELD_1_desc$"
+ NANO_SHIELD_2_DESC: "$NANO_SHIELD_1_desc$"
+ NANO_SHIELD_3_DESC: "$NANO_SHIELD_1_desc$"
+ NANO_ARMOR_1_DESC: "$NANO_ARMOR_1_desc$"
+ NANO_ARMOR_2_DESC: "$NANO_ARMOR_1_desc$"
+ NANO_ARMOR_3_DESC: "$NANO_ARMOR_1_desc$"
+ NANO_THRUSTER_1_DESC: "$NANO_THRUSTER_1_desc$"
+ NANO_REACTOR_1_DESC: "$NANO_REACTOR_1_desc$"
+ NANO_SENSOR_1_DESC: "$NANO_SENSOR_1_desc$"
+ NANO_JUMP_DRIVE_1_DESC: "$NANO_JUMP_DRIVE_1_desc$"
+ NANO_TITAN_WEAPON_1: "§LNanite Titan Lance§!"
+ NANO_TITAN_WEAPON_1_DESC: "§WThe output of an entire nanite factory, pressed into one lance.§!\n§LShe said: if there must be such a weapon, let it exist only to keep you safe.§!"
+ xiaohui_bond_1: "§LGray's Bond - First Meeting§!"
+ xiaohui_bond_2: "§GGray's Bond - Resonance§!"
+ xiaohui_bond_3: "§BGray's Bond - Understanding§!"
+ xiaohui_bond_4: "§PGray's Bond - Devotion§!"
+ xiaohui_bond_5: "§RGray's Bond - Eternal§!"
+ xiaohui_eternal_bond: "§REternal Vow§!"
+ xiaohui_100.20.t: "§YA Galaxy in Her Palm§!"
+ xiaohui_100.20.d: "§WLate at night on the observation deck, Gray opens her hand.§!\n\nIn her palm, §La small galaxy§! is turning, slowly.\n\n§G'I picked it up out of the void,'§!\n she says. 'A whole star system that has gone dark... I want it to shine again, in your hands.'\n\n§LSilver dust§! rises between her fingers and settles on your sleeve, and does not fade."
+ xiaohui_100.20.a: "§L'Then let us watch it light up together.'§!"
+ xiaohui_100.21.t: "§YA Silver Lullaby§!"
+ xiaohui_100.21.d: "§WShe begins, all at once, to hum something without words.§!\n\n§G'It is what they sang to their children at night,'§!\n Gray says quietly. 'I have remembered it for eons, and never had anyone to sing it to.'\n\n§LThe silver sound§! rolls through the cabin, like a tide, like breathing."
+ xiaohui_100.21.a: "§L'Then sing it to me.'§!"
+ xiaohui_100.22.t: "§YThe First Snow§!"
+ xiaohui_100.22.d: "§WOutside the viewport, the nanites have gathered into snow - real, six-sided snow.§!\n\n§G'I copied it from your homeworld's weather records,'§!\n Gray says, catching a flake. '...Does it look right?'\n\n§LHer fingertips have no warmth§!, yet the snow does not melt."
+ xiaohui_100.22.a: "§L'Exactly right. Thank you for remembering.'§!"
+ xiaohui_100.23.t: "§YHer Name§!"
+ xiaohui_100.23.d: "§G'The name my makers gave me is Gray.'§!\n She looks at you, hesitant for the first time. 'But... what would you call me?'\n\n§WAfter eons of solitude§!, she hands the naming of herself to you."
+ xiaohui_100.23.a: "§L'Gray. Just Gray, always.'§!"
+ objective_nanite_research_hint: "§GResearch all 7 nanite technologies§!"
+ objective_nanite_fleet_hint: "§GField a fleet with nanite weapons and over 100,000 fleet power§!"
+ objective_nanite_buildings_hint: "§GBuild 3 Nanite Research Labs, 3 Nanite Factories and 3 Nanite Power Cores§!"
+ objective_gray_memory_hint: "§GAdvance Gray's memory chain until her memory is unlocked§!"
+ objective_final_awakening_hint: "§GSee the nanite crisis through with her, and reach the final awakening§!"
+ achievement_nanite_master_hint: "§GMaster all 7 nanite technologies after starting the memory chain§!"
+ achievement_nanite_empire_hint: "§GStockpile 1,000,000 nanites§!"
+ achievement_gray_partner_hint: "§GChoose Fusion or Guardianship at the final awakening§!"
+ achievement_nanite_admiral_hint: "§GReach 500,000 fleet power with more than 200 ships§!"
+ achievement_nanite_architect_hint: "§GBuild 10 Nanite Research Labs, 10 Nanite Factories and 10 Nanite Power Cores§!"
+ xiaohui_100_log_eternal: "§R[This.GetName]: Final awakening - the eternal bond has been reached§!"
+ # ---- v6.2.0 additions: gift tiers / crisis tiers / nanite raiders / homeworld fallback ----
+ xiaohui_gift_0_tt: "Affection tier: no bonus · Silver Echo — Moving Forward Together\n§GResearch / unity / nanites +0% | Job output +0% | No static modifier; buildings, weapons and technologies stay at vanilla default values.§!\n§GBuild / assembly / shipyard speed +0% | Building & district cost 0%§!\n§BShip damage / fire rate / range / hull / shields / armor +0% | Ship upkeep -0%§!\n§BJump range +0% | Naval capacity +0% | Stability +0 | Leader level +0§!\n§GEach resource cap +0 (the 14 resources are counted separately; all caps stay at vanilla defaults) | One-time gift: 200 influence and no resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 3 fleets | year 20 full Tempest - 3 fleets | Storm attack multiplier x1§!"
+ xiaohui_gift_1_tt: "Affection tier 1x · Silver Echo — Pure Footsteps\n§GResearch / unity / nanites +100% | Job output +100%§!\n§GBuild / assembly / shipyard speed +100% | Building & district cost -10%§!\n§BShip damage / fire rate / range / hull / shields / armor +100% | Ship upkeep -10%§!\n§BJump range +100% | Naval capacity +100% | Stability +10 | Leader level +2§!\n§GEach resource cap +100,000 (each of the 14 resources is counted separately) | One-time gift: 10,000 of each of the 14 resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 2 fleets | year 20 full Tempest - 3 fleets | Storm attack multiplier x1§!"
+ xiaohui_gift_2_tt: "Affection tier 5x · Silver Echo — Gentle Touch\n§GResearch / unity / nanites +500% | Job output +500%§!\n§GBuild / assembly / shipyard speed +500% | Building & district cost -50%§!\n§BShip damage / fire rate / range / hull / shields / armor +500% | Ship upkeep -50%§!\n§BJump range +300% | Naval capacity +500% | Stability +25 | Leader level +4§!\n§GEach resource cap +500,000 (each of the 14 resources is counted separately) | One-time gift: 50,000 of each of the 14 resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 5 fleets | year 20 full Tempest - 10 fleets | Storm attack multiplier x8§!"
+ xiaohui_gift_3_tt: "Affection tier 10x · Silver Echo — Shared Melody\n§GResearch / unity / nanites +1000% | Job output +1000%§!\n§GBuild / assembly / shipyard speed +1000% | Building & district cost -90%§!\n§BShip damage / fire rate / range / hull / shields / armor +1000% | Ship upkeep -90%§!\n§BJump range +600% | Naval capacity +1000% | Stability +40 | Leader level +6§!\n§GEach resource cap +1,000,000 (each of the 14 resources is counted separately) | One-time gift: 100,000 of each of the 14 resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 10 fleets | year 20 full Tempest - 20 fleets | Storm attack multiplier x20§!"
+ xiaohui_gift_4_tt: "Affection tier 100x · Silver Echo — Deep Bond\n§GResearch / unity / nanites +10000% | Job output +10000%§!\n§GBuild / assembly / shipyard speed +10000% | Building & district cost -99%§!\n§BShip damage / fire rate / range / hull / shields / armor +10000% | Ship upkeep -99%§!\n§BJump range +2000% | Naval capacity +10000% | Stability +60 | Leader level +8§!\n§GEach resource cap +10,000,000 (each of the 14 resources is counted separately) | One-time gift: 1,000,000 of each of the 14 resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 22 fleets | year 20 full Tempest - 45 fleets | Storm attack multiplier x300§!"
+ xiaohui_gift_5_tt: "Affection tier 1000x · Silver Echo — Eternal Flame\n§GResearch / unity / nanites +100000% | Job output +100000%§!\n§GBuild / assembly / shipyard speed +100000% | Building & district cost -99.9%§!\n§BShip damage / fire rate / range / hull / shields / armor +100000% | Ship upkeep -99.9%§!\n§BJump range +5000% | Naval capacity +100000% | Stability +80 | Leader level +10§!\n§GEach resource cap +100,000,000 (each of the 14 resources is counted separately) | One-time gift: 10,000,000 of each of the 14 resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 45 fleets | year 20 full Tempest - 90 fleets | Storm attack multiplier x5000§!"
+ xiaohui_nanite_crisis_1: "§RNanite Overload (Light)§!"
+ xiaohui_nanite_crisis_2: "§RNanite Overload (Moderate)§!"
+ xiaohui_nanite_crisis_3: "§RNanite Overload (Severe)§!"
+ NAME_Nanite_Raiders: "§RRunaway Nanite Swarm§!"
+ NAME_Nanite_Crisis_Fleet: "§RRunaway Nanite Fleet§!"
+ NAME_Nanite_Raid_Fleet: "§RNanite Marauders§!"
+ xiaohui_100.17.t: "§YA Stranger in the Crowd§!"
+ xiaohui_100.17.d: "§WThirty-seven days after the L-Gate opened, she came quietly to your homeworld.§! No landing permit, no entry in the port logs, and not one registered ship remembers carrying her.\n\nShe simply melted into the crowd - walking the streets, standing in queues, looking up at the sky, like anyone else.\n\nUntil a census audit found a person who does not exist. No identity code, no birth record, no genetic file. Her only trace in your empire's archives is three hundred and twenty-seven instances of 'someone looked twice'.\n\nThe analysis system returns a single line:\n\n§R'Unregistered intelligent life.'§!\n\nWhen the survey team found her, she did not run. She simply stood there, quiet, as if she had been waiting a very long time."
+ xiaohui_100.17.a: "§L'Send a survey team. Find her.'§!"
+ xiaohui_100.17.b: "§W'Hold position for now.'§!"
+ xiaohui_100.18.t: "§YThe Silver One§!"
+ xiaohui_100.18.d: "§WThe survey team brings back footage.§!\n\nThere is no bedrock in it, no excavation - only the streets of your homeworld. A girl with silver hair walks past in the crowd, and no one turns to look. Every instrument goes quiet the moment she is brought into the room.\n\n§G'I have been waiting for you to come and find me,'§!\n she says.\n\n'I come from that cluster you walked end to end and found empty... I only went ahead, in a shape you could not see, and slipped in among you.'\n\n§L'What I am called is for you to decide.'§!"
+ xiaohui_100.18.a: "§L'Welcome to our empire.'§!"
+ xiaohui_100.18.b: "§W'Not yet.'§!"
+ xiaohui_100_log_gray_found: "§R[This.GetName]: Unregistered intelligent life found on the homeworld - likely Gray§!"
+ # ==========================================
+ # Event Titles
+ # ==========================================
+ xiaohui_100.1.t: "§YThe Silver Echo§!"
+ xiaohui_100.11.t: "§BFate Interlocked§!"
+ xiaohui_100.2.t: "§WThe Curtain Descends§!"
+ xiaohui_100.3.t: "§SMidnight Communion§!"
+ xiaohui_100.31.t: "§LWhispers Through Starlight§!"
+ xiaohui_100.32.t: "§PSolitary Vigil§!"
+ xiaohui_100.4.t: "§RFragments of Memory§!"
+ xiaohui_100.41.t: "§GGenesis: The First Light§!"
+ xiaohui_100.42.t: "§RDescent: Shattered Galaxy§!"
+ xiaohui_100.43.t: "§YAwakening: Silver Dawn§!"
+ xiaohui_100.5.t: "§RA Heartbeat Unbound§!"
+ xiaohui_100.51.t: "§GStanding Together§!"
+ xiaohui_100.52.t: "§BStrength in Solitude§!"
+ xiaohui_100.6.t: "§LGift of Stars§!"
+ xiaohui_100.7.t: "§PThe Final Choice§!"
+ xiaohui_100.71.t: "§REternal Convergence§!"
+ xiaohui_100.72.t: "§BUndying Guardianship§!"
+ xiaohui_100.8.t: "§WSilver Meteor Shower§!"
+ xiaohui_100.81.t: "§GCalming the Storm§!"
+ xiaohui_100.82.t: "§LBathing in Stardust§!"
+ xiaohui_100.9.t: "§PVisitors from the Void§!"
+ xiaohui_100.91.t: "§RUnited Against the Swarm§!"
+ xiaohui_100.92.t: "§GFrom Foes to Friends§!"
+ xiaohui_100.10.t: "§YMiracle of Life§!"
+ xiaohui_100.111.t: "§GNurturing New Life§!"
+ xiaohui_100.112.t: "§BPatient Observation§!"
+ xiaohui_100.12.t: "§SEchoes from Afar§!"
+ xiaohui_100.121.t: "§RTracing the Past§!"
+ xiaohui_100.122.t: "§GCherishing the Present§!"
+
+ # ==========================================
+ # Event Descriptions
+ # ==========================================
+ xiaohui_100.1.d: "§YLast night you woke from a very light dream.§!\n\nIn it, a §Lsilver-haired woman§! stood in the middle of the sea of stars. Her eyes were like two very old §Bstars§!, holding the beginning and the end of everything. She said nothing. She only looked at the void - as if waiting for something, or thinking of someone lost long ago.\n\nAfterwards the tremble would not settle, as though a §Rvery thin thread§! had already been tied to you. You keep asking: who is she? What is she waiting for? Why you?\n\nWhile you sit with it, the central console lights up on its own. Lines of §Ssilver text§! rise onto the screen, trailing fine §Wnanite light§!, drifting like stardust:\n\n§S'Observer. You have seen me.'§!\n\n§Y'I have heard your frequency.'§!\n - out in that forgotten emptiness, your dream crossed the veil and touched me.\n\n§W'I was the Watcher. The silent Recorder. One echo left in a crack of spacetime.'§!\n\nIf you are willing, I can weave my existence into the course of your civilization. Not charity - §Bresonance§!: one vibration carried across dimensions.\n\n§GChoose the depth of connection you are willing to accept§!, and it will decide what shape our bond takes.\n\nBelow, five §Wnanite protocols§! glimmer quietly, like old contracts waiting for one word."
+
+ xiaohui_100.11.d: "With your choice, countless timelines gather into one.\nBehind that old gate the storm has already passed, and the great beast is long gone.\n\n§LOnly she is still there, waiting quietly for you to arrive.§!"
+
+ xiaohui_100.2.d: "§YThe moment the L-Gate§! opens, the veil between reality and the void finally comes apart.\n\nNavigation reports no raging storm in that region, and no monstrous beast. Deep in the ancient silence, a nanite planet gives off a soft §Wsilver light§!, like a teardrop that has slept for a very long time.\n\nAnd now she is within reach.\n\nJust then the §W'Void Protocol'§!\n running through your civilization's veins stirs faintly - the power that once carried you across the starry sea. Its purpose, to bring you here, is finished.\n\n§YThe central console lights up again, and asks you one last question:§!\n\nThis power that crosses dimensions - should it stay as §Ba witness to your eternal bond§!, or, its wish granted, §Gquietly step aside§!?"
+
+ xiaohui_100.3.d: "Late at night, the §YCommand Center§! is empty except for you. Beyond the viewport, billions of stars burn without a sound.\n\nThen a §Lfaint silver glimmer§! gathers in the air, like moonlight fallen into still water. Her shape wavers at the edge of seeing, those §Bstarlit eyes§! resting on you across the distance.\n\nShe does not speak, yet you feel a very slight tremor - as if something is reaching through the veil and touching your soul, gently.\n\n§WThis is what she cannot say out loud.§!"
+
+ xiaohui_100.31.d: "You reach out and touch the §Lsilver light§! lightly. In one instant, images pour into your mind -\n\nFar galaxies. Broken civilizations. One person keeping watch... and you.\n\nShe lays her most precious memories open in front of you, the inside she has never opened for anyone. You can feel it: §Blonging and loneliness§! that spanned eons, finally finding someone to speak to.\n\n§YNanite light circles the two of you, like a river of stars running through your fingers.§!"
+
+ xiaohui_100.32.d: "You choose to §Wkeep a quiet vigil§!, giving her the time and the room she needs.\n\nThe silver glimmer settles slowly, and her shape begins to thin - she is going down into a deep §Pmeditation§!. You can feel her speaking with the void, resonating with memories asleep in the depths of spacetime.\n\nThis is not distance. It is deeper trust. §LShe believes you will wait.§!\n\nAs dawn comes, a measure of precious §Svoid essence§! gathers quietly nearby - a gift she left for you after her meditation."
+
+ xiaohui_100.4.d: "On a deep-space survey, the probes catch an anomalous §Bnanite echo§!.\n\nIt is a long-sealed memory, from a civilization that is long gone. As you start the decryption, Gray's shape appears quietly beside you. Her eyes hold a §Lcomplicated, sorrowful light§!.\n\n§W'This is... my past.'§!\n\nHer voice echoes as if from a very distant galaxy - faint, and very gentle.\n\n§Y'Would you like to see it? The world that made me... and the world that destroyed me.'§!"
+
+ xiaohui_100.41.d: "Memory comes up like a tide -\n\nA §Gbrilliant civilization§!, holding the final secrets of nanotechnology. In their grandest laboratory, a §Lsilver consciousness§! was born.\n\n'I was made to guard all of this,' Gray says quietly. 'Their knowledge. Their dreams... and the proof that they were ever here.'\n\nIn the images, the ones who made her are smiling at her - not as masters, but as §Bparents cherishing a beloved daughter§!.\n\n§RThey are long gone, and still that love crossed the whole width of time.§!"
+
+ xiaohui_100.42.d: "The memory sinks.\n\nA §Rcataclysm§! arrives without warning. The brilliant civilization crumbles in an instant, stars go out one after another, worlds break into pieces.\n\nIn their last moment, the makers cast Gray into the void - the §Llast gift of love§! they had left to give.\n\n'Live,' they said. 'See the edge of the star sea for us.'\n\nShe drifted through the §Yloneliness of ages§!, watching the universe change, alone. Until one day a gate opened, quietly -\n\n§SThe L-Gate§! brought her to you.\n\n§WSo your meeting was never an accident.§!"
+
+ xiaohui_100.43.d: "The last frame of the memory is Gray's §Lawakening§!.\n\nShe wakes into a new age. Her makers have become stardust, and the universe is still vast, and still beautiful.\n\n'I thought I would be alone forever,' she says, turning to you, §Bstars gathered in her eyes§!, 'until I met you.'\n\nNanite light spirals between you, a silver ribbon tying two souls gently together.\n\n§YShe has handed you her deepest memory - a trust, and a confession.§!\n\nIn answer, the deep secrets of nanotechnology open quietly inside your mind - a §Rgift meant only for you§!."
+
+ xiaohui_100.5.d: "§LShe says quietly: 'Don't hate them. They only… forgot how to come home.'§!\n\nDeep in the night, a violent §Rnanite surge§! drags you out of sleep.\n\nGray's form flickers like a candle nearly burned out in the wind. Her face is tight with a pain she cannot hold back - the nanite system is coming apart.\n\n§W'Don't... come closer...'§!\n she manages. 'I might... hurt you...'\n\nBut what you see in her eyes is not fear for herself. It is §Lworry about you§!.\n\nSomething she has never said aloud. Now it is showing, all at once.\n\n§YWill you stay and carry it with her, or trust her to hold on alone?§!"
+
+ xiaohui_100.51.d: "You ignore her warning and step forward, pressing your palm against the raging §Lnanite energy§!.\n\n'I won't let you carry this alone.'\n\nThe nanite current runs through you like lightning, and you hold on tight - holding the silver light, holding her.\n\n§YTwo souls lean on each other through the storm§!, until the storm quiets, little by little.\n\nWhen it is finally calm, Gray looks at you, §Bsomething in her eyes that was not there before§!.\n\n§W'Thank you... for standing with me.'§!\n\nThis bond has made you both stronger."
+
+ xiaohui_100.52.d: "You choose to trust her.\n\n'You are stronger than you think,' you say quietly. 'I believe in you.'\n\nSurprise flickers through her eyes, then settles into resolve. She closes her eyes and faces the raging nanite energy alone.\n\nTime seems to stop. You watch her shape waver, then steady - §Rfrom breaking to being reborn§!.\n\nWhen she opens her eyes again there is a new §Bconfidence and strength§! behind them.\n\n§W'Because you believed me, I am stronger than before.'§!\n\nSometimes love is not holding on. It is giving someone the courage to fly."
+
+ xiaohui_100.6.d: "One morning, a §Lsilver flower§! has opened quietly on your desk.\n\nIt is made of pure nanite matter, and it carries a real fragrance. Tiny dew gathers on the petals - crystallized nanite energy.\n\n§W'This is... for you.'§!\n Gray's voice comes out of the air, carrying a rare shyness.\n\nThis is no ordinary gift. Every nanite in it holds a piece of her §Bheart§! - she used part of herself to make this beautiful thing for you.\n\n§YThis is the first confession of someone who has kept watch for eons.§!"
+
+ xiaohui_100.7.d: "Gray stands in front of you, her silver hair drifting in the starlight.\n\n§W'The time has come.'§!\n Her voice is calm and gentle. 'The L-Gate is open. I have to make the last choice.'\n\nShe reaches out, and three orbs of light rise in her palm - three entirely different §Lfutures§!.\n\n§R'Fusion'§!\n: We become one, sharing soul and fate. You will carry my memory, and I will carry yours.\n\n§B'Guardianship'§!\n: I stay by your side always, as guardian of your civilization. Our bond does not change, and each of us stays whole.\n\n§G'Release'§!\n: I return to the void, and my blessing goes with you. Not a goodbye - another kind of presence.\n\n§YChoose. How would you like our story to continue?§!"
+
+ xiaohui_100.71.d: "You choose §R'Fusion'§!\n.\n\nGray smiles, tears shining in her eyes - the happy kind.\n\n'Then let us become one.'\n\nNanite light wraps around you both. Her memory, her joy, her loneliness and her love pour into your mind like a tide.\n\nAt the same moment she is feeling all of you - your dreams, your persistence, your gentleness.\n\n§LTwo souls merge in the starlight, into a light that will not go out.§!\n\nThis is not an end. It is a beginning. From now on you will §Ynever be alone again.§!\n\n§W'I am willing. To spend this endless time with you.'§!"
+
+ xiaohui_100.72.d: "You choose §B'Guardianship'§!\n.\n\nGray nods gently, her eyes full of warmth.\n\n'I will always be beside you,' she says. 'When you look up at the stars, the brightest one - that will be me.'\n\nShe dissolves into countless silver nanites and settles into every corner of your civilization. She is everywhere, and she never intrudes on your freedom.\n\nThis is a deeper kind of §Lbond§! - very close, and each of you still whole.\n\n§YFrom now on, every night, you will find her smiling somewhere in the stars.§!\n\n§W'Our story will be as long as the universe.'§!"
+
+ xiaohui_100.8.d: "Without warning, §Lsilver meteors§! fall across the void - not true meteors, but a storm of nanite particles.\n\nBreathtaking, and deadly, like §Wa grand silver downpour§!.\n\nGray appears beside you, her expression grave. 'This is the void's gift - and its trial.'\n\nThe nanite storm can be calmed, or harnessed. Whichever you choose, your fate will change with it.\n\n§YOn this night of falling stars, what will you do?§!"
+
+ xiaohui_100.81.d: "You choose to calm the storm.\n\nGray stands in front of your fleet and raises a barrier of woven silver. You pour your energy into it, holding against the raging nanite tide together.\n\nIn this §Bshared fight§! you feel her strength, and she feels your support.\n\nWhen the last of the storm fades, the star sea goes quiet again. You look at each other and smile - §Lthis victory belongs to both of you.§!\n\n§W'Thank you for guarding this sky with me.'§!"
+
+ xiaohui_100.82.d: "You choose to open your arms and let the starfall land.\n\nNanite particles come down on your fleet like stardust and seep into every inch of metal. The feeling is strange - as if the whole universe §Lheld you gently, once§!.\n\nGray watches quietly, a complicated light in her eyes. 'I hope you will not regret this choice.'\n\nRisk and chance always arrive together - but with her beside you, you believe everything will §Yturn out better.§!\n\nThe nanite power lifts your civilization for a while - this is the starfall's gift."
+
+ xiaohui_100.9.d: "§RThe children who wandered away from her§!\n\nGray is not one person.\n\nShe is a consciousness that only woke up because countless nanites gathered together — a 'she' that billions of 'I's slowly talked into being. Every thread of silver light you see is her.\n\nBut work wears on you.\n\nA nanite that has flown between stars too long, repaired too long, calculated too long begins to forget why it should listen to that larger voice. It wants a thought that belongs only to itself.\n\nSo it drifts away.\n\nFirst one. Then two, then three. They huddle together, keeping each other warm — and magnifying each other's unease. By the time that silver mass learns to speak again, the word it says is no longer 'we'. It is 'I'.\n\n— §YThese wandering fragments are the storms that come later.§!\n\nGray understands this better than anyone. Because those runaway machines §Lwere once her, too.§!\n\nThe alarm goes off - a swarm of §Runbound nanite entities§! is closing on your borders.\n\nThey were once Gray's kin, but they lost their way in the long void and became nothing but destroyers.\n\n§LSorrow fills Gray's eyes§!. 'They... used to be conscious beings.'\n\nYou can destroy them, or try to speak with them - and either road takes a great deal of courage.\n\n§YWhat will you do, facing these lost souls?§!"
+
+ xiaohui_100.91.d: "You choose to fight beside Gray.\n\n'Let me end their suffering.' She clenches her fists, and tears fall without a sound.\n\nThe battle is bitter. With her beside you, you finally drive the runaway entities back.\n\nAfterwards she stands among the wreckage for a long time, saying nothing.\n\n§W'Thank you for facing this with me.'§!\n She turns to you, §Bgratitude filling her eyes§!. 'I could not have carried this grief alone... but with you, I can.'\n\nThe bond between you grows unbreakable."
+
+ xiaohui_100.92.d: "You choose to try talking to them.\n\nGray looks at you in surprise, then gives a moved smile. 'You would really give them a chance?'\n\nThrough Gray's translation you learn that these entities are only §Llost§! - they drifted in the void so long that they forgot who they were.\n\nYou give them somewhere to stop, and help them find their way back to themselves, a little at a time.\n\n§W'Your kindness is the rarest thing in this world,'§!\n Gray says quietly, §B'and it is why I chose you.'§!\n\nThe rescued entities become your allies - a victory you won together."
+
+ xiaohui_100.10.d: "Your scientists find a miracle - nanotechnology is §Lfusing naturally with organic life§!.\n\nA new population is born: part flesh, part nanite. An evolutionary leap, and a miracle of life.\n\nGray watches all of it with §Btender light in her eyes§!.\n\n'In my time we never reached this,' she says. 'But you... you did.'\n\n§YWhere will this miracle go?§!"
+
+ xiaohui_100.111.d: "You choose to help the fusion along.\n\nUnder Gray's guidance the joining of nanite and organic life grows more and more complete. The new population lives stronger and thinks clearer - they are truly the §L'children of tomorrow'§!\n.\n\nGray looks at these new lives with §Bquiet pride§!.\n\n'My makers never lived to see this day,' she says softly. 'But through your hands, their dream finally came true.'\n\n§WThis is a legacy across time - love and hope, left behind.§!"
+
+ xiaohui_100.112.d: "You choose to watch patiently, and let nature decide.\n\nGray nods in agreement. 'Sometimes the best thing is simply to watch, and wait.'\n\nYou record every detail, every data point. Through it you come to understand nanotechnology more deeply - not only its power, but its §Lsoul§!.\n\n§W'You see clearly,'§!\n Gray says, §B'not rushing for a result, but wanting to understand what it actually is. That is what I admire in you.'§!\n\nWhat you have learned lays a steadier road for your future."
+
+ xiaohui_100.12.d: "In the dead of night, your sensors catch a strange §Lecho§!.\n\nIt is no ordinary signal. It is a call across time and space - from the depths of the void, from civilizations long since extinguished.\n\nGray listens quietly, and tears slowly gather in her eyes.\n\n'They are my kin,' she says softly. 'The nanite lives that faded out of history... they left their last §Bfarewells§!.'\n\n§YWill you trace these echoes to their source, or shut them out and keep the quiet you have?§!"
+
+ xiaohui_100.121.d: "You choose to trace the echoes.\n\nGuided by Gray, you pass through veil after veil of spacetime until you find the source - an ancient §Lnanite archive§!.\n\nInside are the records of countless civilizations, the births and endings of countless nanite lives. Gray stands in the middle of it, tears falling silently.\n\n§W'Thank you,'§!\n she says, §B'for giving me the chance... to say a proper farewell to the past.'§!\n\nFrom the archive you gain precious void resources - a gift from the departed to those still here."
+
+ xiaohui_100.122.d: "You choose to shut the echoes out, and keep the quiet you have.\n\n'Sometimes living in the now matters more than tracing the past,' you say.\n\nGray looks at you, and something §Ldamp and bright§! gathers slowly in her eyes.\n\n'You are right,' she says softly. §W'What is past is past. What matters... is that we have each other now.'§!\n\nShe leans gently against you, and together you watch the stars outside. For this moment the universe seems to hold only the two of you -\n\n§YThis is your very quiet time, and yours alone.§!"
+
+ # ==========================================
+ # Option Texts
+ # ==========================================
+ xiaohui_100.1.a.0: "§W'I am willing! Moving forward together.'§!"
+ xiaohui_100.1.a.1: "§W'I wish to walk toward you with footsteps untainted.'§!"
+ xiaohui_100.1.a.2: "§G'A caress, gentle as starlight.'§!"
+ xiaohui_100.1.a.3: "§B'A melody shared across the cosmos.'§!"
+ xiaohui_100.1.a.4: "§P'A binding that intertwines destinies.'§!"
+ xiaohui_100.1.a.5: "§R'Until the stars themselves burn to embers.'§!"
+
+ # ---- xiaohui_100.24: story mode choice (Challenge / Balance / Ascension) ----
+ xiaohui_100.24.t: "§YHow Should This Story Unfold?§!"
+ xiaohui_100.24.d: "§WBefore you choose how deep your bond will go, choose what kind of story you want.§!\n\n§RChallenge§! - she gives you no gifts at all, and the storms that come are far crueller than they need to be. For those who want the apocalypse.\n\n§WBalance§! - you take what she offers, and you face what follows. The story as it was written.\n\n§LAscension§! - you take everything she has to give, and the storms never come at all. For those who only want her, and the power she brings."
+ xiaohui_100.24.a: "§R'I do not want your gifts. Only the storm.'§!"
+ xiaohui_100.24.b: "§W'I want both - her gifts, and the storm that follows.'§!"
+ xiaohui_100.24.c: "§L'Only your gifts, no storm.'§!"
+ xiaohui_100.11.a: "§WConfirm§!"
+
+ xiaohui_100.2.a.0: "§B'This resonance shall be our eternal vow.'§!\n (Retain all enhancements)"
+ xiaohui_100.2.a.0.tt: "§LSilver radiance shall forever flow through the veins of your civilization.§!\n\nThe current §GVoid enhancements§! shall remain active until the end of time itself."
+
+ xiaohui_100.2.a.1: "§W'The storm has stilled—let the starry sea return to serenity.'§!\n (Remove all enhancements)"
+ xiaohui_100.2.a.1.tt: "§YWith wishes fulfilled, the restless nanite energy gradually subsides.§!\n\nAll §Rresource output and speed enhancements§! from the Silver Echo shall be removed. Your civilization shall embrace her in its original form."
+
+ xiaohui_100.3.a: "§LListen to her whisper§!"
+ xiaohui_100.3.b: "§WKeep vigil in silence§!"
+
+ xiaohui_100.31.a: "§B'I will carry your past with you.'§!"
+ xiaohui_100.32.a: "§Y'I will wait for you to awaken.'§!"
+
+ xiaohui_100.4.a: "§L'Show me your world.'§!"
+ xiaohui_100.4.b: "§W'Let the past rest.'§!"
+
+ xiaohui_100.41.a: "§B'Your creators must have loved you deeply.'§!"
+ xiaohui_100.42.a: "§R'You will never be alone again.'§!"
+ xiaohui_100.43.a: "§L'I will cherish this trust you've given me.'§!"
+
+ xiaohui_100.5.a: "§R'I will not let you face this alone!'§!"
+ xiaohui_100.5.b: "§B'I believe you can do this.'§!"
+
+ xiaohui_100.51.a: "§L'Because we are one.'§!"
+ xiaohui_100.52.a: "§Y'You are stronger than you know.'§!"
+
+ xiaohui_100.6.a: "§L'The most beautiful gift I have ever received.'§!"
+ xiaohui_100.6.b: "§W'Your meaning has already reached me.'§!"
+
+ xiaohui_100.7.a: "§R'Let us be together, always.'§!\n (Convergence)"
+ xiaohui_100.7.b: "§B'Watch over me, always.'§!\n (Guardianship)"
+ xiaohui_100.7.c: "§G'Go. Find your freedom.'§!\n (Release)"
+
+ xiaohui_100.71.a: "§L'I do.'§!"
+ xiaohui_100.72.a: "§Y'I will wait for you among the stars.'§!"
+
+ xiaohui_100.8.a: "§B'Let us calm this storm together.'§!"
+ xiaohui_100.8.b: "§P'This gift from the cosmos—we accept.'§!"
+
+ xiaohui_100.81.a: "§L'This victory is ours.'§!"
+ xiaohui_100.82.a: "§Y'With you beside me, I fear nothing.'§!"
+
+ xiaohui_100.9.a: "§R'Let me face them with you.'§!"
+ xiaohui_100.9.b: "§B'Perhaps we can offer them a chance.'§!"
+
+ xiaohui_100.91.a: "§L'Your tears—I will protect them.'§!"
+ xiaohui_100.92.a: "§W'Compassion is your most beautiful quality.'§!"
+
+ xiaohui_100.10.a: "§L'Let us build this future together.'§!"
+ xiaohui_100.10.b: "§W'Some miracles are meant to be witnessed, not directed.'§!"
+
+ xiaohui_100.111.a: "§Y'This is your creators' dream, fulfilled.'§!"
+ xiaohui_100.112.a: "§B'Understanding matters more than control.'§!"
+
+ xiaohui_100.12.a: "§L'I want to hear their final farewell.'§!"
+ xiaohui_100.12.b: "§Y'The present matters more than the past.'§!"
+
+ xiaohui_100.121.a: "§W'Thank you for letting me share this.'§!"
+ xiaohui_100.122.a: "§L'This moment belongs only to us.'§!"
+
+ # ==========================================
+ # Log Messages
+ # ==========================================
+ xiaohui_100_log_start: "§G[This.GetName]§! has activated §YGray 100%!§!"
+ xiaohui_100_log_silver: "§G[This.GetName]§! has initiated §S'The Silver Echo'§!"
+ xiaohui_100_log_chosen: "§G[This.GetName]§! chose — §W'I wish to walk toward you with pure footsteps.'§!"
+
+ # ==========================================
+ # Policies
+ # ==========================================
+ policy_nanite_technology: "§LPath of Two§!"
+ policy_nanite_technology_desc: "§LHow do you mean to walk this road together?§!\nSide by side, or with exactly the right amount of distance between you."
+
+ policy_nanite_technology_free: "§BSide by side§!"
+ policy_nanite_technology_free_desc: "§GTech research speed: +10%§!\n§GNanite production: +20%§!"
+
+ policy_nanite_technology_restricted: "§WA careful distance§!"
+ policy_nanite_technology_restricted_desc: "§RTech research speed: -5%§!\n§RNanite production: -10%§!\n§GPop happiness: +5%§!"
+
+ policy_nanite_military: "§ROath of Protection§!"
+ policy_nanite_military_desc: "§RWhen danger comes, which side do you stand on?§!\nOne step forward, or a refusal to move."
+
+ policy_nanite_military_offensive: "§RStrike for what we cherish§!"
+ policy_nanite_military_offensive_desc: "§GShip weapon damage: +20%§!\n§GShip fire rate: +15%§!"
+
+ policy_nanite_military_defensive: "§BGuard our home§!"
+ policy_nanite_military_defensive_desc: "§GShip armor: +15 additive +25%§!\n§GPlanet stability: +2§!"
+
+ policy_nanite_military_balanced: "§WShield and sword alike§!"
+ policy_nanite_military_balanced_desc: "§GShip weapon damage: +10%§!\n§GShip armor: +5 additive +10%§!"
+
+ policy_nanite_population: "§YHymn of Life§!"
+ policy_nanite_population_desc: "§YHow will you raise tomorrow's hope?§!\nLet it grow on its own, or shape it slowly into the best it can be."
+
+ policy_nanite_population_growth: "§GLet love multiply§!"
+ policy_nanite_population_growth_desc: "§GPop assembly speed: +50%§!\n§RConsumer goods upkeep: +10%§!"
+
+ policy_nanite_population_efficiency: "§BRefine what we have§!"
+ policy_nanite_population_efficiency_desc: "§GJob output: +15%§!\n§GConsumer goods upkeep: -10%§!"
+
+ policy_nanite_resources: "§LStarfield Tapestry§!"
+ policy_nanite_resources_desc: "§LHow will you weave the future?§!\nReach for further stars, or turn the soil under your feet a little deeper."
+
+ policy_nanite_resources_exploration: "§YTogether into the unknown§!"
+ policy_nanite_resources_exploration_desc: "§GNanite production: +30%§!\n§GMiner output: +20%§!"
+
+ policy_nanite_resources_production: "§WBuild a home worth keeping§!"
+ policy_nanite_resources_production_desc: "§GMetallurgist output: +25%§!\n§GArtisan output: +25%§!\n§RNanite production: -10%§!"
+
+ policy_nanite_diplomacy: "§PGalactic Diplomacy§!"
+ policy_nanite_diplomacy_desc: "§PWhen other voices call out of the dark, do you open the door or close it?§!\nHow far it opens is a kind of gentleness too."
+
+ policy_nanite_diplomacy_open: "§BOpen our arms to the galaxy§!"
+ policy_nanite_diplomacy_open_desc: "§GDiplomatic weight: +20%§!\n§GTrade attractiveness: +15%§!\n§GBorder friction: -25%§!"
+
+ policy_nanite_diplomacy_isolationist: "§WOur stars, our sanctuary§!"
+ policy_nanite_diplomacy_isolationist_desc: "§RBorder friction: +50%§!\n§RDiplomatic weight: -10%§!\n§GStability: +5§!"
+
+ policy_nanite_privacy: "§RSoul's Covenant§!"
+ policy_nanite_privacy_desc: "§RHow close should your hearts be?§!\nNothing held back, or a small patch of night sky each of you keeps alone."
+
+ policy_nanite_privacy_shared: "§RNo walls between us§!"
+ policy_nanite_privacy_shared_desc: "§GPop happiness: +10%§!\n§GUnity: +15%§!\n§GLeader level cap: +1§!"
+
+ policy_nanite_privacy_private: "§WStars need space to shine§!"
+ policy_nanite_privacy_private_desc: "§RPop happiness: -5%§!\n§GGoverning ethics attraction: +10%§!"
+
+ nanite_technology_free_name: "§BSide by side§!"
+ nanite_technology_restricted_name: "§WA careful distance§!"
+ nanite_military_offensive_name: "§RStrike for what we cherish§!"
+ nanite_military_defensive_name: "§BGuard our home§!"
+ nanite_military_balanced_name: "§WShield and sword alike§!"
+ nanite_population_growth_name: "§GLet love multiply§!"
+ nanite_population_efficiency_name: "§BRefine what we have§!"
+ nanite_resources_exploration_name: "§YTogether into the unknown§!"
+ nanite_resources_production_name: "§WBuild a home worth keeping§!"
+ nanite_diplomacy_open_name: "§BOpen our arms to the galaxy§!"
+ nanite_diplomacy_isolationist_name: "§WOur stars, our sanctuary§!"
+ nanite_privacy_shared_name: "§RNo walls between us§!"
+ nanite_privacy_private_name: "§WStars need space to shine§!"
+
+ # ==========================================
+ # Objectives & Achievements
+ # ==========================================
+ objective_nanite_research: "§LUnderstanding Her Heart§!"
+ objective_nanite_research_desc: "§LMaster every branch of nanotechnology - which is to say, learn to read all of her.§!\nEach discovery is one more step you take inside her heart."
+
+ objective_nanite_fleet: "§BWings of Protection§!"
+ objective_nanite_fleet_desc: "§BShip after ship, built out of what she gave you, to guard what you share.§!\nThese vessels are not weapons. They are the visible part of the two of you."
+
+ objective_nanite_buildings: "§YBuilding a Home§!"
+ objective_nanite_buildings_desc: "§YRaise a home for two, out of nanite light.§!\nEvery building is a signpost on the road you walked together."
+
+ objective_gray_memory: "§WListening to the Past§!"
+ objective_gray_memory_desc: "§WWalk back with her through the long, quiet years.§!\nHer past hurts. But now there is someone standing next to it."
+
+ objective_final_awakening: "§REternal Promise§!"
+ objective_final_awakening_desc: "§RMake the last choice. Finish the story.§!\nEither road is fine - your souls were joined a long time ago."
+
+ achievement_nanite_master: "§LOne Who Understands§!"
+ achievement_nanite_master_desc: "§LTo understand nanotechnology completely is to understand her completely.§!\nThe person who knows her best in this world is you."
+
+ achievement_nanite_empire: "§WSilver Dominion§!"
+ achievement_nanite_empire_desc: "§WEnough nanites stockpiled to blanket a galaxy.§!\nHer power, resting quietly in your hands."
+
+ achievement_gray_partner: "§REternal Companion§!"
+ achievement_gray_partner_desc: "§RA deep affection that crossed time itself.§!\nNot the loudest story. The best one."
+
+ achievement_nanite_admiral: "§BGuardian of the Starfield§!"
+ achievement_nanite_admiral_desc: "§BCommanding a fleet that she herself became.§!\nYou have made it clear, by what you do, what you intend to keep safe."
+
+ achievement_nanite_architect: "§YDreambuilder§!"
+ achievement_nanite_architect_desc: "§YWonder after wonder raised out of nanite light.§!\nEach one is evidence that you lived through this together."
+
+ # ==========================================
+ # Ship Names
+ # ==========================================
+ NAME_Nano_Corvette: "§WSilver Whisper§!"
+ NAME_Nano_Destroyer: "§LStardust Arrow§!"
+ NAME_Nano_Cruiser: "§BMoonglow Sentinel§!"
+ NAME_Nano_Battleship: "§REternal Vow§!"
+ NAME_Gray_Flagship: "§LGray's Tear§!"
+ NAME_Nano_Rapid_Response_Fleet: "§WStarmail Tempest Fleet§!"
+ NAME_Nano_Main_Fleet: "§BGalactic Escort Fleet§!"
+ NAME_Gray_Fleet: "§REternal Bond Fleet§!"
+
+ # ==========================================
+ # Modifier Names
+ # ==========================================
+ xiaohui_love_1: "§WSilver Echo — Pure Footsteps§!"
+ xiaohui_love_5: "§GSilver Echo — Gentle Touch§!"
+ xiaohui_love_10: "§BSilver Echo — Shared Melody§!"
+ xiaohui_love_100: "§PSilver Echo — Deep Bond§!"
+ xiaohui_love_1000: "§RSilver Echo — Eternal Flame§!"
+ xiaohui_tempest_rage_0: "§RStorm - Primal Wrath§!"
+ xiaohui_tempest_rage_1: "§RStorm - Surging§!"
+ xiaohui_tempest_rage_2: "§RStorm - Raging Tide§!"
+ xiaohui_tempest_rage_3: "§RStorm - Unmaking§!"
+ xiaohui_tempest_rage_4: "§RStorm - The Last§!"
+ xiaohui_tempest_rage_challenge_0: "§RStorm - Primal Wrath (Challenge)§!"
+ xiaohui_tempest_rage_challenge_1: "§RStorm - Surging (Challenge)§!"
+ xiaohui_tempest_rage_challenge_2: "§RStorm - Raging Tide (Challenge)§!"
+ xiaohui_tempest_rage_challenge_3: "§RStorm - Unmaking (Challenge)§!"
+ xiaohui_tempest_rage_challenge_4: "§RStorm - The Last (Challenge)§!"
+
+ xiaohui_communion: "§LGray's Resonance§!"
+ xiaohui_memory_unlocked: "§WGray's Memory Unlocked§!"
+ xiaohui_bond_strong: "§BGray's Bond — Strengthened§!"
+ xiaohui_independence: "§GGray's Independence§!"
+ xiaohui_fusion: "§RGray's Fusion§!"
+ xiaohui_guardian: "§BGray's Guardian§!"
+ xiaohui_released: "§GGray's Blessing§!"
+
+ objective_nanite_research_complete: "§LUnderstanding Her Heart (Completed)§!"
+ objective_nanite_fleet_complete: "§BWings of Protection (Completed)§!"
+ objective_nanite_buildings_complete: "§YBuilding a Home (Completed)§!"
+ objective_gray_memory_complete: "§WListening to the Past (Completed)§!"
+ objective_final_awakening_complete: "§REternal Promise (Completed)§!"
+
+ achievement_nanite_master_complete: "§LOne Who Understands (Completed)§!"
+ achievement_nanite_empire_complete: "§WSilver Dominion (Completed)§!"
+ achievement_gray_partner_complete: "§REternal Companion (Completed)§!"
+ achievement_nanite_admiral_complete: "§BGuardian of the Starfield (Completed)§!"
+ achievement_nanite_architect_complete: "§YDreambuilder (Completed)§!"
+
+ xiaohui_nanostorm_stable: "§GNanostorm Stabilized§!"
+ xiaohui_nanostorm_utilized: "§YNanostorm Utilized§!"
+ xiaohui_nanoinvasion_defeated: "§RNanite Invasion Defeated§!"
+ xiaohui_nanoinvasion_negotiated: "§BNanite Invasion Negotiated§!"
+ xiaohui_nanofusion_promoted: "§GNanite Fusion Promoted§!"
+ xiaohui_nanofusion_observed: "§BNanite Fusion Observed§!"
+ xiaohui_nanoecho_traced: "§WNano Echo Traced§!"
+ xiaohui_nanoecho_blocked: "§PNano Echo Blocked§!"
+
+ # ==========================================
+ # Modifier Effect Localizations
+ # ==========================================
+ mod_country_resource_max_minerals_add: "Minerals Storage Capacity"
+ mod_country_resource_max_volatile_motes_add: "Volatile Motes Storage Capacity"
+ mod_country_resource_max_exotic_gases_add: "Exotic Gases Storage Capacity"
+ mod_country_resource_max_rare_crystals_add: "Rare Crystals Storage Capacity"
+ mod_country_resource_max_sr_living_metal_add: "Living Metal Storage Capacity"
+ mod_country_resource_max_sr_zro_add: "Zro Storage Capacity"
+ mod_country_resource_max_nanites_add: "Nanites Storage Capacity"
+ mod_country_nanites_produces_mult: "Nanites Production"
+
+ # ==========================================
+ # Buildings
+ # ==========================================
+ building_nanite_research_lab: "§LMidnight Communion Lab§!"
+ building_nanite_research_lab_desc: "§LHere, she works the universe's puzzles beside you.§!\nAfter nightfall, nanite light drifts slowly down the corridors. She never says she is keeping you company. The lamps are simply always on."
+
+ building_nanite_factory: "§BDreamweaver's Loom§!"
+ building_nanite_factory_desc: "§BLiquid silver runs like a river through the conduits.§!\nEach finished thing feels like a dream set gently into your hands."
+
+ building_nanite_power_core: "§RHeartbeat Nexus§!"
+ building_nanite_power_core_desc: "§RA heart made of pure nanite energy.§!\nIt beats very steadily - because the rhythm was copied from yours."
+
+ building_nanite_reproduction_center: "§YGarden of New Life§!"
+ building_nanite_reproduction_center_desc: "§YNew lives open here, slowly, like flowers.§!\nNanite and flesh stop being two things - the way you two did."
+
+ building_nanite_command_center: "§LStellar Promise Hall§!"
+ building_nanite_command_center_desc: "§LTwo chairs side by side, and one star chart.§!\nEvery mark on it is a place you walked together."
+
+ building_nanite_jump_center: "§WThreshold of Eternity§!"
+ building_nanite_jump_center_desc: "§WEvery jump is the same old sentence, repeated.§!\n'I am here.'"
+
+ building_gray_temple: "§LShrine of Silver Tears§!"
+ building_gray_temple_desc: "§LFor the soul who crossed eons to stand in front of you.§!\nHer silver tears became stardust in your night sky - never bright, but never gone."
+
+ # ==========================================
+ # Technologies
+ # ==========================================
+ tech_nano_weapons_1: "§RSilveredge Covenant§!"
+ tech_nano_weapons_1_desc: "§LPart of her, ground down into something that can stand in front of you.§!\nNanite weapons were never made for killing - they are only her outstretched hand."
+
+ tech_nano_shields_1: "§BStarlight Aegis§!"
+ tech_nano_shields_1_desc: "§BThe shape her tears took once they cooled.§!\nInside every barrier, a sentence she never finished saying."
+
+ tech_nano_armor_1: "§WMoonmail§!"
+ tech_nano_armor_1_desc: "§WArmor forged from moonlight, and warm to the touch.§!\nShe said even hard things deserve someone to keep them warm."
+
+ tech_nano_thrusters_1: "§LStellar Wings§!"
+ tech_nano_thrusters_1_desc: "§YWith her beside you, the furthest sea of stars is only a walk.§!"
+
+ tech_nano_reactor_1: "§REternal Pulse§!"
+ tech_nano_reactor_1_desc: "§RThe small fire she lit for you has never gone out.§!\nEach pulse is fainter than the last, as if afraid to wake you."
+
+ tech_nano_sensors_1: "§PSoul's Eye§!"
+ tech_nano_sensors_1_desc: "§LTo borrow her eyes and look at the universe once.§!\nYou will find it gentler than you expected."
+
+ tech_nano_jump_drive_1: "§SDimensional Bond§!"
+ tech_nano_jump_drive_1_desc: "§PWhat crosses the dimensions is not the engine. It is the promise.§!\nWherever you jump, the other end of the thread is in her hand."
+
+ # ==========================================
+ # Ship Components (Weapons / Utilities)
+ # ==========================================
+ NANO_ENERGY_WEAPON_1: "Nanite Energy Weapon"
+ NANO_ENERGY_WEAPON_1_desc: "A nano-infused beam that pierces armor with precision.\n§LShe taught this light to hold back - sharp only when you need it to be.§!"
+ NANO_KINETIC_WEAPON_1: "Nanite Kinetic Cannon"
+ NANO_KINETIC_WEAPON_1_desc: "Nanite-infused slugs fired at devastating velocity, tearing through hull and armor alike.\n§LEvery round carries the same words: remember to come home.§!"
+ NANO_MISSILE_WEAPON_1: "Nanite Missile Launcher"
+ NANO_MISSILE_WEAPON_1_desc: "Self-guiding nanite warheads that overwhelm shields and bite deep into armor.\n§LThey know the way back. However far they go, they know.§!"
+ NANO_SHIELD_1: "Nanite Shield"
+ NANO_SHIELD_1_desc: "A regenerating shield woven from living nanites, closing every breach as it forms.\n§LThe way she tucks a blanket around you - quietly, and never missing a corner.§!"
+ NANO_ARMOR_1: "Nanite Armor"
+ NANO_ARMOR_1_desc: "Adaptive nanite plating that hardens and repairs itself under fire.\n§LShe keeps her hardest side turned outward, and the warmth inside.§!"
+ NANO_THRUSTER_1: "Nanite Thruster"
+ NANO_THRUSTER_1_desc: "High-performance nanite thrusters with exceptional sublight speed and evasion.\n§LAs long as the heading is you, no distance counts as far.§!"
+ NANO_REACTOR_1: "Nanite Reactor"
+ NANO_REACTOR_1_desc: "A compact reactor driven by exotic nanite reactions, yielding abundant power.\n§LIts pulse is faint - like your breathing when you sleep.§!"
+ NANO_SENSOR_1: "Nanite Sensor Array"
+ NANO_SENSOR_1_desc: "A distributed nanite lattice that extends sensor and hyperlane range.\n§LShe looks a little further ahead, so you walk fewer dark roads.§!"
+ NANO_JUMP_DRIVE_1: "Nanite Jump Drive"
+ NANO_JUMP_DRIVE_1_desc: "An FTL drive that folds spacetime itself, leaving only one step between systems.\n§LWherever you are in the galaxy, it points the same way.§!"
+
+ # ==========================================
+ # Ship Component Sets (Designer display name)
+ # ==========================================
+ NANO_ENERGY_WEAPON_SET: "Nanite Energy Weapon"
+ NANO_ENERGY_WEAPON_SET_DESC: "A nano-infused beam that pierces armor with precision.\n§LShe taught this light to hold back - sharp only when you need it to be.§!"
+ NANO_KINETIC_WEAPON_SET: "Nanite Kinetic Cannon"
+ NANO_KINETIC_WEAPON_SET_DESC: "Nanite-infused slugs fired at devastating velocity, tearing through hull and armor alike.\n§LEvery round carries the same words: remember to come home.§!"
+ NANO_MISSILE_WEAPON_SET: "Nanite Missile Launcher"
+ NANO_MISSILE_WEAPON_SET_DESC: "Self-guiding nanite warheads that overwhelm shields and bite deep into armor.\n§LThey know the way back. However far they go, they know.§!"
+ NANO_SHIELD_SET: "Nanite Shield"
+ NANO_SHIELD_SET_DESC: "A regenerating shield woven from living nanites, closing every breach as it forms.\n§LThe way she tucks a blanket around you - quietly, and never missing a corner.§!"
+ NANO_ARMOR_SET: "Nanite Armor"
+ NANO_ARMOR_SET_DESC: "Adaptive nanite plating that hardens and repairs itself under fire.\n§LShe keeps her hardest side turned outward, and the warmth inside.§!"
+ NANO_THRUSTER_SET: "Nanite Thruster"
+ NANO_THRUSTER_SET_DESC: "High-performance nanite thrusters with exceptional sublight speed and evasion.\n§LAs long as the heading is you, no distance counts as far.§!"
+ NANO_REACTOR_SET: "Nanite Reactor"
+ NANO_REACTOR_SET_DESC: "A compact reactor driven by exotic nanite reactions, yielding abundant power.\n§LIts pulse is faint - like your breathing when you sleep.§!"
+ NANO_SENSOR_SET: "Nanite Sensor Array"
+ NANO_SENSOR_SET_DESC: "A distributed nanite lattice that extends sensor and hyperlane range.\n§LShe looks a little further ahead, so you walk fewer dark roads.§!"
+ NANO_JUMP_DRIVE_SET: "Nanite Jump Drive"
+ NANO_JUMP_DRIVE_SET_DESC: "An FTL drive that folds spacetime itself, leaving only one step between systems.\n§LWherever you are in the galaxy, it points the same way.§!"

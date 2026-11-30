@@ -1,0 +1,13 @@
+version="6.9.0"
+tags={
+	"Events"
+	"Gameplay"
+	"Fixes"
+}
+name="小灰100%！"
+picture="thumbnail.png"
+dependencies={
+	"Distant Stars"
+}
+supported_version="v4.5.*"
+remote_file_id="3643585757"

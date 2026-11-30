@@ -1,0 +1,242 @@
+# 小灰（Gray）立绘替换事件
+# 独立命名空间，避免与 xiaohui_100.* 冲突
+# 原版 graygoo.499 用 create_leader 让 Gray 借用玩家的物种立绘，这里在运行时替换为专用立绘。
+#
+# 事件分工（全部幂等：重复设置同一立绘无副作用）：
+#   .1  扫描型：把「当前作用域国家」里的小灰领袖换成专用立绘。
+#       由 on_monthly_pulse_country（每月安全网）、on_country_created 排出的 1 天延迟补丁、
+#       以及 xiaohui_100.18 排出的显式延迟补丁共同调用。
+#   .2  事件驱动：on_leader_spawned（本 = 国家，from = 刚诞生的领袖）—— 小灰一诞生就替换立绘。
+#   .3  on_country_created：gray 类型国家刚建立时，在它自己的作用域里排一个 1 天后的 .1。
+#   .4  xiaohui_100.18 排出的显式补丁：全图扫一遍；小灰之国尚未建立时有限次重试。
+#   .5  【主修复】无作用域的每月全图扫描（on_monthly_pulse，以及读取单人存档时的
+#       on_single_player_save_game_load）。它从「灰风之国之外」去找 gray 类型国家，
+#       不依赖该国的每月脉冲，也不依赖 on_leader_spawned 是否在该国触发。
+#   .6  【主修复·玩家侧冗余】on_monthly_pulse_country + trigger { is_ai = no }：
+#       只有人类玩家每月做一次全图扫描；该国灭亡时由 .5 兜住。
+#
+# 注意：原版 graygoo.401 ~ 406（「信号传输接入 / TRANSMISSION」对话窗口）用的是
+#       picture_event_data = { portrait = root.species }，即【玩家自己的物种立绘】，
+#       与任何领袖对象无关 —— 上面这些领袖补丁对那 6 个窗口无效，只能覆盖事件本身。
+#       那些覆盖放在 events/!!!xiaohui_gray_transmission_override.txt，
+#       必须单独一个文件、且文件名要排在原版 gray_goo_events.txt 之前，原因见该文件注释：
+#       Stellaris 的 /events 目录是 First-In-Only-Serve（先读到的事件 id 生效），
+#       本文件名以 "x" 开头、排在原版 "g" 之后，写在这里会被原版定义盖掉、形同虚设。
+namespace = xiaohui_gray_portrait
+
+# ==========================================================
+# .1：把当前作用域国家里的小灰领袖换成专用立绘
+# 触发条件覆盖她的两种存在形态：
+#   · gray 类型国家（原版 graygoo.499 建立的「灰风」之国）——该国的统治者就是小灰本人；
+#   · 领有打了 gray_leader 标记领袖的国家（小灰加入玩家后的那一份，标记由原版
+#     create_gray_official 内的 set_leader_flag = gray_leader 打上）。
+# 两者都不满足时事件根本不触发，因此每月脉冲对绝大多数国家都是零开销。
+# ==========================================================
+country_event = {
+    id = xiaohui_gray_portrait.1
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        OR = {
+            is_country_type = gray
+            any_owned_leader = { has_leader_flag = gray_leader }
+        }
+    }
+
+    immediate = {
+        # graygoo.499 建立她的时候还没有 gray_leader 标记，但她一定带着独有的
+        # leader_trait_governor_gray（原版 traits/06_distant_stars_traits.txt），
+        # 所以两种识别方式都接受。
+        every_owned_leader = {
+            limit = {
+                OR = {
+                    has_leader_flag = gray_leader
+                    has_trait = leader_trait_governor_gray
+                }
+            }
+            change_leader_portrait = xiaohui_gray
+        }
+        # gray 类型国家只有小灰一位领袖，直接全量修正
+        if = {
+            limit = { is_country_type = gray }
+            every_owned_leader = {
+                change_leader_portrait = xiaohui_gray
+            }
+        }
+    }
+}
+
+# ==========================================================
+# .2：on_leader_spawned —— 小灰一诞生就替换立绘（零延迟路径）
+# 作用域：本 = 建立领袖的国家，from = 刚诞生的领袖。
+# 直接对 from 打补丁，不依赖「新领袖是否已经进入该国的领袖池」。
+# 该 on_action 对每一次领袖诞生都会触发，所以 trigger 必须极便宜：
+# 三个分支里前两个只查国家类型 / 一个领袖标记，第三个先用 exists 守卫全局事件目标。
+# ==========================================================
+country_event = {
+    id = xiaohui_gray_portrait.2
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        exists = from
+        OR = {
+            # 原版 graygoo.499：在新建的 gray 类型国家里 create_leader
+            is_country_type = gray
+            # 原版 create_gray_official 里的 set_leader_flag = gray_leader
+            from = { has_leader_flag = gray_leader }
+            # 兜底：gray_owner（graygoo.499 里保存的玩家国家）内新建的、带小灰独有特性的领袖。
+            # gray_owner 未保存时 exists 为 false，不会产生无效作用域的报错。
+            AND = {
+                exists = event_target:gray_owner
+                is_same_value = event_target:gray_owner
+                from = { has_trait = leader_trait_governor_gray }
+            }
+        }
+    }
+
+    immediate = {
+        # 刚诞生的这一位
+        from = {
+            change_leader_portrait = xiaohui_gray
+        }
+        # 双保险：这个国家里已有的小灰也一并修正
+        every_owned_leader = {
+            limit = {
+                OR = {
+                    has_leader_flag = gray_leader
+                    has_trait = leader_trait_governor_gray
+                }
+            }
+            change_leader_portrait = xiaohui_gray
+        }
+    }
+}
+
+# ==========================================================
+# .3：on_country_created —— gray 类型国家建立时排一个 1 天后的补丁
+# 原版 graygoo.499 在同一个 immediate 里先 create_country 再 create_leader，
+# 所以 on_country_created 触发的这一刻她还不存在；延后 1 天即可确保她在场。
+# 这条路径不依赖 on_leader_spawned，是本 MOD 能自证的兜底。
+# 本 on_action 对每个新建国家都会触发，因此 trigger 只留一个极便宜的国家类型判断。
+# ==========================================================
+country_event = {
+    id = xiaohui_gray_portrait.3
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        is_country_type = gray
+    }
+
+    immediate = {
+        # 在当前作用域（= 新建的小灰之国）排定补丁
+        country_event = { id = xiaohui_gray_portrait.1 days = 1 }
+    }
+}
+
+# ==========================================================
+# .4：xiaohui_100.18 排出的显式补丁（本 MOD 自有链路，完全不依赖 on_action）
+# 原版对话链 graygoo.401 -> ... -> graygoo.499 之间没有任何 days 参数，全部由玩家
+# 手动点完，因此「小灰之国何时建立」无法用一个固定天数保证。这里做一次全图扫描，
+# 找不到就每 5 天再来一次，最多约 40 次（约 200 天），避免留下永久空转的排程；
+# 更晚才走完原版链的情况由 .3 与每月轮询兜住。
+# ==========================================================
+country_event = {
+    id = xiaohui_gray_portrait.4
+    hide_window = yes
+    is_triggered_only = yes
+
+    immediate = {
+        # 本国境内的小灰（她加入玩家之后的那一份）
+        country_event = { id = xiaohui_gray_portrait.1 }
+        # 全图扫描：gray 类型国家里的领袖（原版建立的小灰之国，她的统治者就是小灰）
+        every_country = {
+            limit = { is_country_type = gray }
+            every_owned_leader = {
+                change_leader_portrait = xiaohui_gray
+            }
+        }
+        # 全图扫描：任何国家领有的、带 gray_leader 标记的小灰
+        every_country = {
+            limit = {
+                any_owned_leader = { has_leader_flag = gray_leader }
+            }
+            every_owned_leader = {
+                limit = { has_leader_flag = gray_leader }
+                change_leader_portrait = xiaohui_gray
+            }
+        }
+        # 小灰之国还没建立（原版链没走完）：有限次重试
+        if = {
+            limit = { NOT = { any_country = { is_country_type = gray } } }
+            if = {
+                limit = { NOT = { is_variable_set = xiaohui_gray_portrait_retry } }
+                set_variable = { which = xiaohui_gray_portrait_retry value = 0 }
+            }
+            if = {
+                limit = { check_variable = { which = xiaohui_gray_portrait_retry value < 40 } }
+                change_variable = { which = xiaohui_gray_portrait_retry value = 1 }
+                country_event = { id = xiaohui_gray_portrait.4 days = 5 }
+            }
+        }
+    }
+}
+
+# ==========================================================
+# .5：【主修复】无作用域的全图扫描
+# 挂在 on_monthly_pulse（原版 00_on_actions.txt L86，注释写着「No scope, like on_game_start」），
+# 这是一个与任何国家无关的每月全局脉冲，因此「gray 类型国家拿不到每月脉冲」这个坑不再影响它。
+# 另外也挂在 on_single_player_save_game_load：读取单人存档时立刻跑一次，
+# 让老存档在加载完的那一刻就完成收敛（不需要等下一次月脉冲）。
+#
+# trigger 只做一次全图类型检查（每月一次，开销可忽略）；没有 gray 之国时事件根本不触发，
+# 严格 no-op。immediate 里的 every_country + limit 是第二道守卫：即使有 gray 之国，
+# 也只会扫到它一个；every_owned_leader 是迭代器，国家没有领袖时迭代 0 次，不会报错。
+# 注意：这里绝不能挂到 on_monthly_pulse_country —— 那会对所有国家触发。
+# ==========================================================
+event = {
+    id = xiaohui_gray_portrait.5
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        any_country = { is_country_type = gray }
+    }
+
+    immediate = {
+        every_country = {
+            limit = { is_country_type = gray }
+            every_owned_leader = {
+                change_leader_portrait = xiaohui_gray
+            }
+        }
+    }
+}
+
+# ==========================================================
+# .6：【主修复·玩家侧冗余】挂在 on_monthly_pulse_country 上
+# 该 on_action「this = country」对每个国家每月触发一次，所以 trigger 只留一次 is_ai 判断
+# （绝大多数国家一行就结束，不会做全图扫描）。真正的 every_country 扫描每月只有
+# 人类玩家执行一次；灰风之国拿不到国家脉冲、或玩家灭亡时，由无作用域的 .5 兜住。
+# 没有 gray 之国时 every_country 的 limit 匹配不到任何国家，是彻底的 no-op。
+# ==========================================================
+country_event = {
+    id = xiaohui_gray_portrait.6
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        is_ai = no
+    }
+
+    immediate = {
+        every_country = {
+            limit = { is_country_type = gray }
+            every_owned_leader = {
+                change_leader_portrait = xiaohui_gray
+            }
+        }
+    }
+}

@@ -1,0 +1,56 @@
+# ==========================================
+# 小灰100% 建筑图标定义
+# 所有图标尺寸：52×52 DDS
+# 放置路径：gfx/interface/icons/buildings/
+# ==========================================
+
+spriteTypes = {
+    spriteType = {
+        name = "xiaohui_nanite_research"
+        textureFile = "gfx/interface/icons/buildings/building_nanite_research_lab.dds"
+        noOfFrames = 1
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_nanite_factory"
+        textureFile = "gfx/interface/icons/buildings/building_nanite_factory.dds"
+        noOfFrames = 1
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_nanite_power_core"
+        textureFile = "gfx/interface/icons/buildings/building_nanite_power_core.dds"
+        noOfFrames = 1
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_nanite_reproduction"
+        textureFile = "gfx/interface/icons/buildings/building_nanite_reproduction_center.dds"
+        noOfFrames = 1
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_nanite_command"
+        textureFile = "gfx/interface/icons/buildings/building_nanite_command_center.dds"
+        noOfFrames = 1
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_nanite_jump"
+        textureFile = "gfx/interface/icons/buildings/building_nanite_jump_center.dds"
+        noOfFrames = 1
+        alwaysTransparent = yes
+    }
+    
+    spriteType = {
+        name = "xiaohui_gray_temple"
+        textureFile = "gfx/interface/icons/buildings/building_gray_temple.dds"
+        noOfFrames = 1
+        alwaysTransparent = yes
+    }
+}

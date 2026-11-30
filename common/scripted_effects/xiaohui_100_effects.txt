@@ -1,0 +1,1152 @@
+# ==========================================
+# 小灰100% 脚本化效果 (scripted_effects)
+# 用于快速发放资源包、羁绊等级维护与舰队发放
+# ==========================================
+
+# ==========================================
+# 羁绊系统：国家变量 xiaohui_bond (0~100)
+# 等级：0-19 初识 / 20-39 共鸣 / 40-59 羁绊 / 60-79 深情 / 80-100 永恒
+# ==========================================
+
+# 增加羁绊值（调用示例：xiaohui_add_bond = { AMOUNT = 3 }）
+# 注意：change_variable 只能作用于"已创建"的变量，
+#       因此这里先判断变量是否存在（旧存档兼容），不存在则先创建。
+xiaohui_add_bond = {
+	if = {
+		limit = { NOT = { is_variable_set = xiaohui_bond } }
+		set_variable = { which = xiaohui_bond value = 0 }
+	}
+	change_variable = { which = xiaohui_bond value = $AMOUNT$ }
+	xiaohui_update_bond = yes
+}
+
+# 按当前羁绊值刷新等级修正
+xiaohui_update_bond = {
+	if = {
+		limit = { check_variable = { which = xiaohui_bond value < 0 } }
+		set_variable = { which = xiaohui_bond value = 0 }
+	}
+	if = {
+		limit = { check_variable = { which = xiaohui_bond value > 100 } }
+		set_variable = { which = xiaohui_bond value = 100 }
+	}
+
+	remove_modifier = xiaohui_bond_1
+	remove_modifier = xiaohui_bond_2
+	remove_modifier = xiaohui_bond_3
+	remove_modifier = xiaohui_bond_4
+	remove_modifier = xiaohui_bond_5
+
+	if = {
+		limit = { check_variable = { which = xiaohui_bond value >= 80 } }
+		add_modifier = { modifier = "xiaohui_bond_5" days = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = xiaohui_bond value >= 60 } }
+		add_modifier = { modifier = "xiaohui_bond_4" days = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = xiaohui_bond value >= 40 } }
+		add_modifier = { modifier = "xiaohui_bond_3" days = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = xiaohui_bond value >= 20 } }
+		add_modifier = { modifier = "xiaohui_bond_2" days = -1 }
+	}
+	else = {
+		add_modifier = { modifier = "xiaohui_bond_1" days = -1 }
+	}
+}
+
+# ==========================================
+# 爱意档位系统：国家变量 xiaohui_tier (0~5)
+# 0 = 携手共进（原版基线，不挂任何修正）
+# 1 = 1x 纯白足迹 / 2 = 5x 温柔触碰 / 3 = 10x 共鸣旋律 / 4 = 100x 深度羁绊 / 5 = 1000x 永恒之火
+# 由开局事件 xiaohui_100.1 的选项决定；上限、加成、礼物、灾难强度全部按它缩放。
+# ==========================================
+
+# 旧存档兼容：若档位变量不存在，则按已挂载的 love_* 修正反推档位
+# 反查顺序：love_1000 → 5 / love_100 → 4 / love_10 → 3 / love_5 → 2 / love_1 → 1 / 其余 → 0
+xiaohui_sync_tier_legacy = {
+	if = {
+		limit = { NOT = { is_variable_set = xiaohui_tier } }
+		if = {
+			limit = { has_modifier = xiaohui_love_1000 }
+			set_variable = { which = xiaohui_tier value = 5 }
+		}
+		else_if = {
+			limit = { has_modifier = xiaohui_love_100 }
+			set_variable = { which = xiaohui_tier value = 4 }
+		}
+		else_if = {
+			limit = { has_modifier = xiaohui_love_10 }
+			set_variable = { which = xiaohui_tier value = 3 }
+		}
+		else_if = {
+			limit = { has_modifier = xiaohui_love_5 }
+			set_variable = { which = xiaohui_tier value = 2 }
+		}
+		else_if = {
+			limit = { has_modifier = xiaohui_love_1 }
+			set_variable = { which = xiaohui_tier value = 1 }
+		}
+		else = {
+			set_variable = { which = xiaohui_tier value = 0 }
+		}
+	}
+}
+
+# 按当前档位刷新爱意修正
+# （档位 0「携手共进」不挂任何修正：建筑、武器、科技与全部属性保持原版默认；
+#   档位 1~5 分别对应 xiaohui_love_1 / love_5 / love_10 / love_100 / love_1000。
+#   旧版六档 gift_* 修正已彻底删除，这里只清理 love_*。）
+xiaohui_apply_gift_tier = {
+	remove_modifier = xiaohui_love_1
+	remove_modifier = xiaohui_love_5
+	remove_modifier = xiaohui_love_10
+	remove_modifier = xiaohui_love_100
+	remove_modifier = xiaohui_love_1000
+
+	if = {
+		limit = { root = { check_variable = { which = xiaohui_tier value >= 5 } } }
+		add_modifier = { modifier = "xiaohui_love_1000" days = -1 }
+	}
+	else_if = {
+		limit = { root = { check_variable = { which = xiaohui_tier value >= 4 } } }
+		add_modifier = { modifier = "xiaohui_love_100" days = -1 }
+	}
+	else_if = {
+		limit = { root = { check_variable = { which = xiaohui_tier value >= 3 } } }
+		add_modifier = { modifier = "xiaohui_love_10" days = -1 }
+	}
+	else_if = {
+		limit = { root = { check_variable = { which = xiaohui_tier value >= 2 } } }
+		add_modifier = { modifier = "xiaohui_love_5" days = -1 }
+	}
+	else_if = {
+		limit = { root = { check_variable = { which = xiaohui_tier value >= 1 } } }
+		add_modifier = { modifier = "xiaohui_love_1" days = -1 }
+	}
+	else = {
+		# 0 档（携手共进）：不挂任何修正，全部保持原版默认
+	}
+}
+
+# 按档位发放"礼物"资源（随爱意档位 0 / 1x / 5x / 10x / 100x / 1000x 同阶梯）
+xiaohui_tier_gift = {
+	xiaohui_sync_tier_legacy = yes
+	if = {
+		limit = { root = { check_variable = { which = xiaohui_tier value >= 5 } } }
+		add_resource = { nanites = 100000000 unity = 30000000 influence = 800 }
+	}
+	else_if = {
+		limit = { root = { check_variable = { which = xiaohui_tier value >= 4 } } }
+		add_resource = { nanites = 10000000 unity = 3000000 influence = 400 }
+	}
+	else_if = {
+		limit = { root = { check_variable = { which = xiaohui_tier value >= 3 } } }
+		add_resource = { nanites = 1000000 unity = 300000 influence = 200 }
+	}
+	else_if = {
+		limit = { root = { check_variable = { which = xiaohui_tier value >= 2 } } }
+		add_resource = { nanites = 100000 unity = 30000 influence = 100 }
+	}
+	else_if = {
+		limit = { root = { check_variable = { which = xiaohui_tier value >= 1 } } }
+		add_resource = { nanites = 50000 unity = 15000 influence = 60 }
+	}
+	else = {
+		# 0 档（携手共进）：最小份
+		add_resource = { nanites = 10000 unity = 3000 influence = 30 }
+	}
+}
+
+# ==========================================
+# 纳米叛军：真正会打过来的敌人
+# 以自定义国家类型 xiaohui_raiders 建立敌对势力（狂暴军事 AI、
+# 拆恒星基地、无外交），舰队为侵略姿态并朝玩家首都所在星系投放。
+# ==========================================
+
+# 建立（或复用）叛军国家
+xiaohui_raider_setup = {
+	if = {
+		limit = { NOT = { exists = event_target:xiaohui_raider_country } }
+		create_country = {
+			name = NAME_Nanite_Raiders
+			type = xiaohui_raiders
+			flag = {
+				icon = {
+					category = "special"
+					file = "gray_goo.dds"
+				}
+				background = {
+					category = "backgrounds"
+					file = "sinus.dds"
+				}
+				colors = {
+					"grey"
+					"dark_grey"
+					"null"
+					"null"
+				}
+			}
+			effect = {
+				save_global_event_target_as = xiaohui_raider_country
+			}
+		}
+	}
+}
+
+# 纳米危机主力舰队（强度随爱意档位 0~5 递增：0~1 档 3 艘，最高档叠加到 20 余艘）
+xiaohui_spawn_crisis_fleet = {
+	xiaohui_sync_tier_legacy = yes
+	xiaohui_raider_setup = yes
+	capital_scope = { save_global_event_target_as = xiaohui_raider_target }
+
+	if = {
+		limit = { exists = event_target:xiaohui_raider_country }
+		event_target:xiaohui_raider_country = {
+			create_fleet = {
+				name = NAME_Nanite_Crisis_Fleet
+				settings = {
+					can_upgrade = no
+					can_change_composition = no
+					can_change_leader = no
+					uses_naval_capacity = no
+					spawn_debris = no
+				}
+				effect = {
+					set_owner = event_target:xiaohui_raider_country
+					set_location = event_target:xiaohui_raider_target
+
+					# 基础：3 艘护卫舰（0~1 档：携手共进 / 纯白足迹）
+					create_ship = { name = random design = NAME_Nano_Corvette }
+					create_ship = { name = random design = NAME_Nano_Corvette }
+					create_ship = { name = random design = NAME_Nano_Corvette }
+
+					# 2 档起
+					if = {
+						limit = { root = { check_variable = { which = xiaohui_tier value >= 2 } } }
+						create_ship = { name = random design = NAME_Nano_Corvette }
+						create_ship = { name = random design = NAME_Nano_Destroyer }
+						create_ship = { name = random design = NAME_Nano_Destroyer }
+					}
+					# 3 档起
+					if = {
+						limit = { root = { check_variable = { which = xiaohui_tier value >= 3 } } }
+						create_ship = { name = random design = NAME_Nano_Corvette }
+						create_ship = { name = random design = NAME_Nano_Corvette }
+						create_ship = { name = random design = NAME_Nano_Destroyer }
+						create_ship = { name = random design = NAME_Nano_Destroyer }
+						create_ship = { name = random design = NAME_Nano_Cruiser }
+					}
+					# 4 档起
+					if = {
+						limit = { root = { check_variable = { which = xiaohui_tier value >= 4 } } }
+						create_ship = { name = random design = NAME_Nano_Corvette }
+						create_ship = { name = random design = NAME_Nano_Corvette }
+						create_ship = { name = random design = NAME_Nano_Destroyer }
+						create_ship = { name = random design = NAME_Nano_Destroyer }
+						create_ship = { name = random design = NAME_Nano_Cruiser }
+						create_ship = { name = random design = NAME_Nano_Cruiser }
+						create_ship = { name = random design = NAME_Nano_Battleship }
+					}
+					# 5 档（最高档：1000x 永恒之火）
+					if = {
+						limit = { root = { check_variable = { which = xiaohui_tier value >= 5 } } }
+						create_ship = { name = random design = NAME_Nano_Corvette }
+						create_ship = { name = random design = NAME_Nano_Corvette }
+						create_ship = { name = random design = NAME_Nano_Destroyer }
+						create_ship = { name = random design = NAME_Nano_Destroyer }
+						create_ship = { name = random design = NAME_Nano_Cruiser }
+						create_ship = { name = random design = NAME_Nano_Cruiser }
+						create_ship = { name = random design = NAME_Nano_Battleship }
+					}
+
+					# 【v6.9.0 修复】舰队姿态必须在舰队里已经有船之后才设置：
+					# 空舰队不支持 aggressive 姿态，error.log 会报
+					# "set_fleet_stance effect is trying to set a stance that is not supported by this fleet"，
+					# 姿态设置失败后舰队会停在原地不主动进攻。
+					# 旧版把这几行写在 create_ship 之前，所以只有这一处报错。
+					set_fleet_stance = aggressive
+					set_aggro_range_measure_from = self
+					set_aggro_range = 250
+				}
+			}
+		}
+	}
+}
+
+# 纳米入侵小分队（100.9 随机危机使用，规模约为危机的 1/4）
+xiaohui_spawn_raid_fleet = {
+	xiaohui_sync_tier_legacy = yes
+	xiaohui_raider_setup = yes
+	capital_scope = { save_global_event_target_as = xiaohui_raider_target }
+
+	if = {
+		limit = { exists = event_target:xiaohui_raider_country }
+		event_target:xiaohui_raider_country = {
+			create_fleet = {
+				name = NAME_Nanite_Raid_Fleet
+				settings = {
+					can_upgrade = no
+					can_change_composition = no
+					can_change_leader = no
+					uses_naval_capacity = no
+					spawn_debris = no
+				}
+				effect = {
+					set_owner = event_target:xiaohui_raider_country
+					set_location = event_target:xiaohui_raider_target
+
+					create_ship = { name = random design = NAME_Nano_Corvette }
+					create_ship = { name = random design = NAME_Nano_Corvette }
+
+					if = {
+						limit = { root = { check_variable = { which = xiaohui_tier value >= 3 } } }
+						create_ship = { name = random design = NAME_Nano_Corvette }
+						create_ship = { name = random design = NAME_Nano_Destroyer }
+					}
+					if = {
+						limit = { root = { check_variable = { which = xiaohui_tier value >= 5 } } }
+						create_ship = { name = random design = NAME_Nano_Corvette }
+						create_ship = { name = random design = NAME_Nano_Destroyer }
+						create_ship = { name = random design = NAME_Nano_Cruiser }
+					}
+
+					# 【v6.9.0 修复】同 xiaohui_spawn_crisis_fleet：姿态必须等舰队有船之后再设。
+					set_fleet_stance = aggressive
+					set_aggro_range_measure_from = self
+					set_aggro_range = 250
+				}
+			}
+		}
+	}
+}
+
+# 清理叛军（危机结算 / 入侵被击退时调用）
+xiaohui_clear_raiders = {
+	if = {
+		limit = { exists = event_target:xiaohui_raider_country }
+		event_target:xiaohui_raider_country = {
+			every_controlled_fleet = { destroy_fleet = this }
+			destroy_country = yes
+		}
+	}
+}
+
+# ==========================================
+# 灰蛊风暴（原版天灾）投放与强化
+# 使用原版 gray_goo 国家类型，但舰队用模组自己的纳米武器舰（NANO_* 组件），
+# 1 艘纳米母舰 + 5 艘纳米拦截舰/队），在其之上追加舰队数量，
+# 并把舰队投放到全银河（含玩家境内），全部为侵略姿态主动进攻。
+# ==========================================
+
+# 建立（或复用）灰蛊风暴国家
+xiaohui_tempest_setup = {
+	if = {
+		limit = { NOT = { exists = event_target:xiaohui_tempest_country } }
+		create_country = {
+			name = NAME_Gray_Goo
+			type = gray_goo
+			flag = {
+				icon = {
+					category = "special"
+					file = "gray_goo.dds"
+				}
+				background = {
+					category = "backgrounds"
+					file = "sinus.dds"
+				}
+				colors = {
+					"grey"
+					"dark_grey"
+					"null"
+					"null"
+				}
+			}
+			effect = {
+				save_global_event_target_as = xiaohui_tempest_country
+			}
+		}
+	}
+}
+
+# 投放一支灰蛊风暴舰队
+# 使用模组自己的纳米武器舰（NANO_* 组件），这样风暴的攻击力倍率会自然叠在自家武器上
+# 注意：风暴国家（xiaohui_tempest_setup）改由调用方先建立——
+# 本效果被 xiaohui_unleash_tempest_half / _full 在最内层反复调用，
+# 若在这里再嵌一层 xiaohui_tempest_setup，脚本效果嵌套会超过引擎上限（5 层）。
+xiaohui_spawn_tempest_fleet = {
+	random_system = {
+		limit = { has_owner = yes }
+		save_global_event_target_as = xiaohui_tempest_target
+	}
+	if = {
+		limit = { exists = event_target:xiaohui_tempest_country }
+		event_target:xiaohui_tempest_country = {
+			create_fleet = {
+				name = NAME_Tempest_Fleet
+				settings = {
+					can_upgrade = no
+					can_change_composition = no
+					can_change_leader = no
+					uses_naval_capacity = no
+					spawn_debris = no
+				}
+				effect = {
+					set_owner = event_target:xiaohui_tempest_country
+					while = {
+						count = $SHIPS$
+						create_ship = { name = random design = NAME_Gray_Flagship }
+create_ship = { name = random design = NAME_Nano_Battleship }
+create_ship = { name = random design = NAME_Nano_Cruiser }
+create_ship = { name = random design = NAME_Nano_Cruiser }
+					}
+					set_formation_scale = 2
+					set_fleet_stance = aggressive
+					set_aggro_range_measure_from = self
+					set_aggro_range = 250
+					set_location = event_target:xiaohui_tempest_target
+				}
+			}
+		}
+	}
+}
+
+# 天灾强化：把爱意档位 0~5 的阶梯映射到灰蛊风暴国家上
+# 0 档（携手共进）→ 不挂任何强化修正，风暴维持原版强度；
+# 1~5 档 → xiaohui_tempest_rage_0/1/2/3/4（整体比玩家档位偏狠一档）。
+xiaohui_tempest_apply_rage = {
+	# 档位同步与风暴国家（xiaohui_tempest_setup）均由调用方负责：
+	# 三个 xiaohui_unleash_tempest_* 都已先执行 setup；
+	# 此处不再嵌套调用 setup，以免脚本效果嵌套超过引擎上限（5 层）。
+	if = {
+		limit = { exists = event_target:xiaohui_tempest_country }
+		event_target:xiaohui_tempest_country = {
+			# 普通与挑战两套修正都要摘掉，避免中途改模式后两套叠加生效
+			remove_modifier = xiaohui_tempest_rage_0
+			remove_modifier = xiaohui_tempest_rage_1
+			remove_modifier = xiaohui_tempest_rage_2
+			remove_modifier = xiaohui_tempest_rage_3
+			remove_modifier = xiaohui_tempest_rage_4
+			remove_modifier = xiaohui_tempest_rage_challenge_0
+			remove_modifier = xiaohui_tempest_rage_challenge_1
+			remove_modifier = xiaohui_tempest_rage_challenge_2
+			remove_modifier = xiaohui_tempest_rage_challenge_3
+			remove_modifier = xiaohui_tempest_rage_challenge_4
+			# 挑战模式（模式 1）：改挂 5 倍强度的 _challenge_ 版本；
+			# 其余模式（含变量未设置）走原来的普通版本，行为与今日完全一致。
+			if = {
+				limit = {
+					root = {
+						is_variable_set = xiaohui_mode
+						check_variable = { which = xiaohui_mode value = 1 }
+					}
+				}
+				if = {
+					limit = { root = { check_variable = { which = xiaohui_tier value >= 5 } } }
+					add_modifier = { modifier = "xiaohui_tempest_rage_challenge_4" days = -1 }
+				}
+				else_if = {
+					limit = { root = { check_variable = { which = xiaohui_tier value >= 4 } } }
+					add_modifier = { modifier = "xiaohui_tempest_rage_challenge_3" days = -1 }
+				}
+				else_if = {
+					limit = { root = { check_variable = { which = xiaohui_tier value >= 3 } } }
+					add_modifier = { modifier = "xiaohui_tempest_rage_challenge_2" days = -1 }
+				}
+				else_if = {
+					limit = { root = { check_variable = { which = xiaohui_tier value >= 2 } } }
+					add_modifier = { modifier = "xiaohui_tempest_rage_challenge_1" days = -1 }
+				}
+				else_if = {
+					limit = { root = { check_variable = { which = xiaohui_tier value >= 1 } } }
+					add_modifier = { modifier = "xiaohui_tempest_rage_challenge_0" days = -1 }
+				}
+				else = {
+					# 0 档（携手共进）：不挂任何怒气修正，风暴维持原版强度
+				}
+			}
+			else = {
+				if = {
+					limit = { root = { check_variable = { which = xiaohui_tier value >= 5 } } }
+					add_modifier = { modifier = "xiaohui_tempest_rage_4" days = -1 }
+				}
+				else_if = {
+					limit = { root = { check_variable = { which = xiaohui_tier value >= 4 } } }
+					add_modifier = { modifier = "xiaohui_tempest_rage_3" days = -1 }
+				}
+				else_if = {
+					limit = { root = { check_variable = { which = xiaohui_tier value >= 3 } } }
+					add_modifier = { modifier = "xiaohui_tempest_rage_2" days = -1 }
+				}
+				else_if = {
+					limit = { root = { check_variable = { which = xiaohui_tier value >= 2 } } }
+					add_modifier = { modifier = "xiaohui_tempest_rage_1" days = -1 }
+				}
+				else_if = {
+					limit = { root = { check_variable = { which = xiaohui_tier value >= 1 } } }
+					add_modifier = { modifier = "xiaohui_tempest_rage_0" days = -1 }
+				}
+				else = {
+					# 0 档（携手共进）：不挂任何怒气修正，风暴维持原版强度
+				}
+			}
+		}
+	}
+}
+
+# 半天灾（10 年事件）：舰队数 0~1 档 2 / 2 档 5 / 3 档 10 / 4 档 22 / 5 档 45
+# 单支编成：0~2 档 1 / 3 档 2 / 4 档 3 / 5 档 4
+# 挑战模式（模式 1）：舰队数 ×1.5 向上取整 → 3 / 8 / 15 / 33 / 68（编成不变）
+xiaohui_unleash_tempest_half = {
+	xiaohui_sync_tier_legacy = yes
+	# 风暴国家由本效果先建立（原为 xiaohui_tempest_apply_rage 内部调用）；
+	# 调用顺序 sync → setup → apply_rage 与改动前完全一致。
+	xiaohui_tempest_setup = yes
+	xiaohui_tempest_apply_rage = yes
+	set_global_flag = gray_goo_crisis_set
+	set_global_flag = active_gray_goo
+	if = {
+		limit = {
+			is_variable_set = xiaohui_mode
+			check_variable = { which = xiaohui_mode value = 1 }
+		}
+		if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 5 } }
+			while = { count = 68 xiaohui_spawn_tempest_fleet = { SHIPS = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 4 } }
+			while = { count = 33 xiaohui_spawn_tempest_fleet = { SHIPS = 3 } }
+		}
+		else_if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 3 } }
+			while = { count = 15 xiaohui_spawn_tempest_fleet = { SHIPS = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 2 } }
+			while = { count = 8 xiaohui_spawn_tempest_fleet = { SHIPS = 1 } }
+		}
+		else = {
+			# 0~1 档（携手共进 / 纯白足迹）
+			while = { count = 3 xiaohui_spawn_tempest_fleet = { SHIPS = 1 } }
+		}
+	}
+	else = {
+		if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 5 } }
+			while = { count = 45 xiaohui_spawn_tempest_fleet = { SHIPS = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 4 } }
+			while = { count = 22 xiaohui_spawn_tempest_fleet = { SHIPS = 3 } }
+		}
+		else_if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 3 } }
+			while = { count = 10 xiaohui_spawn_tempest_fleet = { SHIPS = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 2 } }
+			while = { count = 5 xiaohui_spawn_tempest_fleet = { SHIPS = 1 } }
+		}
+		else = {
+			# 0~1 档（携手共进 / 纯白足迹）
+			while = { count = 2 xiaohui_spawn_tempest_fleet = { SHIPS = 1 } }
+		}
+	}
+}
+
+# 全天灾（20 年事件）：舰队数 0~1 档 3 / 2 档 10 / 3 档 20 / 4 档 45 / 5 档 90
+# 单支编成：0~1 档 1 / 2 档 2 / 3 档 3 / 4 档 5 / 5 档 8，另在首都追加一支
+# 挑战模式（模式 1）：舰队数 ×1.5 向上取整 → 5 / 15 / 30 / 68 / 135（编成不变）
+xiaohui_unleash_tempest_full = {
+	xiaohui_sync_tier_legacy = yes
+	# 同 xiaohui_unleash_tempest_half：setup 上提到本效果，避免 apply_rage 内再嵌一层。
+	xiaohui_tempest_setup = yes
+	xiaohui_tempest_apply_rage = yes
+	set_global_flag = gray_goo_crisis_set
+	set_global_flag = active_gray_goo
+	if = {
+		limit = {
+			is_variable_set = xiaohui_mode
+			check_variable = { which = xiaohui_mode value = 1 }
+		}
+		if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 5 } }
+			while = { count = 135 xiaohui_spawn_tempest_fleet = { SHIPS = 8 } }
+		}
+		else_if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 4 } }
+			while = { count = 68 xiaohui_spawn_tempest_fleet = { SHIPS = 5 } }
+		}
+		else_if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 3 } }
+			while = { count = 30 xiaohui_spawn_tempest_fleet = { SHIPS = 3 } }
+		}
+		else_if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 2 } }
+			while = { count = 15 xiaohui_spawn_tempest_fleet = { SHIPS = 2 } }
+		}
+		else = {
+			# 0~1 档（携手共进 / 纯白足迹）
+			while = { count = 5 xiaohui_spawn_tempest_fleet = { SHIPS = 1 } }
+		}
+	}
+	else = {
+		if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 5 } }
+			while = { count = 90 xiaohui_spawn_tempest_fleet = { SHIPS = 8 } }
+		}
+		else_if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 4 } }
+			while = { count = 45 xiaohui_spawn_tempest_fleet = { SHIPS = 5 } }
+		}
+		else_if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 3 } }
+			while = { count = 20 xiaohui_spawn_tempest_fleet = { SHIPS = 3 } }
+		}
+		else_if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 2 } }
+			while = { count = 10 xiaohui_spawn_tempest_fleet = { SHIPS = 2 } }
+		}
+		else = {
+			# 0~1 档（携手共进 / 纯白足迹）
+			while = { count = 3 xiaohui_spawn_tempest_fleet = { SHIPS = 1 } }
+		}
+	}
+	# 首都额外一支：编成与档位一致
+	# 目标必须是「受灾国（调用本效果的国家）」的首都，而不是当前作用域的首都：
+	# 上面 xiaohui_spawn_tempest_fleet 会把 xiaohui_tempest_target 覆盖成随机星系，
+	# 这里要从调用方的 root（= 玩家国家）重新取首都，写成 root = { capital_scope = ... }。
+	# 原来直接写 capital_scope 时，一旦当前作用域不是有效国家（例如控制台直接
+	# effect xiaohui_unleash_tempest_full = yes）就会报 Invalid context switch [capital_scope]。
+	# exists 守卫只为兜住这种无 root 的控制台调用（此时不再报错，但落点依旧无效）。
+	# 正常事件链上 root 一定是受灾国，行为与修改前完全一致。
+	if = {
+		limit = { exists = root }
+		root = {
+			capital_scope = { save_global_event_target_as = xiaohui_tempest_target }
+		}
+	}
+	xiaohui_spawn_tempest_capital = yes
+}
+
+# 首都追加的一支（编成随档位：0~1 档 1 / 2 档 2 / 3 档 3 / 4 档 5 / 5 档 8）
+# 挑战模式（模式 1）：编成 ×1.5 向上取整 → 2 / 2 / 3 / 5 / 8 / 12
+xiaohui_spawn_tempest_capital = {
+	# 怒意修正由调用方（xiaohui_unleash_tempest_*）统一挂载；
+	# 这里不再重复调用，以免脚本效果嵌套超过引擎上限（5 层）导致崩溃。
+	# 同 xiaohui_unleash_tempest_full：本效果由受灾国以国家作用域调用，
+	# 首都取调用方 root 的首都，避免在非国家作用域上切 capital_scope 报错。
+	# （xiaohui_tempest_setup 的 create_country 不会改变当前作用域，
+	#   与 00_scripted_effects / graygoo.499 的写法一致，因此 root 仍是受灾国。）
+	if = {
+		limit = { exists = root }
+		root = {
+			capital_scope = { save_global_event_target_as = xiaohui_tempest_target }
+		}
+	}
+	if = {
+		limit = { check_variable = { which = xiaohui_tier value >= 5 } }
+		event_target:xiaohui_tempest_country = {
+			create_fleet = {
+				name = NAME_Tempest_Fleet
+				settings = { can_upgrade = no can_change_composition = no can_change_leader = no uses_naval_capacity = no spawn_debris = no }
+				effect = {
+					set_owner = event_target:xiaohui_tempest_country
+					# 挑战模式（模式 1）：编成 ×1.5 向上取整（8 → 12）
+					if = {
+						limit = {
+							root = {
+								is_variable_set = xiaohui_mode
+								check_variable = { which = xiaohui_mode value = 1 }
+							}
+						}
+						while = {
+							count = 12
+							create_ship = { name = random design = NAME_Gray_Flagship }
+							create_ship = { name = random design = NAME_Nano_Battleship }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+						}
+					}
+					else = {
+						while = {
+							count = 8
+							create_ship = { name = random design = NAME_Gray_Flagship }
+							create_ship = { name = random design = NAME_Nano_Battleship }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+						}
+					}
+					set_formation_scale = 2
+					set_fleet_stance = aggressive
+					set_aggro_range_measure_from = self
+					set_aggro_range = 250
+					set_location = event_target:xiaohui_tempest_target
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = xiaohui_tier value >= 4 } }
+		event_target:xiaohui_tempest_country = {
+			create_fleet = {
+				name = NAME_Tempest_Fleet
+				settings = { can_upgrade = no can_change_composition = no can_change_leader = no uses_naval_capacity = no spawn_debris = no }
+				effect = {
+					set_owner = event_target:xiaohui_tempest_country
+					# 挑战模式（模式 1）：5 → 8
+					if = {
+						limit = {
+							root = {
+								is_variable_set = xiaohui_mode
+								check_variable = { which = xiaohui_mode value = 1 }
+							}
+						}
+						while = {
+							count = 8
+							create_ship = { name = random design = NAME_Gray_Flagship }
+							create_ship = { name = random design = NAME_Nano_Battleship }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+						}
+					}
+					else = {
+						while = {
+							count = 5
+							create_ship = { name = random design = NAME_Gray_Flagship }
+							create_ship = { name = random design = NAME_Nano_Battleship }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+						}
+					}
+					set_formation_scale = 2
+					set_fleet_stance = aggressive
+					set_aggro_range_measure_from = self
+					set_aggro_range = 250
+					set_location = event_target:xiaohui_tempest_target
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = xiaohui_tier value >= 3 } }
+		event_target:xiaohui_tempest_country = {
+			create_fleet = {
+				name = NAME_Tempest_Fleet
+				settings = { can_upgrade = no can_change_composition = no can_change_leader = no uses_naval_capacity = no spawn_debris = no }
+				effect = {
+					set_owner = event_target:xiaohui_tempest_country
+					# 挑战模式（模式 1）：3 → 5
+					if = {
+						limit = {
+							root = {
+								is_variable_set = xiaohui_mode
+								check_variable = { which = xiaohui_mode value = 1 }
+							}
+						}
+						while = {
+							count = 5
+							create_ship = { name = random design = NAME_Gray_Flagship }
+							create_ship = { name = random design = NAME_Nano_Battleship }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+						}
+					}
+					else = {
+						while = {
+							count = 3
+							create_ship = { name = random design = NAME_Gray_Flagship }
+							create_ship = { name = random design = NAME_Nano_Battleship }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+						}
+					}
+					set_formation_scale = 2
+					set_fleet_stance = aggressive
+					set_aggro_range_measure_from = self
+					set_aggro_range = 250
+					set_location = event_target:xiaohui_tempest_target
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = xiaohui_tier value >= 2 } }
+		event_target:xiaohui_tempest_country = {
+			create_fleet = {
+				name = NAME_Tempest_Fleet
+				settings = { can_upgrade = no can_change_composition = no can_change_leader = no uses_naval_capacity = no spawn_debris = no }
+				effect = {
+					set_owner = event_target:xiaohui_tempest_country
+					# 挑战模式（模式 1）：2 → 3
+					if = {
+						limit = {
+							root = {
+								is_variable_set = xiaohui_mode
+								check_variable = { which = xiaohui_mode value = 1 }
+							}
+						}
+						while = {
+							count = 3
+							create_ship = { name = random design = NAME_Gray_Flagship }
+							create_ship = { name = random design = NAME_Nano_Battleship }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+						}
+					}
+					else = {
+						while = {
+							count = 2
+							create_ship = { name = random design = NAME_Gray_Flagship }
+							create_ship = { name = random design = NAME_Nano_Battleship }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+						}
+					}
+					set_formation_scale = 2
+					set_fleet_stance = aggressive
+					set_aggro_range_measure_from = self
+					set_aggro_range = 250
+					set_location = event_target:xiaohui_tempest_target
+				}
+			}
+		}
+	}
+	else = {
+		# 0~1 档（携手共进 / 纯白足迹）
+		event_target:xiaohui_tempest_country = {
+			create_fleet = {
+				name = NAME_Tempest_Fleet
+				settings = { can_upgrade = no can_change_composition = no can_change_leader = no uses_naval_capacity = no spawn_debris = no }
+				effect = {
+					set_owner = event_target:xiaohui_tempest_country
+					# 挑战模式（模式 1）：1 → 2
+					if = {
+						limit = {
+							root = {
+								is_variable_set = xiaohui_mode
+								check_variable = { which = xiaohui_mode value = 1 }
+							}
+						}
+						while = {
+							count = 2
+							create_ship = { name = random design = NAME_Gray_Flagship }
+							create_ship = { name = random design = NAME_Nano_Battleship }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+						}
+					}
+					else = {
+						while = {
+							count = 1
+							create_ship = { name = random design = NAME_Gray_Flagship }
+							create_ship = { name = random design = NAME_Nano_Battleship }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+						}
+					}
+					set_formation_scale = 2
+					set_fleet_stance = aggressive
+					set_aggro_range_measure_from = self
+					set_aggro_range = 250
+					set_location = event_target:xiaohui_tempest_target
+				}
+			}
+		}
+	}
+}
+# 百年风暴（100 年事件，必定激发）
+# 每轮在每个有主星系做一次 20% 判定并落下一支风暴舰队；
+# 轮数随爱意档位增加：0~2 档 1 轮 / 3 档 2 轮 / 4 档 4 轮 / 5 档 8 轮
+# → 覆盖约 20% / 36% / 59% / 83% 的星系，1000x 时逼近全银河。
+xiaohui_tempest_storm_pass = {
+	every_system = {
+		limit = { has_owner = yes }
+		random_list = {
+			20 = {
+				save_global_event_target_as = xiaohui_storm_target
+				event_target:xiaohui_tempest_country = {
+					create_fleet = {
+						name = NAME_Tempest_Fleet
+						settings = {
+							can_upgrade = no
+							can_change_composition = no
+							can_change_leader = no
+							uses_naval_capacity = no
+							spawn_debris = no
+						}
+						effect = {
+							set_owner = event_target:xiaohui_tempest_country
+							create_ship = { name = random design = NAME_Gray_Flagship }
+							create_ship = { name = random design = NAME_Nano_Battleship }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+							create_ship = { name = random design = NAME_Nano_Cruiser }
+							set_formation_scale = 2
+							set_fleet_stance = aggressive
+							set_aggro_range_measure_from = self
+							set_aggro_range = 250
+							set_location = event_target:xiaohui_storm_target
+						}
+					}
+				}
+			}
+			80 = { }
+		}
+	}
+}
+
+xiaohui_unleash_tempest_storm = {
+	xiaohui_sync_tier_legacy = yes
+	set_global_flag = gray_goo_crisis_set
+	set_global_flag = active_gray_goo
+	xiaohui_tempest_setup = yes
+	xiaohui_tempest_apply_rage = yes
+	# 挑战模式（模式 1）：无论档位高低，一律按最高档打满 8 轮，风暴铺得更开
+	if = {
+		limit = {
+			is_variable_set = xiaohui_mode
+			check_variable = { which = xiaohui_mode value = 1 }
+		}
+		while = { count = 8 xiaohui_tempest_storm_pass = yes }
+	}
+	else_if = {
+		limit = { check_variable = { which = xiaohui_tier value >= 5 } }
+		while = { count = 8 xiaohui_tempest_storm_pass = yes }
+	}
+	else_if = {
+		limit = { check_variable = { which = xiaohui_tier value >= 4 } }
+		while = { count = 4 xiaohui_tempest_storm_pass = yes }
+	}
+	else_if = {
+		limit = { check_variable = { which = xiaohui_tier value >= 3 } }
+		while = { count = 2 xiaohui_tempest_storm_pass = yes }
+	}
+	else = {
+		# 0~2 档（携手共进 / 纯白足迹 / 温柔触碰）：只落一轮
+		xiaohui_tempest_storm_pass = yes
+	}
+}
+
+# ==========================================
+# 天灾降临（旧 100.44 / 100.45 / 100.46 的实际效果，抽成效果以便复用）
+# 三者都会给国家挂上 180 天的天灾冷却标记 xiaohui_disaster_cooldown；
+# 三个「天灾检查」事件在放灾前都会先检查该标记，因此任意两次天灾之间
+# 至少相隔 180 天，绝不会同时出现。
+# ==========================================
+
+# 半天灾（原 100.44 的成功分支）：先纳米风暴叙事事件，再投入半天灾舰队
+xiaohui_doom_unleash_half = {
+	country_event = { id = xiaohui_100.8 }
+	xiaohui_unleash_tempest_half = yes
+	set_timed_country_flag = { flag = xiaohui_disaster_cooldown days = 180 }
+}
+
+# 全天灾（原 100.45 的成功分支）：触发主线危机 100.5，
+# 由 100.5 按档位挂危机惩罚并调用 xiaohui_unleash_tempest_full
+xiaohui_doom_unleash_full = {
+	# 100.5 整局只能触发一次（xiaohui_crisis_triggered 一挂就不再摘），
+	# 因此第二次及以后的"全天灾"直接在 else 分支里投入舰队，避免这一环落空。
+	if = {
+		limit = { NOT = { has_country_flag = xiaohui_crisis_triggered } }
+		country_event = { id = xiaohui_100.5 }
+	}
+	else = {
+		xiaohui_unleash_tempest_full = yes
+	}
+	set_timed_country_flag = { flag = xiaohui_disaster_cooldown days = 180 }
+}
+
+# 全银河风暴（原 100.46）：100.5 叙事/惩罚 + 全银河风暴
+xiaohui_doom_unleash_storm = {
+	country_event = { id = xiaohui_100.5 }
+	xiaohui_unleash_tempest_storm = yes
+	set_timed_country_flag = { flag = xiaohui_disaster_cooldown days = 180 }
+}
+
+# ==========================================
+# 两条概率阶梯（各自独立，互不影响；成功一次即重置回起始档）
+#   半天灾：xiaohui_doom_half_roll  0→50% / 1→60% / 2→70% / 3→80% / 4→90% / 5→100%
+#   全天灾：xiaohui_doom_full_roll  0→20% / 1→40% / 2→60% / 3→80% / 4→100%
+# ==========================================
+xiaohui_doom_half_success = {
+	# 成功后重置概率阶梯：下一个循环重新从 50% 开始
+	set_variable = { which = xiaohui_doom_half_roll value = 0 }
+	# 原 xiaohui_doom_unleash_half 的三条语句就地内联（去掉一层脚本效果嵌套），
+	# 语句、顺序与作用域与内联前完全一致。
+	country_event = { id = xiaohui_100.8 }
+	xiaohui_unleash_tempest_half = yes
+	set_timed_country_flag = { flag = xiaohui_disaster_cooldown days = 180 }
+}
+
+xiaohui_doom_half_fail = {
+	change_variable = { which = xiaohui_doom_half_roll value = 1 }
+	if = {
+		limit = { check_variable = { which = xiaohui_doom_half_roll value > 5 } }
+		set_variable = { which = xiaohui_doom_half_roll value = 5 }
+	}
+}
+
+xiaohui_doom_full_success = {
+	# 成功后重置概率阶梯：下一个循环重新从 20% 开始
+	set_variable = { which = xiaohui_doom_full_roll value = 0 }
+	# 原 xiaohui_doom_unleash_full 的内容就地内联（去掉一层脚本效果嵌套）；
+	# 100.5 整局只触发一次，第二次及以后的"全天灾"直接在 else 分支投入舰队。
+	if = {
+		limit = { NOT = { has_country_flag = xiaohui_crisis_triggered } }
+		country_event = { id = xiaohui_100.5 }
+	}
+	else = {
+		xiaohui_unleash_tempest_full = yes
+	}
+	set_timed_country_flag = { flag = xiaohui_disaster_cooldown days = 180 }
+}
+
+xiaohui_doom_full_fail = {
+	change_variable = { which = xiaohui_doom_full_roll value = 1 }
+	if = {
+		limit = { check_variable = { which = xiaohui_doom_full_roll value > 4 } }
+		set_variable = { which = xiaohui_doom_full_roll value = 4 }
+	}
+}
+
+# ==========================================# DLC 资源发放（未安装对应 DLC 时跳过，避免 unknown resource 报错）
+# 调用示例：xiaohui_give_dlc_resources = { ARTIFACTS = 1000 THREADS = 3000 }
+# ==========================================
+xiaohui_give_dlc_resources = {
+	if = {
+		limit = { host_has_dlc = "Ancient Relics Story Pack" }
+		add_resource = { minor_artifacts = $ARTIFACTS$ }
+	}
+	if = {
+		limit = { host_has_dlc = "Astral Planes" }
+		add_resource = { astral_threads = $THREADS$ }
+	}
+}
+
+# ==========================================
+# 纳米危机结算：移除危机惩罚，开始"最终觉醒"的 20 年倒计时
+# ==========================================
+xiaohui_end_crisis = {
+	remove_modifier = xiaohui_nanite_crisis
+	remove_modifier = xiaohui_nanite_crisis_1
+	remove_modifier = xiaohui_nanite_crisis_2
+	remove_modifier = xiaohui_nanite_crisis_3
+	remove_country_flag = xiaohui_crisis_active
+	set_country_flag = xiaohui_crisis_resolved
+	set_timed_country_flag = { flag = xiaohui_awakening_wait days = 7200 }
+	xiaohui_add_bond = { AMOUNT = 15 }
+	# 小灰重新夺回纳米集群的控制权，叛军随之消散
+	xiaohui_clear_raiders = yes
+	country_event = { id = xiaohui_100.7 days = 7200 }
+	log = xiaohui_100_log_crisis_end
+}
+
+# ==========================================
+# 最终觉醒：小灰赠予的纳米舰队
+# ==========================================
+xiaohui_give_nano_fleet = {
+	capital_scope = { save_event_target_as = xiaohui_fleet_location }
+	create_fleet = {
+		name = NAME_Gray_Fleet
+		settings = {
+			can_upgrade = no
+			can_change_composition = no
+			can_change_leader = no
+			uses_naval_capacity = no
+			spawn_debris = no
+		}
+		effect = {
+			set_owner = root
+			create_ship = { name = NAME_Gray_Flagship design = NAME_Gray_Flagship prefix = no upgradable = no }
+			create_ship = { name = NAME_Nano_Battleship design = NAME_Nano_Battleship prefix = no upgradable = no }
+			create_ship = { name = NAME_Nano_Battleship design = NAME_Nano_Battleship prefix = no upgradable = no }
+			create_ship = { name = NAME_Nano_Cruiser design = NAME_Nano_Cruiser prefix = no upgradable = no }
+			create_ship = { name = NAME_Nano_Cruiser design = NAME_Nano_Cruiser prefix = no upgradable = no }
+			create_ship = { name = NAME_Nano_Cruiser design = NAME_Nano_Cruiser prefix = no upgradable = no }
+			create_ship = { name = NAME_Nano_Destroyer design = NAME_Nano_Destroyer prefix = no upgradable = no }
+			create_ship = { name = NAME_Nano_Destroyer design = NAME_Nano_Destroyer prefix = no upgradable = no }
+			create_ship = { name = NAME_Nano_Destroyer design = NAME_Nano_Destroyer prefix = no upgradable = no }
+			create_ship = { name = NAME_Nano_Destroyer design = NAME_Nano_Destroyer prefix = no upgradable = no }
+			create_ship = { name = NAME_Nano_Corvette design = NAME_Nano_Corvette prefix = no upgradable = no }
+			create_ship = { name = NAME_Nano_Corvette design = NAME_Nano_Corvette prefix = no upgradable = no }
+			create_ship = { name = NAME_Nano_Corvette design = NAME_Nano_Corvette prefix = no upgradable = no }
+			create_ship = { name = NAME_Nano_Corvette design = NAME_Nano_Corvette prefix = no upgradable = no }
+			create_ship = { name = NAME_Nano_Corvette design = NAME_Nano_Corvette prefix = no upgradable = no }
+			set_location = event_target:xiaohui_fleet_location
+		}
+	}
+}
+
+# ==========================================
+# 资源包（效果名沿用爱意层级编号 0 / 1 / 5 / 10 / 100 / 1000）
+# 档位 0 携手共进：只给 200 影响力，不给任何资源（不挂任何上限修正，用原版上限）
+# 档位 1 纯白足迹 1x → 每种 1 万；5x → 5 万；10x → 10 万；100x → 100 万；1000x → 1000 万
+# DLC 资源单独走 xiaohui_give_dlc_resources
+#
+# 发放顺序：开局选择当天只挂「上限」修正，资源包隔两天才发放，
+# 否则新发放的资源会被旧的储存上限截断，看起来像凭空消失。
+# ==========================================
+
+# 0 档资源包（携手共进 · 不加任何修正，只给影响力）
+xiaohui_give_res_0 = {
+	add_resource = { influence = 200 }
+}
+
+# 1 档资源包（纯白足迹 1x · 每种 1 万）
+xiaohui_give_res_1 = {
+	add_resource = {
+		influence = 200 unity = 10000 energy = 10000 minerals = 10000 food = 10000 
+		alloys = 10000 consumer_goods = 10000 volatile_motes = 10000 exotic_gases = 10000 
+		rare_crystals = 10000 nanites = 10000
+		sr_living_metal = 10000 sr_zro = 10000 sr_dark_matter = 10000
+	}
+	xiaohui_give_dlc_resources = { ARTIFACTS = 10000 THREADS = 10000 }
+}
+
+# 2 档资源包（温柔触碰 5x · 每种 5 万）
+xiaohui_give_res_5 = {
+	add_resource = {
+		influence = 300 unity = 50000 energy = 50000 minerals = 50000 food = 50000 
+		alloys = 50000 consumer_goods = 50000 volatile_motes = 50000 exotic_gases = 50000 
+		rare_crystals = 50000 nanites = 50000
+		sr_living_metal = 50000 sr_zro = 50000 sr_dark_matter = 50000
+	}
+	xiaohui_give_dlc_resources = { ARTIFACTS = 50000 THREADS = 50000 }
+}
+
+# 3 档资源包（共鸣旋律 10x · 每种 10 万）
+xiaohui_give_res_10 = {
+	add_resource = {
+		influence = 400 unity = 100000 energy = 100000 minerals = 100000 food = 100000 
+		alloys = 100000 consumer_goods = 100000 volatile_motes = 100000 exotic_gases = 100000 
+		rare_crystals = 100000 nanites = 100000
+		sr_living_metal = 100000 sr_zro = 100000 sr_dark_matter = 100000
+	}
+	xiaohui_give_dlc_resources = { ARTIFACTS = 100000 THREADS = 100000 }
+}
+
+# 4 档资源包（深度羁绊 100x · 每种 100 万）
+xiaohui_give_res_100 = {
+	add_resource = {
+		influence = 600 unity = 1000000 energy = 1000000 minerals = 1000000 food = 1000000 
+		alloys = 1000000 consumer_goods = 1000000 volatile_motes = 1000000 exotic_gases = 1000000 
+		rare_crystals = 1000000 nanites = 1000000
+		sr_living_metal = 1000000 sr_zro = 1000000 sr_dark_matter = 1000000
+	}
+	xiaohui_give_dlc_resources = { ARTIFACTS = 1000000 THREADS = 1000000 }
+}
+
+# 5 档资源包（永恒之火 1000x · 每种 1000 万）
+xiaohui_give_res_1000 = {
+	add_resource = {
+		influence = 800 unity = 10000000 energy = 10000000 minerals = 10000000 food = 10000000 
+		alloys = 10000000 consumer_goods = 10000000 volatile_motes = 10000000 exotic_gases = 10000000 
+		rare_crystals = 10000000 nanites = 10000000
+		sr_living_metal = 10000000 sr_zro = 10000000 sr_dark_matter = 10000000
+	}
+	xiaohui_give_dlc_resources = { ARTIFACTS = 10000000 THREADS = 10000000 }
+}

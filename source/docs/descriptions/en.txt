@@ -1,0 +1,50 @@
+[h1]Gray 100%! — Eternal Bond with the Silver Watcher[/h1]
+
+[quote][b]Core Feature: Locks the L-Gate outcome at game start to always trigger the "Quiet Starsea" event — guaranteeing a 100% encounter with Gray. No more restarting dozens of games hoping for the right result.[/b][/quote]
+
+[b]⚠ Experimental update: the disasters hit hard.[/b] The storms' fleet counts and attack multipliers are far above vanilla in this version, and the higher the tier the harder they bite back — choose a high tier with care, or start low to learn the rhythm.
+
+[h2]Why This Mod?[/h2]
+The L-Cluster outcome is decided at galaxy generation, so in vanilla you can spend dozens of hours opening the L-Gate only to meet the Gray Tempest, the Dessanu Consonance or L-Drakes instead of Gray. This mod locks the outcome from the very start, [b]guaranteeing "Quiet Starsea" every single game[/b]. Whether she actually joins your empire still depends on RNG and save-scumming (Gray's recruitment probability is unchanged).
+
+[h2]Bonus Content[/h2]
+A story-driven comprehensive mod centred on Gray, the nanite entity of the L-Cluster: a full original event chain, an exclusive tech tree, nanite ship components, unique buildings, policies, missions, achievements and crisis interactions. 9 languages supported. Requires the Distant Stars DLC, compatible with v4.5.*.
+
+[h2]Three Play Modes: choose the story you want[/h2]
+Before you choose how deep your bond goes, choose what kind of story this is:
+· Challenge — she gives you no gifts at all, and the storms come far crueller than they need to be. For those who want the apocalypse.
+· Balance — you take what she offers, and you face what follows. The story as it was written.
+· Ascension — you take everything she has to give, and the storms never come at all. For those who only want her, and the power she brings.
+
+[h2]Six Affection Tiers: the more she gives, the harder the storm[/h2]
+The tier you pick at game start decides how much she gives you — and how dense the storm that follows will be. Your capacity bonus applies to each of the 14 resources separately — energy, minerals, food, alloys, consumer goods, volatile motes, exotic gases, rare crystals, living metal, zro, dark matter, nanites, minor artifacts and astral threads — as its own cap, never as a single lump sum. The capacity modifier takes effect the moment you choose, and the one-time gift of resources arrives the very next day, so nothing is lost to the old cap.
+
+Tier 0 · Moving Forward Together (no bonuses) — no bonuses of any kind: buildings, weapons, technologies, ship stats and resource caps stay at vanilla defaults · gift: 200 influence, no resources · the capacity bonus does not apply at all; a deliberately hard, purist run.
+[b]Tier rows below are ordered: cap per resource | one-time gift | research / unity / nanites / job output | build / assembly / shipyard speed | building & district cost | ship upkeep | ship damage, fire rate, range, hull, shields & armor | jump range | stability | leader level[/b]
+Tier 1 · Pure Footsteps (1x): +100,000 | 10,000 | +100% | +100% | −10% | −10% | +100% | +100% | +10 | +2
+Tier 2 · Gentle Touch (5x): +500,000 | 50,000 | +500% | +500% | −50% | −50% | +500% | +300% | +25 | +4
+Tier 3 · Shared Melody (10x): +1,000,000 | 100,000 | +1000% | +1000% | −90% | −90% | +1000% | +600% | +40 | +6
+Tier 4 · Deep Bond (100x): +10,000,000 | 1,000,000 | +10000% | +10000% | −99% | −99% | +10000% | +2000% | +60 | +8
+Tier 5 · Eternal Flame (1000x): +100,000,000 | 10,000,000 | +100000% | +100000% | −99.9% | −99.9% | +100000% | +5000% | +80 | +10
+Every tier scales the same set of effects at once: research, unity, nanites and the six job outputs; build, pop-assembly and shipyard speed; building and district cost; ship upkeep; ship damage, fire rate, range, hull, shields and armor; jump range; stability; and leader level.
+
+[h2]Content: 7 Nanite Technologies · 20 Ship Components · 5 Exclusive Designs · 7 Buildings · 6 Policies[/h2]
+Silveredge Covenant (Eng T3) | Starlight Aegis (Phy T3) | Moonmail (Eng T3) — and four more nanite techs. Energy, kinetic and missile weapons in S / M / L, plus shield, armor, thruster, reactor, sensor and jump drive, all built with nanites, a Nanite Titan Lance, and 5 exclusive designs (nanite corvette, destroyer, cruiser, battleship, Gray's flagship). Midnight Communion Lab (research) | Dreamweaver's Loom (metallurgy) | Heartbeat Nexus (jobs and power) — and four more. Path of Two (tech route) | Oath of Protection (offensive / defensive / balanced) | Hymn of Life (population) — and three more.
+
+[h2]Story & Disasters[/h2]
+53 events: from the Silver Echo first encounter through the L-Gate choice, midnight communion and the memory fragments (genesis → descent → awakening) to the nanite overload and the final three-path ending (Fusion / Guardianship / Release), plus four quiet side events. Twenty years after the crisis settles, the final awakening arrives.
+
+The disasters only begin [b]after[/b] you have won Gray over. They no longer use vanilla Gray Tempest hulls: they arrive as the mod's own nanite-armed warships, always on an aggressive stance and pushing straight toward your territory, and their numbers and weapons scale with the tier you chose. There are three of them, each running its own independent probability ladder — rolled separately, so one never replaces or blocks another. At tier 0 the storm comes at vanilla strength while you have vanilla stats and caps — the hardest possible run.
+· Half disaster (half-strength fleets): a check every 10 years | the chance starts at 50% and rises +10% for every failed check (50% → 60% → 70% → 80% → 90% → 100%) | after it happens the ladder resets to 50% | 2 / 5 / 10 / 22 / 45 nanite fleets at tiers 1x / 5x / 10x / 100x / 1000x
+· Full disaster (full-strength fleets plus the crisis): a check every 20 years | the chance starts at 20% and rises +20% for every failed check (20% → 40% → 60% → 80% → 100%) | after it happens the ladder resets to 20% | 3 / 10 / 20 / 45 / 90 fleets across the galaxy, plus a double-strength strike dropped straight on your capital, arriving in 1 / 1–2 / 2–3 / 3–5 / 4–8 fleet groups per strike
+· Century storm (galaxy-wide): arrives at year 100 and always happens — no dice roll at all, a single one-shot event that drops a full-strength storm on roughly 20% of all owned systems in the galaxy
+· Storm strength: the storm's own weapons carry ×1 / ×8 / ×20 / ×300 / ×5000 at tiers 1x / 5x / 10x / 100x / 1000x · deliberately harsher than your own ×1000, so a huge gift still has a real cost — and whenever one disaster actually strikes, the other two are held back for a while and try again later, so two storms can never land on top of each other
+She is a hive consciousness woven from countless nanites, and after ages of work some nanites drift away from the collective. They forget why they should obey the larger voice, band together and rebel — and those runaways are the storms. Gray understands this better than anyone, because those runaway machines were once her too.
+
+[h2]5 Missions + 5 Achievements[/h2]
+Complete the techs, build a nanite fleet, construct the buildings, unlock Gray's memory, reach the final awakening — each grants permanent bonuses. Advanced achievements: hoard 1M nanites, 500K fleet power, build 10 of each structure, and more.
+
+[h2]9 Languages[/h2]
+Simplified Chinese · English · Japanese · Korean · Russian · French · German · Spanish · Brazilian Portuguese
+
+No matter what your empire is, she will be willing to walk with you. May the starlight guide your bond to the end of time.

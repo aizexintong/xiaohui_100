@@ -1,0 +1,234 @@
+# ==========================================================
+#  小灰（Gray）—— 原版「信号传输接入 / TRANSMISSION」窗口立绘覆盖
+#
+#  为什么需要这个独立文件（而不是放进 events/xiaohui_100_portrait.txt）：
+#    Stellaris 的 /events 目录是 **First-In-Only-Serve**（先读到的事件 id 生效），
+#    其它所有目录才是 Last-In-Only-Serve。要覆盖一个原版事件而不整体替换原版文件，
+#    覆盖文件的文件名就必须在 UTF-8 排序上排在原版文件【前面】
+#    （社区惯例即给文件名加感叹号前缀，例如 !!vanilla_override_event.txt）。
+#    原版定义在 events/gray_goo_events.txt（"g" 开头）；
+#    events/xiaohui_100_portrait.txt（"x" 开头）排在其后，写在里面会被原版定义盖掉、形同虚设。
+#    本文件名以 "!!!" 开头（0x21 < 'g'），因此一定会被先读到、覆盖生效。
+#
+#  为什么要覆盖这 6 个事件：
+#    graygoo.401 ~ 406 就是「信号传输接入（TRANSMISSION）」对话窗口（标题 TRANSMISSION，
+#    文本 graygoo.401.a.desc「你们好，亲爱的[Root.GetSpeciesName]同胞……」正是玩家看到的那一段）。
+#    它们的立绘来自
+#        picture_event_data = { portrait = root.species  room = root }
+#    也就是【玩家自己物种的立绘】（原版叙事里小灰这时还在模仿玩家的物种）。
+#    它既不是灰风之国的统治者、也不是任何领袖对象，所以 xiaohui_gray_portrait 里那套
+#    every_country = { limit = { is_country_type = gray } every_owned_leader = { ... } }
+#    领袖补丁【无法】影响这 6 个窗口；唯一办法是在事件定义里换掉 portrait。
+#
+#  改了什么：
+#    只有一行 —— portrait = root.species  ->  portrait = xiaohui_gray
+#    xiaohui_gray 是本 MOD 的肖像组，定义在 gfx/portraits/portraits/xiaohui_gray.txt。
+#    原版大量使用同样的写法（portrait = shroud1 / exd1 / ai_crisis_1 / paragon_azaryn_no_buds），
+#    原版 gfx/portraits/portraits/00_portraits_main.txt L233-243 也明确说明 portrait 条目
+#    可以用 spriteType / texturefile / entity 三者之一定义，故纯 texturefile 的肖像组合法。
+#
+#    id / title / desc / diplomatic / is_triggered_only / trigger / option / response_text /
+#    hidden_effect / is_dialog_only / default_hide_option 全部与原版逐字一致：
+#    本 MOD 不改变这些窗口的任何行为，只换立绘。
+#
+#  不在覆盖范围：
+#    · graygoo.500 / 502 / 503 / 512 —— 立绘是 from.ruler / event_target:gray_country.ruler
+#      （灰风之国的统治者），由 common/on_actions/xiaohui_100_portrait_actions.txt 里的
+#      每月领袖补丁 xiaohui_gray_portrait.1 / .5 / .6 负责。
+#    · graygoo.501 —— 立绘是 event_target:gray_official（玩家国内那一份小灰），
+#      同样由 .1 / .2 的领袖补丁负责。
+#    · graygoo.504 —— 只有 room = no_video_feed_room，没有 portrait 面板。
+# ==========================================================
+namespace = graygoo
+
+# Gray 1
+country_event = {
+	id = graygoo.401
+	title = "TRANSMISSION"
+	desc = {
+		trigger = { is_machine_empire = no }
+		text = "graygoo.401.a.desc"
+	}
+	desc = {
+		trigger = { is_machine_empire = yes }
+		text = "graygoo.401.b.desc"
+	}
+
+	diplomatic = yes
+
+	picture_event_data = {
+		portrait = xiaohui_gray
+		room = root
+	}
+
+	is_triggered_only = yes
+
+	option = {
+		name = graygoo.401.a
+		trigger = {
+			NOR = {
+				is_machine_empire = yes
+				is_hive_empire = yes
+			}
+		}
+		hidden_effect = {
+			country_event = { id = graygoo.402 }
+		}
+	}
+	option = {
+		name = graygoo.401.b
+		trigger = {
+			is_machine_empire = yes
+		}
+		hidden_effect = {
+			country_event = { id = graygoo.402 }
+		}
+	}
+	option = {
+		name = graygoo.401.c
+		trigger = {
+			is_hive_empire = yes
+		}
+		hidden_effect = {
+			country_event = { id = graygoo.402 }
+		}
+	}
+}
+
+# Gray 2
+country_event = {
+	id = graygoo.402
+	title = "TRANSMISSION"
+	desc = {
+		trigger = { is_machine_empire = no }
+		text = "graygoo.402.a.desc"
+	}
+	desc = {
+		trigger = { is_machine_empire = yes }
+		text = "graygoo.402.b.desc"
+	}
+
+	diplomatic = yes
+
+	picture_event_data = {
+		portrait = xiaohui_gray
+		room = root
+	}
+
+	is_triggered_only = yes
+
+	option = {
+		name = graygoo.402.a
+		hidden_effect = {
+			country_event = { id = graygoo.403 }
+		}
+	}
+}
+
+# Gray 3
+country_event = {
+	id = graygoo.403
+	title = "TRANSMISSION"
+	desc = "graygoo.403.desc"
+
+	diplomatic = yes
+
+	picture_event_data = {
+		portrait = xiaohui_gray
+		room = root
+	}
+
+	is_triggered_only = yes
+
+	option = {
+		name = graygoo.403.a
+		hidden_effect = {
+			country_event = { id = graygoo.404 }
+		}
+	}
+}
+
+# Gray 4
+country_event = {
+	id = graygoo.404
+	title = "TRANSMISSION"
+	desc = "graygoo.404.desc"
+
+	diplomatic = yes
+
+	picture_event_data = {
+		portrait = xiaohui_gray
+		room = root
+	}
+
+	is_triggered_only = yes
+
+	option = {
+		name = graygoo.404.a
+		hidden_effect = {
+			country_event = { id = graygoo.405 }
+		}
+	}
+}
+
+# Gray 5
+country_event = {
+	id = graygoo.405
+	title = "TRANSMISSION"
+	desc = "graygoo.405.desc"
+
+	diplomatic = yes
+
+	picture_event_data = {
+		portrait = xiaohui_gray
+		room = root
+	}
+
+	is_triggered_only = yes
+
+	option = {
+		name = graygoo.405.a
+		hidden_effect = {
+			country_event = { id = graygoo.406 }
+		}
+	}
+	option = {
+		name = graygoo.405.b
+		response_text = graygoo.405.b.response
+	}
+}
+
+# Gray 6
+country_event = {
+	id = graygoo.406
+	title = "TRANSMISSION"
+	desc = "graygoo.406.desc"
+
+	diplomatic = yes
+
+	picture_event_data = {
+		portrait = xiaohui_gray
+		room = root
+	}
+
+	is_triggered_only = yes
+
+	option = {
+		name = graygoo.406.a
+		response_text = graygoo.406.a.response
+		is_dialog_only = yes
+	}
+	option = {
+		name = graygoo.406.b
+		response_text = graygoo.406.b.response
+		is_dialog_only = yes
+	}
+	option = {
+		name = graygoo.406.c
+		response_text = graygoo.406.c.response
+		default_hide_option = yes
+		hidden_effect = {
+			country_event = { id = graygoo.499 }
+		}
+	}
+}

@@ -1,0 +1,1873 @@
+namespace = xiaohui_100
+
+# ==========================================
+# 事件 0：MOD启动检测（性能优化版）
+# ==========================================
+country_event = {
+	id = xiaohui_100.0
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		is_ai = no
+		NOT = { has_country_flag = xiaohui_100_mod_active }
+	}
+
+	immediate = {
+		set_country_flag = xiaohui_100_mod_active
+		set_variable = { which = xiaohui_bond value = 0 }
+		log = xiaohui_100_log_start
+
+		# L 星团结局：默认保留"灰风"结局。
+		# 其它 MOD / 整合包若想自行决定 L 星团结局，只需设置全局标记
+		# xiaohui_respect_vanilla_lgate，本 MOD 便不再干预。
+		if = {
+			limit = { NOT = { has_global_flag = xiaohui_respect_vanilla_lgate } }
+			remove_global_flag = gray_goo_crisis_set
+			remove_global_flag = active_gray_goo
+			remove_global_flag = dragon_season
+			remove_global_flag = gray_goo_empire_set
+		}
+		
+		# 故事模式默认值：0 = 均衡。
+		# 旧存档不会经过本事件，其"变量未设置"由各处的 AND / NOT 判断按 0 处理，
+		# 因此新旧存档在未主动选择时行为完全一致。
+		set_variable = { which = xiaohui_mode value = 0 }
+
+		xiaohui_update_bond = yes
+		# 先选「故事模式」（xiaohui_100.24），再由该事件按所选模式触发六档抉择（xiaohui_100.1）
+		country_event = { id = xiaohui_100.24 days = -1 }
+	}
+}
+
+# ==========================================
+# 事件 24：故事模式选择（三选一，先于六档抉择）
+# 变量 xiaohui_mode：1 = 挑战 / 0 = 均衡 / 2 = 登神
+#   · 未设置一律按 0（均衡）处理，旧存档因此维持原有行为；
+#   · 挑战：灾难更强，且一份馈赠都不发；
+#   · 均衡：一切照旧；
+#   · 登神：馈赠照旧，但天灾永远不会发生。
+# 三个选项都必须接着触发 xiaohui_100.1（沿用原来的 days = -1），否则流程会断在这里。
+# ==========================================
+country_event = {
+	id = xiaohui_100.24
+	title = xiaohui_100.24.t
+	desc = xiaohui_100.24.d
+	picture = xiaohui_encounter
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		NOT = { has_country_flag = xiaohui_100_silver_active }
+	}
+
+	# 挑战：灾难更强，且不发任何馈赠
+	option = {
+		name = xiaohui_100.24.a
+		set_variable = { which = xiaohui_mode value = 1 }
+		country_event = { id = xiaohui_100.1 days = -1 }
+	}
+
+	# 均衡：维持现状（默认）
+	option = {
+		name = xiaohui_100.24.b
+		set_variable = { which = xiaohui_mode value = 0 }
+		country_event = { id = xiaohui_100.1 days = -1 }
+	}
+
+	# 登神：馈赠照旧，天灾永不降临
+	option = {
+		name = xiaohui_100.24.c
+		set_variable = { which = xiaohui_mode value = 2 }
+		country_event = { id = xiaohui_100.1 days = -1 }
+	}
+}
+
+# ==========================================
+# 事件 1：小灰的馈赠（6 个层级选择：0 携手共进 ~ 5 永恒之火）
+# ==========================================
+country_event = {
+	id = xiaohui_100.1
+	title = xiaohui_100.1.t
+	desc = xiaohui_100.1.d
+	picture = xiaohui_encounter
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		NOT = { has_country_flag = xiaohui_100_silver_active }
+	}
+	immediate = {
+		set_country_flag = xiaohui_100_silver_active
+		log = xiaohui_100_log_silver
+	}
+
+	option = {
+		name = xiaohui_100.1.a.0
+		custom_tooltip = xiaohui_gift_0_tt
+		set_variable = { which = xiaohui_tier value = 0 }
+		# 0 档「携手共进」：不挂任何静态修正，建筑 / 武器 / 科技与全属性维持原版默认
+		xiaohui_apply_gift_tier = yes
+		hidden_effect = {
+			country_event = { id = xiaohui_100.11 days = 1 }
+			# 隔两天再发资源，避免发放量超过旧上限而被吞掉
+			country_event = { id = xiaohui_100.100 days = 2 }
+		}
+		log = xiaohui_100_log_chosen
+	}
+
+	option = {
+		name = xiaohui_100.1.a.1
+		custom_tooltip = xiaohui_gift_1_tt
+		set_variable = { which = xiaohui_tier value = 1 }
+		# 1 档 1x 纯白足迹：先挂上限修正（每种资源 +100,000）
+		xiaohui_apply_gift_tier = yes
+		hidden_effect = {
+			country_event = { id = xiaohui_100.11 days = 1 }
+			country_event = { id = xiaohui_100.101 days = 2 }
+		}
+	}
+
+	option = {
+		name = xiaohui_100.1.a.2
+		custom_tooltip = xiaohui_gift_2_tt
+		set_variable = { which = xiaohui_tier value = 2 }
+		# 2 档 5x 温柔触碰：先挂上限修正（每种资源 +500,000）
+		xiaohui_apply_gift_tier = yes
+		hidden_effect = {
+			country_event = { id = xiaohui_100.11 days = 1 }
+			country_event = { id = xiaohui_100.102 days = 2 }
+		}
+	}
+
+	option = {
+		name = xiaohui_100.1.a.3
+		custom_tooltip = xiaohui_gift_3_tt
+		set_variable = { which = xiaohui_tier value = 3 }
+		# 3 档 10x 共鸣旋律：先挂上限修正（每种资源 +1,000,000）
+		xiaohui_apply_gift_tier = yes
+		hidden_effect = {
+			country_event = { id = xiaohui_100.11 days = 1 }
+			country_event = { id = xiaohui_100.103 days = 2 }
+		}
+	}
+
+	option = {
+		name = xiaohui_100.1.a.4
+		custom_tooltip = xiaohui_gift_4_tt
+		set_variable = { which = xiaohui_tier value = 4 }
+		# 4 档 100x 深度羁绊：先挂上限修正（每种资源 +10,000,000）
+		xiaohui_apply_gift_tier = yes
+		hidden_effect = {
+			country_event = { id = xiaohui_100.11 days = 1 }
+			country_event = { id = xiaohui_100.104 days = 2 }
+		}
+	}
+
+	option = {
+		name = xiaohui_100.1.a.5
+		custom_tooltip = xiaohui_gift_5_tt
+		set_variable = { which = xiaohui_tier value = 5 }
+		# 5 档 1000x 永恒之火：先挂上限修正（每种资源 +100,000,000）
+		xiaohui_apply_gift_tier = yes
+		hidden_effect = {
+			country_event = { id = xiaohui_100.11 days = 1 }
+			country_event = { id = xiaohui_100.105 days = 2 }
+		}
+	}
+}
+
+# ==========================================
+# 延迟资源发放隐藏事件（档位 0~5 一一对应）
+# 顺序固定为：当天先挂上限修正 → 隔两天再发资源，
+# 否则新发放的资源会被旧的储存上限截断（看起来像凭空消失）。
+# ==========================================
+country_event = {
+	id = xiaohui_100.100
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		# 挑战模式（模式 1）不发任何馈赠；变量未设置按 0（均衡）处理
+		if = {
+			limit = {
+				NOT = {
+					AND = {
+						is_variable_set = xiaohui_mode
+						check_variable = { which = xiaohui_mode value = 1 }
+					}
+				}
+			}
+			xiaohui_give_res_0 = yes
+		}
+	}
+}
+
+country_event = {
+	id = xiaohui_100.101
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = {
+					AND = {
+						is_variable_set = xiaohui_mode
+						check_variable = { which = xiaohui_mode value = 1 }
+					}
+				}
+			}
+			xiaohui_give_res_1 = yes
+		}
+	}
+}
+
+country_event = {
+	id = xiaohui_100.102
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = {
+					AND = {
+						is_variable_set = xiaohui_mode
+						check_variable = { which = xiaohui_mode value = 1 }
+					}
+				}
+			}
+			xiaohui_give_res_5 = yes
+		}
+	}
+}
+
+country_event = {
+	id = xiaohui_100.103
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = {
+					AND = {
+						is_variable_set = xiaohui_mode
+						check_variable = { which = xiaohui_mode value = 1 }
+					}
+				}
+			}
+			xiaohui_give_res_10 = yes
+		}
+	}
+}
+
+country_event = {
+	id = xiaohui_100.104
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = {
+					AND = {
+						is_variable_set = xiaohui_mode
+						check_variable = { which = xiaohui_mode value = 1 }
+					}
+				}
+			}
+			xiaohui_give_res_100 = yes
+		}
+	}
+}
+
+country_event = {
+	id = xiaohui_100.105
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = {
+					AND = {
+						is_variable_set = xiaohui_mode
+						check_variable = { which = xiaohui_mode value = 1 }
+					}
+				}
+			}
+			xiaohui_give_res_1000 = yes
+		}
+	}
+}
+
+# ==========================================
+# 事件 11：确认通知（浪漫提示）
+# ==========================================
+country_event = {
+	id = xiaohui_100.11
+	title = xiaohui_100.11.t
+	desc = xiaohui_100.11.d
+	picture = xiaohui_starfield
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_100_silver_active
+		NOT = { has_country_flag = xiaohui_100_silver_active_end }
+	}
+
+	immediate = {
+		set_country_flag = xiaohui_100_silver_active_end
+	}
+
+	option = {
+		name = xiaohui_100.11.a
+	}
+}
+
+# ==========================================
+# 事件 2：宿命的终点（开门后的抉择）
+# ==========================================
+country_event = {
+	id = xiaohui_100.2
+	title = xiaohui_100.2.t
+	desc = xiaohui_100.2.d
+	picture = xiaohui_present
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_100_silver_active_end
+		# 只认原版在 L 星门开启时设置的全局标记（distant_stars_events_3.txt 里 set_global_flag）。
+		#
+		# 【v6.9.0 修复：剧情反序触发】
+		# 旧版这里还有一条兜底 any_system = { has_star_flag = lcluster }，
+		# 但 L 星团的恒星在开局生成地图时就已经带上 lcluster 标记
+		# （common/solar_system_initializers/distant_stars_initializers.txt），
+		# 该条件从 2200.01.01 起就恒为真 —— 于是本事件在开局第一个月脉冲
+		# （on_monthly_pulse_country）就触发，xiaohui_lgate_processed 被提前打上，
+		# 「小灰跑到首都」等所有后续剧情都跟着在 L 星门开启之前（反序）触发。
+		# 现在删掉这条兜底，只保留 l_cluster_opened。
+		has_global_flag = l_cluster_opened
+		NOT = { has_country_flag = xiaohui_lgate_processed }
+	}
+	
+	immediate = {
+		set_country_flag = xiaohui_lgate_processed
+		log = xiaohui_100_log_lgate
+		xiaohui_add_bond = { AMOUNT = 5 }
+		# L 星门开启满两年后，若仍未找到小灰，则允许母星保底事件登场
+		set_timed_country_flag = { flag = xiaohui_lgate_grace days = 720 }
+		# 注意：这里不再直接排程记忆事件链。
+		# 后续灾难剧情以"已经收获小灰（gray 国家已存在）"为前提，
+		# 由每月守护事件 xiaohui_100.16 在她出现后才启动记忆链。
+	}
+
+	option = {
+		name = xiaohui_100.2.a.0
+		custom_tooltip = xiaohui_100.2.a.0.tt
+		add_resource = { influence = 200 }
+	}
+
+	option = {
+		name = xiaohui_100.2.a.1
+		custom_tooltip = xiaohui_100.2.a.1.tt
+		
+		remove_modifier = xiaohui_love_1
+		remove_modifier = xiaohui_love_5
+		remove_modifier = xiaohui_love_10
+		remove_modifier = xiaohui_love_100
+		remove_modifier = xiaohui_love_1000
+		
+		add_resource = { unity = 5000 }
+	}
+}
+
+# ==========================================
+# 事件 3：小灰的日常互动（随机触发）
+# ==========================================
+country_event = {
+	id = xiaohui_100.3
+	title = xiaohui_100.3.t
+	desc = xiaohui_100.3.d
+	picture = xiaohui_nanite_research
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+	}
+
+	option = {
+		name = xiaohui_100.3.a
+		add_resource = { unity = 1000 }
+		hidden_effect = {
+			country_event = { id = xiaohui_100.31 days = 30 }
+		}
+	}
+
+	option = {
+		name = xiaohui_100.3.b
+		add_resource = { influence = 50 }
+		hidden_effect = {
+			country_event = { id = xiaohui_100.32 days = 60 }
+		}
+	}
+}
+
+# ==========================================
+# 事件 31：小灰的回应（交谈后续）
+# ==========================================
+country_event = {
+	id = xiaohui_100.31
+	title = xiaohui_100.31.t
+	desc = xiaohui_100.31.d
+	picture = xiaohui_nanite_command
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.31.a
+		add_modifier = { modifier = "xiaohui_communion" days = 360 }
+	}
+}
+
+# ==========================================
+# 事件 32：小灰的冥想（空间后续）
+# ==========================================
+country_event = {
+	id = xiaohui_100.32
+	title = xiaohui_100.32.t
+	desc = xiaohui_100.32.d
+	picture = xiaohui_starfield
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.32.a
+		xiaohui_give_dlc_resources = { ARTIFACTS = 0 THREADS = 500 }
+	}
+}
+
+# ==========================================
+# 事件 4：小灰的记忆碎片（探索事件链）
+# ==========================================
+country_event = {
+	id = xiaohui_100.4
+	title = xiaohui_100.4.t
+	desc = xiaohui_100.4.d
+	picture = xiaohui_nanoecho
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		# 必须先收获小灰，记忆剧情才会开始
+		any_country = { is_country_type = gray }
+		NOT = { has_country_flag = xiaohui_memory_chain_started }
+	}
+
+	immediate = {
+		set_country_flag = xiaohui_memory_chain_started
+	}
+
+	option = {
+		name = xiaohui_100.4.a
+		hidden_effect = {
+			country_event = { id = xiaohui_100.41 days = 15 }
+		}
+	}
+
+	option = {
+		name = xiaohui_100.4.b
+		add_resource = { influence = 100 }
+	}
+}
+
+# ==========================================
+# 事件 41：记忆碎片 - 起源
+# ==========================================
+country_event = {
+	id = xiaohui_100.41
+	title = xiaohui_100.41.t
+	desc = xiaohui_100.41.d
+	picture = xiaohui_nanite_research
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.41.a
+		hidden_effect = {
+			country_event = { id = xiaohui_100.42 days = 15 }
+		}
+	}
+}
+
+# ==========================================
+# 事件 42：记忆碎片 - 坠落
+# ==========================================
+country_event = {
+	id = xiaohui_100.42
+	title = xiaohui_100.42.t
+	desc = xiaohui_100.42.d
+	picture = xiaohui_nanostorm
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.42.a
+		hidden_effect = {
+			country_event = { id = xiaohui_100.43 days = 15 }
+		}
+	}
+}
+
+# ==========================================
+# 事件 43：记忆碎片 - 觉醒
+# ==========================================
+country_event = {
+	id = xiaohui_100.43
+	title = xiaohui_100.43.t
+	desc = xiaohui_100.43.d
+	picture = xiaohui_nanite_jump
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.43.a
+		add_modifier = { modifier = "xiaohui_memory_unlocked" days = -1 }
+		add_resource = { nanites = 10000 }
+		hidden_effect = {
+			log = xiaohui_100_log_memory
+			xiaohui_add_bond = { AMOUNT = 10 }
+			# 剧情计时：不再分别排 10 / 20 / 100 年三次天灾（那会让三种天灾撞在同一时刻），
+			# 改为启动三条相互独立、各自自我重排的天灾检查事件：
+			#   100.60 半天灾（10 年一次，50% 起、每次失败 +10%）
+			#   100.61 全天灾（20 年一次，20% 起、每次失败 +20%）
+			#   100.62 全银河风暴（100 年时必定降临，一次性）
+			# 三条检查共用 180 天冷却标记，绝不会同时爆发。
+			# 只排一次：若保底事件 xiaohui_100.19 已经排过，这里就跳过，避免天灾翻倍
+			# 登神模式（模式 2）：天灾链永不启动
+			if = {
+				limit = {
+					NOT = { has_country_flag = xiaohui_doom_chain_started }
+					NOT = {
+						AND = {
+							is_variable_set = xiaohui_mode
+							check_variable = { which = xiaohui_mode value = 2 }
+						}
+					}
+				}
+				set_country_flag = xiaohui_doom_chain_started
+				# 三个"在途"标记保证每条检查任何时刻都只有一份在排队
+				if = {
+					limit = { NOT = { has_country_flag = xiaohui_doom_half_pending } }
+					set_country_flag = xiaohui_doom_half_pending
+					country_event = { id = xiaohui_100.60 days = 3600 }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = xiaohui_doom_full_pending } }
+					set_country_flag = xiaohui_doom_full_pending
+					country_event = { id = xiaohui_100.61 days = 7200 }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = xiaohui_doom_storm_pending } }
+					set_country_flag = xiaohui_doom_storm_pending
+					country_event = { id = xiaohui_100.62 days = 36000 }
+				}
+			}
+		}
+	}
+}
+
+# ==========================================
+# 事件 5：纳米危机（危机事件）
+# ==========================================
+country_event = {
+	id = xiaohui_100.5
+	title = xiaohui_100.5.t
+	desc = xiaohui_100.5.d
+	picture = xiaohui_nanostorm
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		# 灾难必须发生在"已经收获小灰"之后
+		any_country = { is_country_type = gray }
+		NOT = { has_country_flag = xiaohui_crisis_triggered }
+	}
+
+	immediate = {
+		xiaohui_sync_tier_legacy = yes
+		set_country_flag = xiaohui_crisis_triggered
+		set_country_flag = xiaohui_crisis_active
+		# 危机惩罚随爱意档位加重（0-2 档轻 / 3-4 档中 / 5 档重）
+		if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 5 } }
+			add_modifier = { modifier = "xiaohui_nanite_crisis_3" days = -1 }
+		}
+		else_if = {
+			limit = { check_variable = { which = xiaohui_tier value >= 3 } }
+			add_modifier = { modifier = "xiaohui_nanite_crisis_2" days = -1 }
+		}
+		else = {
+			add_modifier = { modifier = "xiaohui_nanite_crisis_1" days = -1 }
+		}
+		# 全天灾：投入被强化的原版灰蛊风暴（并额外在首都直接投放一支）
+		xiaohui_unleash_tempest_full = yes
+		xiaohui_add_bond = { AMOUNT = 5 }
+		log = xiaohui_100_log_crisis
+	}
+
+	option = {
+		name = xiaohui_100.5.a
+		add_resource = { unity = 10000 }
+		hidden_effect = {
+			country_event = { id = xiaohui_100.51 days = 180 }
+		}
+	}
+
+	option = {
+		name = xiaohui_100.5.b
+		add_resource = { influence = 200 }
+		hidden_effect = {
+			country_event = { id = xiaohui_100.52 days = 180 }
+		}
+	}
+}
+
+# ==========================================
+# 事件 51：危机解决 - 合作
+# ==========================================
+country_event = {
+	id = xiaohui_100.51
+	title = xiaohui_100.51.t
+	desc = xiaohui_100.51.d
+	picture = xiaohui_nanoinvasion
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.51.a
+		add_modifier = { modifier = "xiaohui_bond_strong" days = -1 }
+		hidden_effect = {
+			xiaohui_end_crisis = yes
+		}
+	}
+}
+
+# ==========================================
+# 事件 52：危机解决 - 独立
+# ==========================================
+country_event = {
+	id = xiaohui_100.52
+	title = xiaohui_100.52.t
+	desc = xiaohui_100.52.d
+	picture = xiaohui_nanite_research
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.52.a
+		add_modifier = { modifier = "xiaohui_independence" days = -1 }
+		hidden_effect = {
+			xiaohui_end_crisis = yes
+		}
+	}
+}
+
+# ==========================================
+# 事件 6：小灰的礼物（随机奖励）
+# ==========================================
+country_event = {
+	id = xiaohui_100.6
+	title = xiaohui_100.6.t
+	desc = xiaohui_100.6.d
+	picture = xiaohui_nanite_reproduction
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+	}
+
+	option = {
+		name = xiaohui_100.6.a
+		random_list = {
+			30 = { add_resource = { nanites = 5000 } }
+			30 = { xiaohui_give_dlc_resources = { ARTIFACTS = 0 THREADS = 3000 } }
+			20 = { add_resource = { sr_dark_matter = 2000 } }
+			15 = { xiaohui_give_dlc_resources = { ARTIFACTS = 1000 THREADS = 0 } }
+			5 = { add_resource = { sr_living_metal = 500 } }
+		}
+	}
+
+	option = {
+		name = xiaohui_100.6.b
+		add_resource = { unity = 2000 }
+	}
+}
+
+# ==========================================
+# 事件 7：最终觉醒（终极事件）
+# 触发条件：危机结算满 20 年（7200 天）
+# ==========================================
+country_event = {
+	id = xiaohui_100.7
+	title = xiaohui_100.7.t
+	desc = xiaohui_100.7.d
+	picture = xiaohui_future
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		any_country = { is_country_type = gray }
+		has_country_flag = xiaohui_memory_chain_started
+		has_country_flag = xiaohui_crisis_resolved
+		NOT = { has_country_flag = xiaohui_awakening_wait }
+		NOT = { has_country_flag = xiaohui_final_awakening }
+	}
+
+	immediate = {
+		set_country_flag = xiaohui_final_awakening
+	}
+
+	option = {
+		name = xiaohui_100.7.a
+		add_modifier = { modifier = "xiaohui_fusion" days = -1 }
+		add_resource = { nanites = 100000 }
+		hidden_effect = {
+			country_event = { id = xiaohui_100.71 days = 7 }
+		}
+	}
+
+	option = {
+		name = xiaohui_100.7.b
+		add_modifier = { modifier = "xiaohui_guardian" days = -1 }
+		add_resource = { unity = 50000 }
+		hidden_effect = {
+			country_event = { id = xiaohui_100.72 days = 7 }
+		}
+	}
+
+	option = {
+		name = xiaohui_100.7.c
+		add_modifier = { modifier = "xiaohui_released" days = -1 }
+		add_resource = { influence = 500 }
+	}
+}
+
+# ==========================================
+# 事件 71：融合结局
+# ==========================================
+country_event = {
+	id = xiaohui_100.71
+	title = xiaohui_100.71.t
+	desc = xiaohui_100.71.d
+	picture = xiaohui_nanofusion
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.71.a
+		hidden_effect = {
+			xiaohui_give_nano_fleet = yes
+			if = {
+				limit = { check_variable = { which = xiaohui_bond value >= 60 } }
+				add_modifier = { modifier = "xiaohui_eternal_bond" days = -1 }
+				log = xiaohui_100_log_eternal
+			}
+		}
+	}
+}
+
+# ==========================================
+# 事件 72：守护结局
+# ==========================================
+country_event = {
+	id = xiaohui_100.72
+	title = xiaohui_100.72.t
+	desc = xiaohui_100.72.d
+	picture = xiaohui_present
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.72.a
+		hidden_effect = {
+			xiaohui_give_nano_fleet = yes
+			if = {
+				limit = { check_variable = { which = xiaohui_bond value >= 60 } }
+				add_modifier = { modifier = "xiaohui_eternal_bond" days = -1 }
+				log = xiaohui_100_log_eternal
+			}
+		}
+	}
+}
+
+# ==========================================
+# 事件 8：纳米风暴（随机危机）
+# ==========================================
+country_event = {
+	id = xiaohui_100.8
+	title = xiaohui_100.8.t
+	desc = xiaohui_100.8.d
+	picture = xiaohui_nanostorm
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		NOT = { has_country_flag = xiaohui_nanostorm_triggered }
+	}
+
+	immediate = {
+		set_country_flag = xiaohui_nanostorm_triggered
+	}
+
+	option = {
+		name = xiaohui_100.8.a
+		add_resource = { nanites = 5000 }
+		hidden_effect = {
+			country_event = { id = xiaohui_100.81 days = 15 }
+		}
+	}
+
+	option = {
+		name = xiaohui_100.8.b
+		add_resource = { alloys = 10000 }
+		hidden_effect = {
+			country_event = { id = xiaohui_100.82 days = 15 }
+		}
+	}
+}
+
+# ==========================================
+# 事件 81：纳米风暴解决 - 稳定
+# ==========================================
+country_event = {
+	id = xiaohui_100.81
+	title = xiaohui_100.81.t
+	desc = xiaohui_100.81.d
+	picture = xiaohui_nanite_power_core
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.81.a
+		add_modifier = { modifier = "xiaohui_nanostorm_stable" days = 1800 }
+	}
+}
+
+# ==========================================
+# 事件 82：纳米风暴解决 - 利用
+# ==========================================
+country_event = {
+	id = xiaohui_100.82
+	title = xiaohui_100.82.t
+	desc = xiaohui_100.82.d
+	picture = xiaohui_nanostorm
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.82.a
+		add_modifier = { modifier = "xiaohui_nanostorm_utilized" days = 1800 }
+	}
+}
+
+# ==========================================
+# 事件 9：纳米入侵（随机危机）
+# ==========================================
+country_event = {
+	id = xiaohui_100.9
+	title = xiaohui_100.9.t
+	desc = xiaohui_100.9.d
+	picture = xiaohui_nanoinvasion
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		# 走纳米科技线可以提前解锁；若玩家没研究纳米武器，
+		# 记忆事件链开始后也会出现，避免这部分内容永远看不到
+		OR = {
+			has_technology = tech_nano_weapons_1
+			has_country_flag = xiaohui_memory_chain_started
+		}
+		NOT = { has_country_flag = xiaohui_nanoinvasion_triggered }
+	}
+
+	immediate = {
+		set_country_flag = xiaohui_nanoinvasion_triggered
+		# 真的会打过来：生成一支规模随馈赠档位的纳米叛军小分队
+		xiaohui_spawn_raid_fleet = yes
+	}
+
+	option = {
+		name = xiaohui_100.9.a
+		add_resource = { unity = 5000 }
+		hidden_effect = {
+			country_event = { id = xiaohui_100.91 days = 30 }
+		}
+	}
+
+	option = {
+		name = xiaohui_100.9.b
+		add_resource = { influence = 100 }
+		hidden_effect = {
+			country_event = { id = xiaohui_100.92 days = 30 }
+		}
+	}
+}
+
+# ==========================================
+# 事件 91：纳米入侵解决 - 战斗
+# ==========================================
+country_event = {
+	id = xiaohui_100.91
+	title = xiaohui_100.91.t
+	desc = xiaohui_100.91.d
+	picture = xiaohui_nanoinvasion
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.91.a
+		add_modifier = { modifier = "xiaohui_nanoinvasion_defeated" days = -1 }
+		add_resource = { nanites = 20000 }
+		hidden_effect = {
+			# 若纳米危机（100.5）正在进行，则保留叛军，交由危机结算统一清理
+			if = {
+				limit = { NOT = { has_country_flag = xiaohui_crisis_active } }
+				xiaohui_clear_raiders = yes
+			}
+		}
+	}
+}
+
+# ==========================================
+# 事件 92：纳米入侵解决 - 谈判
+# ==========================================
+country_event = {
+	id = xiaohui_100.92
+	title = xiaohui_100.92.t
+	desc = xiaohui_100.92.d
+	picture = xiaohui_nanite_research
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.92.a
+		add_modifier = { modifier = "xiaohui_nanoinvasion_negotiated" days = -1 }
+		add_resource = { nanites = 10000 }
+		hidden_effect = {
+			# 纳米危机进行中时同样保留叛军
+			if = {
+				limit = { NOT = { has_country_flag = xiaohui_crisis_active } }
+				xiaohui_clear_raiders = yes
+			}
+		}
+	}
+}
+
+# ==========================================
+# 事件 10：纳米融合（随机遭遇）
+# ==========================================
+country_event = {
+	id = xiaohui_100.10
+	title = xiaohui_100.10.t
+	desc = xiaohui_100.10.d
+	picture = xiaohui_nanofusion
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		# 同 100.9：科技线或记忆事件链均可解锁
+		OR = {
+			has_technology = tech_nano_thrusters_1
+			has_country_flag = xiaohui_memory_chain_started
+		}
+		NOT = { has_country_flag = xiaohui_nanofusion_triggered }
+	}
+
+	immediate = {
+		set_country_flag = xiaohui_nanofusion_triggered
+	}
+
+	option = {
+		name = xiaohui_100.10.a
+		add_resource = { nanites = 10000 }
+		hidden_effect = {
+			country_event = { id = xiaohui_100.111 days = 15 }
+		}
+	}
+
+	option = {
+		name = xiaohui_100.10.b
+		add_resource = { unity = 3000 }
+		hidden_effect = {
+			country_event = { id = xiaohui_100.112 days = 15 }
+		}
+	}
+}
+
+# ==========================================
+# 事件 111：纳米融合解决 - 促进
+# ==========================================
+country_event = {
+	id = xiaohui_100.111
+	title = xiaohui_100.111.t
+	desc = xiaohui_100.111.d
+	picture = xiaohui_nanite_reproduction
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.111.a
+		add_modifier = { modifier = "xiaohui_nanofusion_promoted" days = -1 }
+	}
+}
+
+# ==========================================
+# 事件 112：纳米融合解决 - 观察
+# ==========================================
+country_event = {
+	id = xiaohui_100.112
+	title = xiaohui_100.112.t
+	desc = xiaohui_100.112.d
+	picture = xiaohui_nanite_research
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.112.a
+		add_modifier = { modifier = "xiaohui_nanofusion_observed" days = -1 }
+	}
+}
+
+# ==========================================
+# 事件 12：纳米回声（随机遭遇）
+# ==========================================
+country_event = {
+	id = xiaohui_100.12
+	title = xiaohui_100.12.t
+	desc = xiaohui_100.12.d
+	picture = xiaohui_nanoecho
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		has_technology = tech_nano_sensors_1
+		NOT = { has_country_flag = xiaohui_nanoecho_triggered }
+	}
+
+	immediate = {
+		set_country_flag = xiaohui_nanoecho_triggered
+	}
+
+	option = {
+		name = xiaohui_100.12.a
+		xiaohui_give_dlc_resources = { ARTIFACTS = 0 THREADS = 2000 }
+		hidden_effect = {
+			country_event = { id = xiaohui_100.121 days = 15 }
+		}
+	}
+
+	option = {
+		name = xiaohui_100.12.b
+		add_resource = { unity = 2000 }
+		hidden_effect = {
+			country_event = { id = xiaohui_100.122 days = 15 }
+		}
+	}
+}
+
+# ==========================================
+# 事件 121：纳米回声解决 - 追踪
+# ==========================================
+country_event = {
+	id = xiaohui_100.121
+	title = xiaohui_100.121.t
+	desc = xiaohui_100.121.d
+	picture = xiaohui_nanoecho
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.121.a
+		add_modifier = { modifier = "xiaohui_nanoecho_traced" days = -1 }
+	}
+}
+
+# ==========================================
+# 事件 122：纳米回声解决 - 屏蔽
+# ==========================================
+country_event = {
+	id = xiaohui_100.122
+	title = xiaohui_100.122.t
+	desc = xiaohui_100.122.d
+	picture = xiaohui_present
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.122.a
+		add_modifier = { modifier = "xiaohui_nanoecho_blocked" days = -1 }
+	}
+}
+
+# ==========================================
+# 事件 13：记忆事件链守护（隐藏）
+# 用于修复：老存档 / 脉冲随机未命中导致记忆事件链永远不触发
+# ==========================================
+country_event = {
+	id = xiaohui_100.13
+	hide_window = yes
+	is_triggered_only = yes
+	# 注意：这里绝对不能加 fire_only_once。
+	# 该事件挂在 on_yearly_pulse_country 上，annual 检查中小灰往往还没到手，
+	# 一旦被标记为"已触发过一次"，记忆链的补启动就永远不会再发生。
+	# （旧版曾用 fire_only_once，导致玩家拿到小灰后记忆链与天灾全部静默失效。）
+
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		# 只在已经收获小灰之后才补触发记忆链
+		any_country = { is_country_type = gray }
+		NOT = { has_country_flag = xiaohui_memory_chain_started }
+	}
+
+	immediate = {
+		country_event = { id = xiaohui_100.4 days = 30 }
+	}
+}
+
+# ==========================================
+# 事件 19：天灾排程保底（隐藏）
+# 只要小灰已到手，就启动三条相互独立、各自自我重排的天灾检查事件：
+#   100.60 半天灾（10 年一次，50% 起、每次失败 +10%）
+#   100.61 全天灾（20 年一次，20% 起、每次失败 +20%）
+#   100.62 全银河风暴（100 年时必定降临，一次性）
+# 三条检查共用 180 天冷却标记，绝不会同时爆发；不再依赖玩家是否推进到
+# 记忆链的事件 100.43，也不再固定排 10 / 20 / 100 年三次天灾
+# （固定排程会让三种天灾同时出现）。因此"等很久却没有天灾"不可能再发生。
+# ==========================================
+country_event = {
+	id = xiaohui_100.19
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		any_country = { is_country_type = gray }
+		NOT = { has_country_flag = xiaohui_doom_chain_started }
+	}
+
+	immediate = {
+		# 登神模式（模式 2）：天灾链永不启动，100.60 / 100.61 / 100.62 一份都不会入队；
+		# 也不打 xiaohui_doom_chain_started 标记，这样中途改回其它模式仍能正常开启天灾链。
+		if = {
+			limit = {
+				NOT = {
+					AND = {
+						is_variable_set = xiaohui_mode
+						check_variable = { which = xiaohui_mode value = 2 }
+					}
+				}
+			}
+			# 一次性保底标记：整局只会启动一次天灾排程
+			set_country_flag = xiaohui_doom_chain_started
+			# 三个"在途"标记保证每条检查任何时刻都只有一份在排队
+			if = {
+				limit = { NOT = { has_country_flag = xiaohui_doom_half_pending } }
+				set_country_flag = xiaohui_doom_half_pending
+				country_event = { id = xiaohui_100.60 days = 3600 }
+			}
+			if = {
+				limit = { NOT = { has_country_flag = xiaohui_doom_full_pending } }
+				set_country_flag = xiaohui_doom_full_pending
+				country_event = { id = xiaohui_100.61 days = 7200 }
+			}
+			if = {
+				limit = { NOT = { has_country_flag = xiaohui_doom_storm_pending } }
+				set_country_flag = xiaohui_doom_storm_pending
+				country_event = { id = xiaohui_100.62 days = 36000 }
+			}
+		}
+	}
+}
+
+# ==========================================
+# 事件 14：最终觉醒守护（隐藏）
+# 用于修复：原版不存在 on_two_decade_pulse_country，
+#           导致"危机之后等 20 年"永远等不到最终觉醒
+# ==========================================
+country_event = {
+	id = xiaohui_100.14
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		any_country = { is_country_type = gray }
+		has_country_flag = xiaohui_memory_chain_started
+		NOT = { has_country_flag = xiaohui_final_awakening }
+		NOT = { has_country_flag = xiaohui_awakening_pending }
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_country_flag = xiaohui_crisis_active } }
+			if = {
+				limit = { NOT = { has_country_flag = xiaohui_crisis_resolved } }
+				# 旧存档兼容：危机在上一个版本中已经结束，无从得知具体时间，
+				# 这里补记结算并给予一段短暂等待，随后触发最终觉醒
+				set_country_flag = xiaohui_crisis_resolved
+				set_timed_country_flag = { flag = xiaohui_awakening_wait days = 180 }
+				log = xiaohui_100_log_legacy
+			}
+			else_if = {
+				limit = { NOT = { has_country_flag = xiaohui_awakening_wait } }
+				set_timed_country_flag = { flag = xiaohui_awakening_pending days = 60 }
+				country_event = { id = xiaohui_100.7 days = 7 }
+			}
+		}
+	}
+}
+
+# ==========================================
+# 事件 15：维持 L 星团"灰风"结局（隐藏，每次游戏仅执行一次）
+# 原版在开局随机决定 L 星团结局，这里在 L 星门开启前清除
+# 暴风/巨龙/德萨努的标记，确保 100% 得到"灰风"。
+# 只执行一次，避免长期压制其它修改 L 星团的 MOD；
+# 其它 MOD 可用全局标记 xiaohui_respect_vanilla_lgate 让本 MOD 完全放手。
+# ==========================================
+country_event = {
+	id = xiaohui_100.15
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		NOT = { has_country_flag = xiaohui_gray_guard_done }
+		NOT = { has_global_flag = xiaohui_respect_vanilla_lgate }
+		NOT = { has_global_flag = l_cluster_opened }
+	}
+
+	immediate = {
+		set_country_flag = xiaohui_gray_guard_done
+		remove_global_flag = gray_goo_crisis_set
+		remove_global_flag = active_gray_goo
+		remove_global_flag = dragon_season
+		remove_global_flag = gray_goo_empire_set
+	}
+}
+
+# ==========================================
+# 事件 20：掌心星河（新增日常互动）
+# ==========================================
+country_event = {
+	id = xiaohui_100.20
+	title = xiaohui_100.20.t
+	desc = xiaohui_100.20.d
+	picture = xiaohui_starfield
+	is_triggered_only = yes
+
+	immediate = {
+		xiaohui_add_bond = { AMOUNT = 4 }
+	}
+
+	option = {
+		name = xiaohui_100.20.a
+		add_resource = { unity = 500 }
+	}
+}
+
+# ==========================================
+# 事件 21：银色摇篮曲（新增日常互动）
+# ==========================================
+country_event = {
+	id = xiaohui_100.21
+	title = xiaohui_100.21.t
+	desc = xiaohui_100.21.d
+	picture = xiaohui_nanoecho
+	is_triggered_only = yes
+
+	immediate = {
+		xiaohui_add_bond = { AMOUNT = 3 }
+	}
+
+	option = {
+		name = xiaohui_100.21.a
+		add_modifier = { modifier = "xiaohui_communion" days = 360 }
+	}
+}
+
+# ==========================================
+# 事件 22：第一场雪（新增日常互动）
+# ==========================================
+country_event = {
+	id = xiaohui_100.22
+	title = xiaohui_100.22.t
+	desc = xiaohui_100.22.d
+	picture = xiaohui_nanite_research
+	is_triggered_only = yes
+
+	immediate = {
+		xiaohui_add_bond = { AMOUNT = 3 }
+	}
+
+	option = {
+		name = xiaohui_100.22.a
+		add_resource = { nanites = 2000 }
+	}
+}
+
+# ==========================================
+# 事件 23：她的名字（新增日常互动）
+# ==========================================
+country_event = {
+	id = xiaohui_100.23
+	title = xiaohui_100.23.t
+	desc = xiaohui_100.23.d
+	picture = xiaohui_present
+	is_triggered_only = yes
+
+	immediate = {
+		xiaohui_add_bond = { AMOUNT = 5 }
+	}
+
+	option = {
+		name = xiaohui_100.23.a
+		add_resource = { influence = 100 }
+	}
+}
+
+# ==========================================
+# 事件 16：等待小灰加入（隐藏，每月检查）
+# 剧情时序：L 星门开启 → 遇到/收获小灰 → 记忆链 → 纳米灾难 → 20 年后最终觉醒
+# 只有"gray 国家已存在"（即玩家已经收获小灰）之后，后续灾难才会开始。
+# ==========================================
+country_event = {
+	id = xiaohui_100.16
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		any_country = { is_country_type = gray }
+		NOT = { has_country_flag = xiaohui_memory_chain_started }
+	}
+
+	immediate = {
+		xiaohui_add_bond = { AMOUNT = 3 }
+		country_event = { id = xiaohui_100.4 days = 30 }
+	}
+}
+
+# ==========================================
+# 事件 17：母星上的未注册智能生命（保底获取小灰）
+# 触发条件：L 星门已处理 + 已调查/占领 L 星团（或等待期满）+ 尚未获得小灰
+# 每年约 40% 概率触发；每次触发后 720 天内不再重复（见 trigger 里的冷却标记），
+# 决议「寻找灰风」会主动清掉冷却，因此玩家想催她时可以立刻再来一次。
+# 选择调查后进入 100.18，邀请她加入即启动原版获取链。
+# ==========================================
+country_event = {
+	id = xiaohui_100.17
+	title = xiaohui_100.17.t
+	desc = xiaohui_100.17.d
+	picture = xiaohui_gray_portrait
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		# 旧存档兼容：旧版 100.2 会在开局就把 xiaohui_lgate_processed 打上，
+		# 这里再确认一次 L 星门确实已经开启（l_cluster_opened 是原版 L 星门开启时设置），
+		# 避免老存档继续在星门开启前弹「小灰跑到首都」。
+		has_global_flag = l_cluster_opened
+		NOT = { any_country = { is_country_type = gray } }
+		# 【v6.9.0 修复：反复触发】
+		# 本事件原本没有任何冷却：年度随机池（权重 40）每年都可能再抽到它，
+		# 「寻找灰风」决议每 90 天也能再叫一次，于是「小灰跑到首都」会一年又一年
+		# 重复弹出（玩家选了「先按兵不动」之后尤其明显）。
+		# 现在每次弹出都会打上 720 天冷却标记，年度池与月度检查都不会重复触发；
+		# 决议「寻找灰风」会先清掉该标记，玩家主动催她时仍然可以立刻再来一次。
+		NOT = { has_country_flag = xiaohui_gray_offer_cooldown }
+		OR = {
+			# 已经占领 L 星团（在 L 星团星系拥有恒星基地）
+			any_owned_starbase = {
+				solar_system = { has_star_flag = lcluster }
+			}
+			# 或者 L 星门开启已满两年，仍然没有找到她
+			NOT = { has_country_flag = xiaohui_lgate_grace }
+		}
+	}
+
+	immediate = {
+		set_timed_country_flag = { flag = xiaohui_gray_offer_cooldown days = 720 }
+		log = xiaohui_100_log_gray_found
+	}
+
+	option = {
+		name = xiaohui_100.17.a
+		hidden_effect = {
+			country_event = { id = xiaohui_100.18 days = 30 }
+		}
+	}
+
+	option = {
+		name = xiaohui_100.17.b
+	}
+}
+
+# ==========================================
+# 事件 18：她就是小灰（邀请加入 → 触发原版获取）
+# ==========================================
+country_event = {
+	id = xiaohui_100.18
+	title = xiaohui_100.18.t
+	desc = xiaohui_100.18.d
+	picture = xiaohui_gray_portrait
+	is_triggered_only = yes
+
+	option = {
+		name = xiaohui_100.18.a
+		add_resource = { influence = 100 }
+		hidden_effect = {
+			xiaohui_add_bond = { AMOUNT = 8 }
+			# 原版获取链：graygoo.401 -> ... -> graygoo.499（创建灰风）
+			# 幂等防护：若小灰（gray 类型国家）已存在，就绝不再触发第二次，
+			# 否则会出现两个小灰（决策「寻找灰风」也是同一条链）。
+			if = {
+				limit = { NOT = { any_country = { is_country_type = gray } } }
+				if = {
+					limit = { NOT = { has_global_flag = xiaohui_gray_chain_fired } }
+					set_global_flag = xiaohui_gray_chain_fired
+					country_event = { id = graygoo.401 }
+					# 立绘兜底：原版链由玩家手动点完，这里在本 MOD 自有链路上再补一次
+					# （零延迟的事件驱动路径见 xiaohui_gray_portrait.2/.3）
+					country_event = { id = xiaohui_gray_portrait.4 days = 10 }
+				}
+				else = {
+					# 【v6.9.0 修复：任务卡死 → 反复弹窗】
+					# 原版 TRANSMISSION 对话链已经开过一次（全局标记已打），但小灰仍未诞生：
+					# 玩家可能中途关掉了窗口，或在 graygoo.405 选了「挂断」选项。
+					# 旧版在这种情况下 100.18 什么也不做，于是「小灰跑到首都」的任务
+					# 永远无法完成、只能被年度池反复触发。
+					# 现在直接执行原版「创建小灰」事件 graygoo.499（与 graygoo.406 的
+					# 最终选项走的是同一个事件），既能让剧情收尾，又不会产生第二个小灰
+					# ——上面的 limit 已经确认她不存在。
+					country_event = { id = graygoo.499 }
+					country_event = { id = xiaohui_gray_portrait.4 days = 1 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = xiaohui_100.18.b
+	}
+}
+
+# ==========================================
+# 事件 44：十年事件（隐藏）—— 20% 概率半天灾（档位越高风暴越密）
+# 以强化后的原版灰蛊风暴形式投入战场，并以纳米风暴事件作为叙事包装
+# 【旧版固定排程已废弃】任何脚本都不再排程本事件，保留定义只为旧存档里
+# 已入队的那一份安全落地；半天灾的实际投放由 xiaohui_doom_unleash_half 统一负责，
+# 本事件与新的半天灾检查事件 100.60 共用同一份效果，行为与从前完全一致。
+# ==========================================
+country_event = {
+	id = xiaohui_100.44
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		any_country = { is_country_type = gray }
+		# 登神模式（模式 2）：旧存档里可能还留着本事件，一样拦下（未设置按 0 处理）
+		NOT = {
+			AND = {
+				is_variable_set = xiaohui_mode
+				check_variable = { which = xiaohui_mode value = 2 }
+			}
+		}
+	}
+
+	immediate = {
+		random_list = {
+			20 = {
+				xiaohui_doom_unleash_half = yes
+			}
+			80 = { }
+		}
+	}
+}
+
+# ==========================================
+# 事件 45：二十年事件（隐藏）—— 20% 概率全天灾
+# 触发主线危机 100.5（重度惩罚 + 全天灾灰蛊风暴）
+# 【旧版固定排程已废弃】任何脚本都不再排程本事件；全天灾的实际投放由
+# xiaohui_doom_unleash_full 统一负责，本事件与新的全天灾检查事件 100.61 共用同一份效果。
+# ==========================================
+country_event = {
+	id = xiaohui_100.45
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		any_country = { is_country_type = gray }
+		NOT = { has_country_flag = xiaohui_crisis_triggered }
+		# 登神模式（模式 2）：旧存档里可能还留着本事件，一样拦下
+		NOT = {
+			AND = {
+				is_variable_set = xiaohui_mode
+				check_variable = { which = xiaohui_mode value = 2 }
+			}
+		}
+	}
+
+	immediate = {
+		random_list = {
+			20 = {
+				xiaohui_doom_unleash_full = yes
+			}
+			80 = { }
+		}
+	}
+}
+
+# ==========================================
+# 事件 46：百年事件（隐藏）—— 必定激发
+# 百年之约：风暴必定降临，并在全银河约 20% 的星系同时落下（强度 100%）
+# 【旧版固定排程已废弃】任何脚本都不再排程本事件；风暴的实际投放由
+# xiaohui_doom_unleash_storm 统一负责，本事件与新的百年风暴检查事件 100.62 共用同一份效果。
+# ==========================================
+country_event = {
+	id = xiaohui_100.46
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		any_country = { is_country_type = gray }
+		# 登神模式（模式 2）：旧存档里可能还留着本事件，一样拦下
+		NOT = {
+			AND = {
+				is_variable_set = xiaohui_mode
+				check_variable = { which = xiaohui_mode value = 2 }
+			}
+		}
+	}
+
+	immediate = {
+		# 叙事与重度惩罚（100.5 会同时投入全天灾舰队）+ 全银河风暴
+		# 约 20% 的有主星系各落下一支灰蛊舰队
+		xiaohui_doom_unleash_storm = yes
+	}
+}
+
+# ==========================================
+# 事件 60：半天灾检查（隐藏，自我重排）
+# 取代旧的 100.44 固定排程：每 10 年检查一次，成功率逐级递增
+#   50% → 60% → 70% → 80% → 90% → 100%（第 6 次必定降临）；
+# 成功放灾后阶梯重置回 50%，重新开始新一轮。
+# 变量：xiaohui_doom_half_roll（概率档位 0~5）；标记：xiaohui_doom_half_pending（在途）
+# 放灾前先看国家标记 xiaohui_disaster_cooldown（180 天冷却）：
+# 冷却期内主动让位，90 天后再来（不掷骰、不动阶梯），三种天灾因此不会同时出现。
+# ==========================================
+country_event = {
+	id = xiaohui_100.60
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		any_country = { is_country_type = gray }
+		# 登神模式（模式 2）：本检查永不生效。
+		# 即使旧存档早已把本事件排进队列，或玩家中途改成模式 2，这里也会直接拦住。
+		# 变量未设置时按 0（均衡）处理，因此旧存档行为不变。
+		NOT = {
+			AND = {
+				is_variable_set = xiaohui_mode
+				check_variable = { which = xiaohui_mode value = 2 }
+			}
+		}
+	}
+
+	immediate = {
+		# 本次检查已经落地：先清掉"在途"标记，稍后随重排再打上，
+		# 因此任何时刻最多只有一份检查在排队，链条不会自我翻倍。
+		remove_country_flag = xiaohui_doom_half_pending
+
+		# 冷却期内（180 天）不掷骰、不放灾：让位给刚刚爆发的天灾，
+		# 90 天后再来，概率阶梯原样保留（让位不会白白吃掉一次概率提升）。
+		if = {
+			limit = { has_country_flag = xiaohui_disaster_cooldown }
+			if = {
+				limit = { NOT = { has_country_flag = xiaohui_doom_half_pending } }
+				set_country_flag = xiaohui_doom_half_pending
+				country_event = { id = xiaohui_100.60 days = 90 }
+			}
+		}
+		else = {
+			# 旧存档兼容：变量不存在时先建好（change_variable 只能作用于已存在的变量）
+			if = {
+				limit = { NOT = { is_variable_set = xiaohui_doom_half_roll } }
+				set_variable = { which = xiaohui_doom_half_roll value = 0 }
+			}
+
+			# 概率阶梯（模式 0 均衡：第 1 次 50%，每次失败 +10%，第 6 次必定降临）：
+			# 0→50% / 1→60% / 2→70% / 3→80% / 4→90% / 5→100%
+			# 模式 1 挑战：阶梯更快更陡，起手即 80% —— 0→80% / 1→90% / 2→100%
+			# （成功/失败后阶梯仍由 xiaohui_doom_half_success / _fail 处理，
+			#   重置回 0，即各自模式的起始值）
+			if = {
+				limit = {
+					is_variable_set = xiaohui_mode
+					check_variable = { which = xiaohui_mode value = 1 }
+				}
+				if = {
+					limit = { check_variable = { which = xiaohui_doom_half_roll value >= 2 } }
+					# 档位 2：必定降临（成功后阶梯重置回 80%）
+					xiaohui_doom_half_success = yes
+				}
+				else_if = {
+					limit = { check_variable = { which = xiaohui_doom_half_roll value >= 1 } }
+					random_list = {
+						90 = { xiaohui_doom_half_success = yes }
+						10 = { xiaohui_doom_half_fail = yes }
+					}
+				}
+				else = {
+					random_list = {
+						80 = { xiaohui_doom_half_success = yes }
+						20 = { xiaohui_doom_half_fail = yes }
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { which = xiaohui_doom_half_roll value >= 5 } }
+					# 档位 5：必定降临（成功后阶梯由 xiaohui_doom_half_success 重置回 50%）
+					xiaohui_doom_half_success = yes
+				}
+				else_if = {
+					limit = { check_variable = { which = xiaohui_doom_half_roll value >= 4 } }
+					random_list = {
+						90 = { xiaohui_doom_half_success = yes }
+						10 = { xiaohui_doom_half_fail = yes }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = xiaohui_doom_half_roll value >= 3 } }
+					random_list = {
+						80 = { xiaohui_doom_half_success = yes }
+						20 = { xiaohui_doom_half_fail = yes }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = xiaohui_doom_half_roll value >= 2 } }
+					random_list = {
+						70 = { xiaohui_doom_half_success = yes }
+						30 = { xiaohui_doom_half_fail = yes }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = xiaohui_doom_half_roll value >= 1 } }
+					random_list = {
+						60 = { xiaohui_doom_half_success = yes }
+						40 = { xiaohui_doom_half_fail = yes }
+					}
+				}
+				else = {
+					random_list = {
+						50 = { xiaohui_doom_half_success = yes }
+						50 = { xiaohui_doom_half_fail = yes }
+					}
+				}
+			}
+
+			# 重排下一次检查（10 年）——这里是本检查唯一的排程点。
+			# 先打"在途"标记再入队，起手事件 100.19 / 100.43 也要求该标记不存在才排，
+			# 因此任何时刻只可能存在一份半天灾检查，绝不会排入两份。
+			if = {
+				limit = { NOT = { has_country_flag = xiaohui_doom_half_pending } }
+				set_country_flag = xiaohui_doom_half_pending
+				country_event = { id = xiaohui_100.60 days = 3600 }
+			}
+		}
+	}
+}
+
+# ==========================================
+# 事件 61：全天灾检查（隐藏，自我重排）
+# 取代旧的 100.45 固定排程：每 20 年检查一次，成功率逐级递增
+#   20% → 40% → 60% → 80% → 100%（第 5 次必定降临）；
+# 成功放灾后阶梯重置回 20%，重新开始新一轮。
+# 变量：xiaohui_doom_full_roll（概率档位 0~4）；标记：xiaohui_doom_full_pending（在途）
+# 与半天灾检查共用 180 天冷却标记 xiaohui_disaster_cooldown，因此两者不会同时爆发。
+# ==========================================
+country_event = {
+	id = xiaohui_100.61
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		any_country = { is_country_type = gray }
+		# 登神模式（模式 2）：本检查永不生效（未设置按 0 处理）
+		NOT = {
+			AND = {
+				is_variable_set = xiaohui_mode
+				check_variable = { which = xiaohui_mode value = 2 }
+			}
+		}
+	}
+
+	immediate = {
+		# 本次检查已落地：清掉"在途"标记（重排时会重新打上）
+		remove_country_flag = xiaohui_doom_full_pending
+
+		# 冷却期内（180 天）不掷骰、不放灾：让位给刚爆发的天灾，90 天后再来，
+		# 概率阶梯原样保留（让位不会白白吃掉一次概率提升）。
+		if = {
+			limit = { has_country_flag = xiaohui_disaster_cooldown }
+			if = {
+				limit = { NOT = { has_country_flag = xiaohui_doom_full_pending } }
+				set_country_flag = xiaohui_doom_full_pending
+				country_event = { id = xiaohui_100.61 days = 90 }
+			}
+		}
+		else = {
+			# 旧存档兼容：变量不存在时先建好（change_variable 只能作用于已存在的变量）
+			if = {
+				limit = { NOT = { is_variable_set = xiaohui_doom_full_roll } }
+				set_variable = { which = xiaohui_doom_full_roll value = 0 }
+			}
+			# 概率阶梯（模式 0 均衡：第 1 次 20%，每次失败 +20%，第 5 次必定降临）：
+			# 0→20% / 1→40% / 2→60% / 3→80% / 4→100%
+			# 模式 1 挑战：阶梯更快更陡，起手即 60% —— 0→60% / 1→80% / 2→100%
+			if = {
+				limit = {
+					is_variable_set = xiaohui_mode
+					check_variable = { which = xiaohui_mode value = 1 }
+				}
+				if = {
+					limit = { check_variable = { which = xiaohui_doom_full_roll value >= 2 } }
+					# 档位 2：必定降临（成功后阶梯重置回 60%）
+					xiaohui_doom_full_success = yes
+				}
+				else_if = {
+					limit = { check_variable = { which = xiaohui_doom_full_roll value >= 1 } }
+					random_list = {
+						80 = { xiaohui_doom_full_success = yes }
+						20 = { xiaohui_doom_full_fail = yes }
+					}
+				}
+				else = {
+					random_list = {
+						60 = { xiaohui_doom_full_success = yes }
+						40 = { xiaohui_doom_full_fail = yes }
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { which = xiaohui_doom_full_roll value >= 4 } }
+					# 档位 4：必定降临（成功后阶梯由 xiaohui_doom_full_success 重置回 20%）
+					xiaohui_doom_full_success = yes
+				}
+				else_if = {
+					limit = { check_variable = { which = xiaohui_doom_full_roll value >= 3 } }
+					random_list = {
+						80 = { xiaohui_doom_full_success = yes }
+						20 = { xiaohui_doom_full_fail = yes }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = xiaohui_doom_full_roll value >= 2 } }
+					random_list = {
+						60 = { xiaohui_doom_full_success = yes }
+						40 = { xiaohui_doom_full_fail = yes }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = xiaohui_doom_full_roll value >= 1 } }
+					random_list = {
+						40 = { xiaohui_doom_full_success = yes }
+						60 = { xiaohui_doom_full_fail = yes }
+					}
+				}
+				else = {
+					random_list = {
+						20 = { xiaohui_doom_full_success = yes }
+						80 = { xiaohui_doom_full_fail = yes }
+					}
+				}
+			}
+
+			# 重排下一次检查（20 年）——这里是本检查唯一的排程点。
+			# 先打"在途"标记再入队，起手事件也要求该标记不存在才排，绝不会排入两份。
+			if = {
+				limit = { NOT = { has_country_flag = xiaohui_doom_full_pending } }
+				set_country_flag = xiaohui_doom_full_pending
+				country_event = { id = xiaohui_100.61 days = 7200 }
+			}
+		}
+	}
+}
+
+# ==========================================
+# 事件 62：百年风暴检查（隐藏）
+# 取代旧的 100.46 固定排程：百年之约，100 年时必定降临（不掷骰，一次性）。
+# 若届时正处在 180 天冷却里，就延后 90 天再放，绝不会和其他天灾撞在一起。
+# 标记：xiaohui_doom_storm_pending（在途）；放灾由 xiaohui_doom_unleash_storm 统一负责。
+# ==========================================
+country_event = {
+	id = xiaohui_100.62
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_country_flag = xiaohui_100_mod_active
+		has_country_flag = xiaohui_lgate_processed
+		any_country = { is_country_type = gray }
+		# 登神模式（模式 2）：百年风暴永不降临（未设置按 0 处理）
+		NOT = {
+			AND = {
+				is_variable_set = xiaohui_mode
+				check_variable = { which = xiaohui_mode value = 2 }
+			}
+		}
+	}
+
+	immediate = {
+		# 本次检查已落地：清掉"在途"标记
+		remove_country_flag = xiaohui_doom_storm_pending
+
+		if = {
+			limit = { has_country_flag = xiaohui_disaster_cooldown }
+			# 冷却期内让位：90 天后再来（百年之约只是推迟，不会被取消）
+			if = {
+				limit = { NOT = { has_country_flag = xiaohui_doom_storm_pending } }
+				set_country_flag = xiaohui_doom_storm_pending
+				country_event = { id = xiaohui_100.62 days = 90 }
+			}
+		}
+		else = {
+			# 必定降临：一次为限，不再重排
+			xiaohui_doom_unleash_storm = yes
+		}
+	}
+}

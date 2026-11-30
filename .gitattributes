@@ -1,0 +1,28 @@
+# 默认：不让 git 猜测，避免对已有文件做任何自动化改写
+* text=auto
+
+# ---- 图片资源：二进制 ----
+*.png binary
+*.dds binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+
+# ---- 本地化文件：绝对保持原样 ----
+#    Clausewitz 引擎要求 UTF-8 with BOM，这些文件当前带 BOM 且为 CRLF。
+#    禁止任何行尾转换，否则可能导致游戏读不到文本。
+localisation/**/*.yml -text
+
+# ---- 游戏脚本：保持仓库中已有的原状（部分文件为 CRLF，已在游戏中验证可用）----
+#    不做 eol 强制，交由 git 原样存储，避免改动引入风险。
+common/**/*.txt -text
+events/**/*.txt -text
+interface/**/*.gfx -text
+
+# ---- 文档与工具：统一 LF ----
+*.md text eol=lf
+*.py text eol=lf
+*.mod text eol=lf
+LICENSE text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

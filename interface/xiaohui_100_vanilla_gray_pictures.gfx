@@ -1,0 +1,32 @@
+# ==========================================================
+#  Xiaohui 100% - Vanilla Gray (graygoo) event picture override
+#  Redefines the vanilla Gray-specific event pictures so the
+#  vanilla L-Gate / Gray storyline shows our own Gray artwork.
+#  No vanilla event file is modified.
+#  Texture: gfx/event_pictures/xiaohui_gray_vanilla.dds (450x150, A8R8G8B8)
+# ==========================================================
+
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_evt_gray_goo"
+		texturefile = "gfx/event_pictures/xiaohui_gray_vanilla.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+
+	spriteType = {
+		name = "GFX_evt_gray_goo_ships"
+		texturefile = "gfx/event_pictures/xiaohui_gray_vanilla.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+
+	spriteType = {
+		name = "GFX_evt_gray_gooed_planet"
+		texturefile = "gfx/event_pictures/xiaohui_gray_vanilla.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+
+}

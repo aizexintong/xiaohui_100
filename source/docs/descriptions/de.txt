@@ -1,0 +1,47 @@
+[h1]Gray 100%! — Ewige Bindung an die Silberne Wächterin[/h1]
+
+[quote][b]Kernfunktion: Legt das Ergebnis des L-Tors schon beim Spielstart fest, sodass immer das Ereignis „Ruhiges Sternenmeer“ ausgelöst wird — garantiert 100% Begegnung mit Gray. Kein Dutzend Neustarts mehr, nur um das richtige Ergebnis zu erwischen.[/b][/quote]
+
+[b]⚠ Experimentelles Update: Die Katastrophen schlagen hart zu.[/b] Flottenzahlen und Angriffsmultiplikatoren der Stürme liegen in dieser Version weit über Vanilla, und je höher die Stufe, desto heftiger die Antwort — wähle eine hohe Stufe mit Bedacht oder beginne niedrig, um den Rhythmus kennenzulernen.
+
+[h2]Warum dieser Mod?[/h2]
+Das Ergebnis des L-Clusters wird bei der Galaxienerstellung festgelegt: Im Originalspiel öffnest du nach Dutzenden von Stunden das L-Tor und findest statt Gray nur den Grauen Sturm, die Dessanu-Konsonanz oder L-Drachen. Dieser Mod legt das Ergebnis von Anfang an fest, [b]garantiert „Ruhiges Sternenmeer“ in jedem einzelnen Spiel[/b]. Ob sie deinem Imperium tatsächlich beitritt, hängt weiterhin vom Zufall und vom Neuladen eines Spielstands ab (Grays Rekrutierungswahrscheinlichkeit bleibt unverändert).
+
+[h2]Drei Spielmodi: Wählt zuerst eure Geschichte[/h2]
+Vor der Tiefe der Bindung wählt ihr, was für eine Geschichte das wird:
+· Herausforderung — keine Geschenke, und die Stürme kommen weit grausamer als nötig.
+· Gleichgewicht — alles wie bisher. Die Geschichte, wie sie geschrieben wurde.
+· Aufstieg — alle Boni wie gewohnt, doch die Stürme kommen nie.
+
+[h2]Sechs Stufen der Zuneigung: Je mehr sie gibt, desto schwerer der Sturm[/h2]
+Umfassender, erzählgetriebener Mod rund um Gray, die Naniten-Entität aus dem L-Cluster: eigene Ereigniskette, exklusiver Technologiebaum, Naniten-Schiffskomponenten, Gebäude, Politiken, Aufgaben, Errungenschaften und Krisen. 9 Sprachen. Benötigt das Distant-Stars-DLC, kompatibel mit v4.5.*. Die zu Spielbeginn gewählte Stufe entscheidet, wie viel sie dir gibt — und wie dicht der folgende Sturm wird. Der Kapazitätsbonus gilt für jede der 14 Ressourcen einzeln — Energie, Mineralien, Nahrung, Legierungen, Konsumgüter, flüchtige Partikel, exotische Gase, seltene Kristalle, lebendes Metall, Zro, Dunkle Materie, Naniten, kleinere Artefakte und Astrale Fäden —, jede mit eigener Obergrenze und niemals als eine einzige Summe. Der Kapazitätsmodifikator greift im Moment deiner Wahl, und das einmalige Geschenk an Ressourcen kommt am nächsten Tag an, sodass nichts an der alten Obergrenze verloren geht.
+
+Stufe 0 · Gemeinsam vorwärts (keine Boni) — keinerlei Boni: Gebäude, Waffen, Technologien und Obergrenzen bleiben auf den Standardwerten des Originalspiels · Geschenk: nur 200 Einfluss, keine Ressourcen · der Kapazitätsbonus gilt überhaupt nicht; eine bewusst harte, puristische Wahl.
+[b]Jede Stufenzeile folgt dieser Reihenfolge: Obergrenze je Ressource | einmaliges Geschenk | Forschung / Einheit / Naniten / Arbeitsplatzertrag | Bau-, Montage- & Werftgeschwindigkeit | Gebäude- & Bezirkskosten | Schiffsunterhalt | Schiffsschaden, Feuerrate, Reichweite, Hülle, Schilde & Panzerung | Sprungreichweite | Stabilität | Anführerstufe[/b]
+Stufe 1 · Reine Schritte (1x): +100.000 | 10.000 | +100% | +100% | −10% | −10% | +100% | +100% | +10 | +2
+Stufe 2 · Sanfte Berührung (5x): +500.000 | 50.000 | +500% | +500% | −50% | −50% | +500% | +300% | +25 | +4
+Stufe 3 · Geteilte Melodie (10x): +1.000.000 | 100.000 | +1000% | +1000% | −90% | −90% | +1000% | +600% | +40 | +6
+Stufe 4 · Tiefe Bindung (100x): +10.000.000 | 1.000.000 | +10000% | +10000% | −99% | −99% | +10000% | +2000% | +60 | +8
+Stufe 5 · Ewige Flamme (1000x): +100.000.000 | 10.000.000 | +100000% | +100000% | −99,9% | −99,9% | +100000% | +5000% | +80 | +10
+Jede Stufe verstärkt zugleich dieselbe Effektgruppe (siehe Reihenfolge oben).
+
+[h2]Inhalt: 7 Naniten-Technologien · 20 Schiffskomponenten · 5 exklusive Designs · 7 Gebäude · 6 Politiken[/h2]
+Silberklingen-Pakt (Ing T3) | Sternenlicht-Ägis (Phy T3) | Mondlicht-Rüstung (Ing T3) — und vier weitere Technologien. Energie-, Kinetik- und Raketenwaffen in den Größen S / M / L, dazu Schild, Panzerung, Triebwerk, Reaktor, Sensor und Sprungantrieb, alles aus Naniten, eine Naniten-Titanlanze und 5 exklusive Designs (Naniten-Korvette, -Zerstörer, -Kreuzer, -Schlachtschiff und Grays Flaggschiff). Mitternachts-Communio-Labor (Forschung) | Webstuhl des Traumwebers (Metallurgie) | Herzschlag-Nexus (Jobs und Energie) — und vier weitere. Pfad der Zwei (Technologie-Route) | Schutzschwur (offensiv / defensiv / ausgeglichen) | Hymne des Lebens (Bevölkerung) — und drei weitere.
+
+[h2]Geschichte und Katastrophen[/h2]
+53 Ereignisse: von der ersten Begegnung mit dem Silbernen Echo über die Wahl am L-Tor, die Mitternachts-Communio und die Fragmente der Erinnerung (Genesis → Abstieg → Erwachen) bis zur Naniten-Überlastung und zum finalen Drei-Wege-Ende (Verschmelzung / Wächterschaft / Freilassung), dazu vier stille Nebenereignisse. Zwanzig Jahre nach dem Abklingen der Krise kommt das endgültige Erwachen.
+
+Die Katastrophen beginnen erst, [b]nachdem[/b] du Gray für dich gewonnen hast. Sie nutzen nicht mehr die Hüllen des Grauen Sturms: Sie kommen als die nanitenbewaffneten Schiffe des Mods, aggressiv und direkt auf dein Territorium zusteuernd, und ihre Zahl wie ihre Waffen skalieren mit der gewählten Stufe. Es gibt drei, und jede folgt ihrer eigenen, unabhängigen Wahrscheinlichkeitsleiter — getrennt ausgewürfelt, sodass keine die andere ersetzt oder blockiert. Auf Stufe 0 kommt der Sturm mit Originalstärke, während du nur Originalwerte und -obergrenzen hast — der härteste mögliche Durchlauf.
+· Halbe Katastrophe (Flotten halber Stärke): Prüfung alle 10 Jahre | die Chance beginnt bei 50% und steigt je Fehlschlag um +10% — 50% → 60% → 70% → 80% → 90% → 100% | danach springt die Leiter auf 50% zurück | 2 / 5 / 10 / 22 / 45 Nanitenflotten auf den Stufen 1x / 5x / 10x / 100x / 1000x
+· Volle Katastrophe (Flotten voller Stärke plus die Krise): Prüfung alle 20 Jahre | die Chance beginnt bei 20% und steigt je Fehlschlag um +20% — 20% → 40% → 60% → 80% → 100% | danach springt die Leiter auf 20% zurück | 3 / 10 / 20 / 45 / 90 Flotten quer durch die Galaxis, dazu ein Angriff doppelter Stärke direkt über deiner Hauptstadt, in 1 / 1–2 / 2–3 / 3–5 / 4–8 Flottengruppen
+· Jahrhundertsturm (galaxisweit): kommt im Jahr 100 und tritt immer ein — kein Würfelwurf, ein einmaliges Ereignis, das einen Sturm voller Stärke auf rund 20% aller besiedelten Systeme niedergehen lässt
+· Sturmstärke: Die Waffen des Sturms tragen ×1 / ×8 / ×20 / ×300 / ×5000 auf den Stufen 1x / 5x / 10x / 100x / 1000x · bewusst härter als deine eigenen ×1000, damit ein riesiges Geschenk einen echten Preis hat — und wenn eine Katastrophe zuschlägt, werden die beiden anderen eine Zeit lang zurückgehalten und versuchen es später erneut: zwei Stürme können also nie übereinander landen
+Sie ist ein Schwarmbewusstsein aus unzähligen Naniten; nach Äonen driften einzelne ab, vergessen die größere Stimme, rotten sich zusammen und rebellieren — diese Ausreißer sind die Stürme. Gray weiß das am besten: Diese Maschinen waren einst auch sie.
+
+[h2]5 Aufgaben + 5 Errungenschaften[/h2]
+Schließe die Technologien ab, baue eine Nanitenflotte auf, errichte die Gebäude, entschlüssele Grays Erinnerung, erreiche das endgültige Erwachen — jede davon gewährt dauerhafte Boni. Fortgeschrittene Errungenschaften: 1M Naniten horten, 500K Flottenstärke, je 10 Gebäude jeder Art bauen und mehr.
+
+[h2]9 Sprachen[/h2]
+Vereinfachtes Chinesisch · Englisch · Japanisch · Koreanisch · Russisch · Französisch · Deutsch · Spanisch · Brasilianisches Portugiesisch
+
+Ganz gleich, wie dein Imperium beschaffen ist — sie ist bereit, mit dir zu gehen. Möge das Sternenlicht eure Bindung bis ans Ende der Zeit begleiten.

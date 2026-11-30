@@ -1,0 +1,877 @@
+# ==========================================
+# 小灰纳米主题建筑
+# ==========================================
+
+# ==========================================
+# 建筑加成随爱意档位缩放
+# 依据国家变量 xiaohui_tier（由事件 xiaohui_100.1 写入，取值 0~5）：
+#   0 = 1x    携手共进（无加成）
+#   1 = 1x    纯白足迹
+#   2 = 5x    温柔触碰
+#   3 = 10x   共鸣旋律
+#   4 = 100x  深度羁绊
+#   5 = 1000x 永恒之火
+# 每一项可缩放的加成写成 5 个 triggered_planet_modifier / triggered_country_modifier，
+# 5 段 potential 互斥（同一时刻只有一段为真），因此数值是「该档位的总量」而不是逐段叠加。
+# 档位 0 与档位 1 合并为同一段基线（数值相同），复现建筑原本的固定数值，即基线不变。
+# 变量未设置时（旧存档）按基线段（档位 0/1）处理。
+#
+# 【v6.9.0 平衡：产出不再按 5x/10x/100x/1000x 线性放大】
+#   4.x 的岗位产出是「劳动力 × 产出倍率」两段相乘：活体陈设、自动化效率等
+#   劳动力加成会把 planet_jobs_produces_mult 的效果再乘一遍。旧版把建筑加成
+#   按 100x / 1000x 直接写进修正里，在同一颗星球上还会因为多座同类建筑叠加，
+#   于是出现了「不到 10 年产能 buff 变成 1475%」的反馈。
+#   现在所有产出类修正都收敛到一条有上限的曲线（约基线的 1 / 1.5 / 2 / 3 / 4 倍），
+#   并且把「全局 planet_jobs_produces_mult」压到最低，只保留在确实需要全岗位的建筑上。
+#
+# 说明：被引擎硬性封顶的标量（稳定度、幸福度、维护减免）做了合理封顶，
+# 每处都单独注明原因，避免出现无意义的巨大数字。
+# ==========================================
+
+# 纳米研究实验室
+building_nanite_research_lab = {
+    base_buildtime = 480
+    category = research
+    building_sets = { standard }
+    
+    potential = {
+        exists = owner
+        owner = { 
+            is_ai = no
+            has_technology = tech_nano_weapons_1
+        }
+    }
+    
+    allow = {
+        has_upgraded_capital = yes
+    }
+    
+    # --- 爱意档位缩放 ---
+    # planet_researchers_produces_mult 基线 0.4
+    # planet_researchers_upkeep_mult   基线 -0.2
+    # 维护封顶 -1.0：-1.0 即维护归零，引擎中维护下限为 0，再往下乘不会产生额外收益。
+    # 基线 -0.2 的 5 倍正好是 -1.0，所以 5x~1000x（档位 2~5）统一锁 -1.0。
+    
+    # 档位 0~1 · 1x 携手共进/纯白足迹（基线）：产出 +0.4 / 维护 -0.2
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = {
+                OR = {
+                    NOT = { is_variable_set = xiaohui_tier }
+                    check_variable = { which = xiaohui_tier value < 2 }
+                }
+            }
+        }
+        planet_researchers_produces_mult = 0.4
+        planet_researchers_upkeep_mult = -0.2
+    }
+    
+    # 档位 2 · 5x 温柔触碰：产出 +0.6 / 维护 -1.0（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 2 value < 3 } }
+        }
+        planet_researchers_produces_mult = 0.6
+        planet_researchers_upkeep_mult = -1.0
+    }
+    
+    # 档位 3 · 10x 共鸣旋律：产出 +0.8 / 维护 -1.0（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 3 value < 4 } }
+        }
+        planet_researchers_produces_mult = 0.8
+        planet_researchers_upkeep_mult = -1.0
+    }
+    
+    # 档位 4 · 100x 深度羁绊：产出 +1.2 / 维护 -1.0（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 4 value < 5 } }
+        }
+        planet_researchers_produces_mult = 1.2
+        planet_researchers_upkeep_mult = -1.0
+    }
+    
+    # 档位 5 · 1000x 永恒之火：产出 +1.6 / 维护 -1.0（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 5 } }
+        }
+        planet_researchers_produces_mult = 1.6
+        planet_researchers_upkeep_mult = -1.0
+    }
+    
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 1000
+            nanites = 50
+        }
+        upkeep = {
+            energy = 10
+            nanites = 1
+        }
+    }
+    
+    prerequisites = { "tech_nano_weapons_1" }
+
+}
+
+# 纳米工厂
+building_nanite_factory = {
+    base_buildtime = 480
+    category = manufacturing
+    building_sets = { standard }
+    
+    potential = {
+        exists = owner
+        owner = { 
+            is_ai = no
+            has_technology = tech_nano_armor_1
+        }
+    }
+    
+    allow = {
+        has_upgraded_capital = yes
+    }
+    
+    # --- 爱意档位缩放 ---
+    # planet_metallurgists_produces_mult 基线 0.6
+    # planet_metallurgists_upkeep_mult   基线 -0.3
+    # 维护封顶 -1.0（原因同上：维护下限为 0）。
+    
+    # 档位 0~1 · 1x 携手共进/纯白足迹（基线）：产出 +0.6 / 维护 -0.3
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = {
+                OR = {
+                    NOT = { is_variable_set = xiaohui_tier }
+                    check_variable = { which = xiaohui_tier value < 2 }
+                }
+            }
+        }
+        planet_metallurgists_produces_mult = 0.6
+        planet_metallurgists_upkeep_mult = -0.3
+    }
+    
+    # 档位 2 · 5x 温柔触碰：产出 +0.9 / 维护 -1.0（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 2 value < 3 } }
+        }
+        planet_metallurgists_produces_mult = 0.9
+        planet_metallurgists_upkeep_mult = -1.0
+    }
+    
+    # 档位 3 · 10x 共鸣旋律：产出 +1.2 / 维护 -1.0（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 3 value < 4 } }
+        }
+        planet_metallurgists_produces_mult = 1.2
+        planet_metallurgists_upkeep_mult = -1.0
+    }
+    
+    # 档位 4 · 100x 深度羁绊：产出 +1.8 / 维护 -1.0（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 4 value < 5 } }
+        }
+        planet_metallurgists_produces_mult = 1.8
+        planet_metallurgists_upkeep_mult = -1.0
+    }
+    
+    # 档位 5 · 1000x 永恒之火：产出 +2.4 / 维护 -1.0（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 5 } }
+        }
+        planet_metallurgists_produces_mult = 2.4
+        planet_metallurgists_upkeep_mult = -1.0
+    }
+    
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 1500
+            nanites = 75
+        }
+        upkeep = {
+            energy = 15
+            nanites = 2
+        }
+    }
+    
+    prerequisites = { "tech_nano_armor_1" }
+
+}
+
+# 纳米能源核心
+building_nanite_power_core = {
+    base_buildtime = 480
+    category = resource
+    building_sets = { standard }
+    
+    potential = {
+        exists = owner
+        owner = { 
+            is_ai = no
+            has_technology = tech_nano_reactor_1
+        }
+    }
+    
+    allow = {
+        has_upgraded_capital = yes
+    }
+    
+    # --- 爱意档位缩放 ---
+    # planet_jobs_produces_mult 基线 0.25
+    # planet_jobs_upkeep_mult   基线 -0.10
+    # 维护封顶 -1.0（原因同上：维护下限为 0）。
+    
+    # 档位 0~1 · 1x 携手共进/纯白足迹（基线）：产出 +0.25 / 维护 -0.10
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = {
+                OR = {
+                    NOT = { is_variable_set = xiaohui_tier }
+                    check_variable = { which = xiaohui_tier value < 2 }
+                }
+            }
+        }
+        planet_jobs_produces_mult = 0.25
+        planet_jobs_upkeep_mult = -0.10
+    }
+    
+    # 档位 2 · 5x 温柔触碰：产出 +0.30 / 维护 -0.50
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 2 value < 3 } }
+        }
+        planet_jobs_produces_mult = 0.30
+        planet_jobs_upkeep_mult = -0.50
+    }
+    
+    # 档位 3 · 10x 共鸣旋律：产出 +0.40 / 维护 -1.0（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 3 value < 4 } }
+        }
+        planet_jobs_produces_mult = 0.40
+        planet_jobs_upkeep_mult = -1.0
+    }
+    
+    # 档位 4 · 100x 深度羁绊：产出 +0.55 / 维护 -1.0（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 4 value < 5 } }
+        }
+        planet_jobs_produces_mult = 0.55
+        planet_jobs_upkeep_mult = -1.0
+    }
+    
+    # 档位 5 · 1000x 永恒之火：产出 +0.70 / 维护 -1.0（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 5 } }
+        }
+        planet_jobs_produces_mult = 0.70
+        planet_jobs_upkeep_mult = -1.0
+    }
+    
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 1200
+            nanites = 60
+        }
+        upkeep = {
+            energy = 12
+            nanites = 1
+        }
+    }
+    
+    prerequisites = { "tech_nano_reactor_1" }
+
+}
+
+# 纳米繁殖中心
+building_nanite_reproduction_center = {
+    base_buildtime = 480
+    category = pop_assembly
+    building_sets = { standard }
+    
+    potential = {
+        exists = owner
+        owner = { 
+            is_ai = no
+            has_technology = tech_nano_thrusters_1
+        }
+    }
+    
+    allow = {
+        has_upgraded_capital = yes
+    }
+    
+    # --- 爱意档位缩放 ---
+    # planet_pop_assembly_mult  基线 1.0
+    # planet_jobs_produces_mult 基线 0.10
+    # 人口组装速度保持无硬上限（它只影响人口增长，不与岗位产出相乘），
+    # 但为了不让几十倍的增长曲线失控，最高档收敛到基线的 16 倍；
+    # 岗位产出倍率则与其他建筑一样收敛到 +25% 以内。
+    
+    # 档位 0~1 · 1x 携手共进/纯白足迹（基线）：组装 +1.0 / 产出 +0.10
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = {
+                OR = {
+                    NOT = { is_variable_set = xiaohui_tier }
+                    check_variable = { which = xiaohui_tier value < 2 }
+                }
+            }
+        }
+        planet_pop_assembly_mult = 1.0
+        planet_jobs_produces_mult = 0.10
+    }
+    
+    # 档位 2 · 5x 温柔触碰：组装 +2.0 / 产出 +0.12
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 2 value < 3 } }
+        }
+        planet_pop_assembly_mult = 2.0
+        planet_jobs_produces_mult = 0.12
+    }
+    
+    # 档位 3 · 10x 共鸣旋律：组装 +4.0 / 产出 +0.15
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 3 value < 4 } }
+        }
+        planet_pop_assembly_mult = 4.0
+        planet_jobs_produces_mult = 0.15
+    }
+    
+    # 档位 4 · 100x 深度羁绊：组装 +8.0 / 产出 +0.20
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 4 value < 5 } }
+        }
+        planet_pop_assembly_mult = 8.0
+        planet_jobs_produces_mult = 0.20
+    }
+    
+    # 档位 5 · 1000x 永恒之火：组装 +16.0 / 产出 +0.25
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 5 } }
+        }
+        planet_pop_assembly_mult = 16.0
+        planet_jobs_produces_mult = 0.25
+    }
+    
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 1000
+            nanites = 80
+        }
+        upkeep = {
+            energy = 20
+            nanites = 3
+        }
+    }
+    
+    prerequisites = { "tech_nano_thrusters_1" }
+
+}
+
+# 纳米指挥中心
+building_nanite_command_center = {
+    base_buildtime = 600
+    category = government
+    building_sets = { standard }
+    
+    potential = {
+        exists = owner
+        owner = { 
+            is_ai = no
+            has_technology = tech_nano_sensors_1
+        }
+    }
+    
+    allow = {
+        has_major_upgraded_capital = yes
+    }
+    
+    # --- 爱意档位缩放 ---
+    # 行星侧：planet_jobs_produces_mult 基线 0.15 / planet_stability_add 基线 10
+    # 国家侧：empire_size_mult 基线 -0.05 / diplo_weight_mult 基线 0.2
+    # 稳定度封顶 100：星球稳定度的取值范围是 0~100（100 已经是满值），
+    # 10 x 100 = 1000 与 10 x 1000 = 10000 都是溢出数值，统一锁 100。
+    
+    # 档位 0~1 · 1x 携手共进/纯白足迹（基线）：产出 +0.15 / 稳定度 +10
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = {
+                OR = {
+                    NOT = { is_variable_set = xiaohui_tier }
+                    check_variable = { which = xiaohui_tier value < 2 }
+                }
+            }
+        }
+        planet_jobs_produces_mult = 0.15
+        planet_stability_add = 10
+    }
+    
+    # 档位 2 · 5x 温柔触碰：产出 +0.20 / 稳定度 +50
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 2 value < 3 } }
+        }
+        planet_jobs_produces_mult = 0.20
+        planet_stability_add = 50
+    }
+    
+    # 档位 3 · 10x 共鸣旋律：产出 +0.25 / 稳定度 +100（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 3 value < 4 } }
+        }
+        planet_jobs_produces_mult = 0.25
+        planet_stability_add = 100
+    }
+    
+    # 档位 4 · 100x 深度羁绊：产出 +0.30 / 稳定度 +100（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 4 value < 5 } }
+        }
+        planet_jobs_produces_mult = 0.30
+        planet_stability_add = 100
+    }
+    
+    # 档位 5 · 1000x 永恒之火：产出 +0.40 / 稳定度 +100（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 5 } }
+        }
+        planet_jobs_produces_mult = 0.40
+        planet_stability_add = 100
+    }
+    
+    # --- 国家侧档位缩放 ---
+    # 4.5 已删除「行政容量」（country_admin_cap_add 是无效键），
+    # 统一换成帝国规模乘数：负数 = 帝国规模更小（原本的 +行政容量 就是想减轻规模惩罚）。
+    # 档位 0~1 · 1x 携手共进/纯白足迹（基线）：帝国规模 -5% / 外交权重 +0.2
+    triggered_country_modifier = {
+        potential = {
+            exists = owner
+            owner = {
+                OR = {
+                    NOT = { is_variable_set = xiaohui_tier }
+                    check_variable = { which = xiaohui_tier value < 2 }
+                }
+            }
+        }
+        empire_size_mult = -0.05
+        diplo_weight_mult = 0.2
+    }
+    
+    # 档位 2 · 5x 温柔触碰：帝国规模 -10% / 外交权重 +1.0
+    triggered_country_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 2 value < 3 } }
+        }
+        empire_size_mult = -0.10
+        diplo_weight_mult = 1.0
+    }
+    
+    # 档位 3 · 10x 共鸣旋律：帝国规模 -15% / 外交权重 +2.0
+    triggered_country_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 3 value < 4 } }
+        }
+        empire_size_mult = -0.15
+        diplo_weight_mult = 2.0
+    }
+    
+    # 档位 4 · 100x 深度羁绊：帝国规模 -30% / 外交权重 +20.0
+    triggered_country_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 4 value < 5 } }
+        }
+        empire_size_mult = -0.30
+        diplo_weight_mult = 20.0
+    }
+    
+    # 档位 5 · 1000x 永恒之火：帝国规模 -50%（封顶：再低也不会低于 0） / 外交权重 +200.0
+    triggered_country_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 5 } }
+        }
+        empire_size_mult = -0.50
+        diplo_weight_mult = 200.0
+    }
+    
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 2000
+            nanites = 100
+        }
+        upkeep = {
+            energy = 25
+            nanites = 5
+        }
+    }
+    
+    prerequisites = { "tech_nano_sensors_1" }
+
+}
+
+# 纳米跃迁中心
+building_nanite_jump_center = {
+    base_buildtime = 600
+    category = pop_assembly
+    building_sets = { standard }
+    
+    potential = {
+        exists = owner
+        owner = { 
+            is_ai = no
+            has_technology = tech_nano_jump_drive_1
+        }
+    }
+    
+    allow = {
+        has_upgraded_capital = yes
+    }
+    
+    # --- 爱意档位缩放 ---
+    # 行星侧：planet_pop_assembly_mult 基线 1.5 / planet_jobs_produces_mult 基线 0.10
+    # 国家侧：country_resource_max_nanites_add 基线 250000 / country_nanites_produces_mult 基线 0.25
+    # 纳米存储上限与纳米产出倍率不封顶（它们是储存 / 单资源产出，不会像 planet_jobs_produces_mult
+    # 那样与劳动力效率相乘后爆表）；人口组装与全岗位产出则按全文件统一的收敛曲线上限。
+    
+    # 档位 0~1 · 1x 携手共进/纯白足迹（基线）：组装 +1.5 / 产出 +0.10
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = {
+                OR = {
+                    NOT = { is_variable_set = xiaohui_tier }
+                    check_variable = { which = xiaohui_tier value < 2 }
+                }
+            }
+        }
+        planet_pop_assembly_mult = 1.5
+        planet_jobs_produces_mult = 0.10
+    }
+    
+    # 档位 2 · 5x 温柔触碰：组装 +3.0 / 产出 +0.12
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 2 value < 3 } }
+        }
+        planet_pop_assembly_mult = 3.0
+        planet_jobs_produces_mult = 0.12
+    }
+    
+    # 档位 3 · 10x 共鸣旋律：组装 +6.0 / 产出 +0.15
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 3 value < 4 } }
+        }
+        planet_pop_assembly_mult = 6.0
+        planet_jobs_produces_mult = 0.15
+    }
+    
+    # 档位 4 · 100x 深度羁绊：组装 +12.0 / 产出 +0.20
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 4 value < 5 } }
+        }
+        planet_pop_assembly_mult = 12.0
+        planet_jobs_produces_mult = 0.20
+    }
+    
+    # 档位 5 · 1000x 永恒之火：组装 +24.0 / 产出 +0.25
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 5 } }
+        }
+        planet_pop_assembly_mult = 24.0
+        planet_jobs_produces_mult = 0.25
+    }
+    
+    # --- 国家侧档位缩放 ---
+    # 档位 0~1 · 1x 携手共进/纯白足迹（基线）：纳米上限 +250000 / 纳米产出 +0.25
+    triggered_country_modifier = {
+        potential = {
+            exists = owner
+            owner = {
+                OR = {
+                    NOT = { is_variable_set = xiaohui_tier }
+                    check_variable = { which = xiaohui_tier value < 2 }
+                }
+            }
+        }
+        country_resource_max_nanites_add = 250000
+        country_nanites_produces_mult = 0.25
+    }
+    
+    # 档位 2 · 5x 温柔触碰：纳米上限 +1250000 / 纳米产出 +1.25
+    triggered_country_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 2 value < 3 } }
+        }
+        country_resource_max_nanites_add = 1250000
+        country_nanites_produces_mult = 1.25
+    }
+    
+    # 档位 3 · 10x 共鸣旋律：纳米上限 +2500000 / 纳米产出 +2.5
+    triggered_country_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 3 value < 4 } }
+        }
+        country_resource_max_nanites_add = 2500000
+        country_nanites_produces_mult = 2.5
+    }
+    
+    # 档位 4 · 100x 深度羁绊：纳米上限 +25000000 / 纳米产出 +25.0
+    triggered_country_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 4 value < 5 } }
+        }
+        country_resource_max_nanites_add = 25000000
+        country_nanites_produces_mult = 25.0
+    }
+    
+    # 档位 5 · 1000x 永恒之火：纳米上限 +250000000 / 纳米产出 +250.0
+    triggered_country_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 5 } }
+        }
+        country_resource_max_nanites_add = 250000000
+        country_nanites_produces_mult = 250.0
+    }
+    
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 3000
+            nanites = 200
+            astral_threads = 50
+        }
+        upkeep = {
+            energy = 50
+            nanites = 10
+            astral_threads = 5
+        }
+    }
+    
+    prerequisites = { "tech_nano_jump_drive_1" }
+
+}
+
+# 小灰神殿（特殊建筑）
+building_gray_temple = {
+    base_buildtime = 900
+    category = unity
+    building_sets = { standard }
+    
+    potential = {
+        exists = owner
+        owner = { 
+            is_ai = no
+            has_country_flag = xiaohui_final_awakening
+        }
+    }
+    
+    allow = {
+        has_upgraded_capital = yes
+    }
+    
+    # --- 爱意档位缩放 ---
+    # 行星侧：planet_jobs_produces_mult 基线 0.25 / planet_jobs_upkeep_mult 基线 -0.10
+    #         pop_happiness 基线 0.2
+    # 国家侧：country_unity_produces_mult 基线 0.5 / leader_skill_add 基线 1
+    # 三处封顶：
+    #   planet_jobs_upkeep_mult 封顶 -1.0（维护下限为 0，再减没有收益）
+    #   pop_happiness 封顶 1.0（幸福度是 0~1 的比例，+1.0 即必然满幸福度）
+    #   leader_skill_add 封顶 5（4.5 的领袖等级上限由 define LEADER_MAX_SKILL_CAP = 10 决定，
+    #     没有可以无限叠加的「等级上限」修正；leader_skill_add 加的是初始等级，
+    #     旧键 leader_skill_levels 在 4.5 已不存在，写了也没有效果）
+    
+    # 档位 0~1 · 1x 携手共进/纯白足迹（基线）：产出 +0.25 / 维护 -0.10 / 幸福度 +0.2
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = {
+                OR = {
+                    NOT = { is_variable_set = xiaohui_tier }
+                    check_variable = { which = xiaohui_tier value < 2 }
+                }
+            }
+        }
+        planet_jobs_produces_mult = 0.25
+        planet_jobs_upkeep_mult = -0.10
+        pop_happiness = 0.2
+    }
+    
+    # 档位 2 · 5x 温柔触碰：产出 +0.30 / 维护 -0.50 / 幸福度 +1.0（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 2 value < 3 } }
+        }
+        planet_jobs_produces_mult = 0.30
+        planet_jobs_upkeep_mult = -0.50
+        pop_happiness = 1.0
+    }
+    
+    # 档位 3 · 10x 共鸣旋律：产出 +0.35 / 维护 -1.0（封顶）/ 幸福度 +1.0（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 3 value < 4 } }
+        }
+        planet_jobs_produces_mult = 0.35
+        planet_jobs_upkeep_mult = -1.0
+        pop_happiness = 1.0
+    }
+    
+    # 档位 4 · 100x 深度羁绊：产出 +0.40 / 维护 -1.0（封顶）/ 幸福度 +1.0（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 4 value < 5 } }
+        }
+        planet_jobs_produces_mult = 0.40
+        planet_jobs_upkeep_mult = -1.0
+        pop_happiness = 1.0
+    }
+    
+    # 档位 5 · 1000x 永恒之火：产出 +0.50 / 维护 -1.0（封顶）/ 幸福度 +1.0（封顶）
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 5 } }
+        }
+        planet_jobs_produces_mult = 0.50
+        planet_jobs_upkeep_mult = -1.0
+        pop_happiness = 1.0
+    }
+    
+    # --- 国家侧档位缩放 ---
+    # 档位 0~1 · 1x 携手共进/纯白足迹（基线）：凝聚力产出 +0.5 / 领袖初始等级 +1
+    triggered_country_modifier = {
+        potential = {
+            exists = owner
+            owner = {
+                OR = {
+                    NOT = { is_variable_set = xiaohui_tier }
+                    check_variable = { which = xiaohui_tier value < 2 }
+                }
+            }
+        }
+        country_unity_produces_mult = 0.5
+        leader_skill_add = 1
+    }
+    
+    # 档位 2 · 5x 温柔触碰：凝聚力产出 +2.5 / 领袖初始等级 +2
+    triggered_country_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 2 value < 3 } }
+        }
+        country_unity_produces_mult = 2.5
+        leader_skill_add = 2
+    }
+    
+    # 档位 3 · 10x 共鸣旋律：凝聚力产出 +5.0 / 领袖初始等级 +3
+    triggered_country_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 3 value < 4 } }
+        }
+        country_unity_produces_mult = 5.0
+        leader_skill_add = 3
+    }
+    
+    # 档位 4 · 100x 深度羁绊：凝聚力产出 +50.0 / 领袖初始等级 +4
+    triggered_country_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 4 value < 5 } }
+        }
+        country_unity_produces_mult = 50.0
+        leader_skill_add = 4
+    }
+    
+    # 档位 5 · 1000x 永恒之火：凝聚力产出 +500.0 / 领袖初始等级 +5（封顶）
+    triggered_country_modifier = {
+        potential = {
+            exists = owner
+            owner = { check_variable = { which = xiaohui_tier value >= 5 } }
+        }
+        country_unity_produces_mult = 500.0
+        leader_skill_add = 5
+    }
+    
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 5000
+            nanites = 500
+            unity = 10000
+        }
+        upkeep = {
+            energy = 100
+            nanites = 20
+            unity = 100
+        }
+    }
+    
+    prerequisites = { "tech_nano_jump_drive_1" }
+
+}

@@ -1,0 +1,800 @@
+# ==========================================
+# 小灰 100% 修饰符 - 资源上限 基础属性 BUFF
+# ==========================================
+
+# ==========================================
+# 小灰 100% 修饰符 —— 五大爱意层级（1x / 5x / 10x / 100x / 1000x）
+# 每条资源各自一条 country_resource_max_<资源>_add —— 是「单种资源的容量上限」，
+# 不是把总额加在一起。共 14 种资源，逐项独立。
+# 阶梯：1x → 5x → 10x → 100x → 1000x，与「全速」倍率表一致。
+# ==========================================
+
+# 1倍爱：每种资源上限 +100,000
+xiaohui_love_1 = {
+    # 基础与通用资源（电力、矿物、食物、合金、消费品）
+    country_resource_max_energy_add = 100000
+    country_resource_max_minerals_add = 100000
+    country_resource_max_food_add = 100000
+    country_resource_max_alloys_add = 100000
+    country_resource_max_consumer_goods_add = 100000
+
+    # 战略资源上限
+    country_resource_max_volatile_motes_add = 100000
+    country_resource_max_exotic_gases_add = 100000
+    country_resource_max_rare_crystals_add = 100000
+
+    # 高级 / 特殊资源
+    country_resource_max_sr_living_metal_add = 100000
+    country_resource_max_sr_dark_matter_add = 100000
+    country_resource_max_sr_zro_add = 100000
+    country_resource_max_nanites_add = 100000
+    country_resource_max_minor_artifacts_add = 100000
+    country_resource_max_astral_threads_add = 100000
+
+    # 全速（船坞速度 / 人口组装 / 科研速度 / 建筑速度）
+    starbase_shipyard_build_speed_mult = 1.0
+    planet_pop_assembly_mult = 1.0
+    all_technology_research_speed = 1.0
+    planet_building_build_speed_mult = 1.0
+    ships_upkeep_mult = -0.1
+    planet_districts_cost_mult = -0.1
+    planet_buildings_cost_mult = -0.1
+
+    # 全方面加成（同一阶梯）
+    country_unity_produces_mult = 1.0
+    country_nanites_produces_mult = 1.0
+    country_influence_produces_mult = 1.0
+    planet_jobs_produces_mult = 1.0
+    planet_researchers_produces_mult = 1.0
+    planet_metallurgists_produces_mult = 1.0
+    planet_artisans_produces_mult = 1.0
+    planet_miners_produces_mult = 1.0
+    planet_technician_produces_mult = 1.0
+    planet_farmers_produces_mult = 1.0
+    planet_buildings_upkeep_mult = -0.05
+    planet_districts_upkeep_mult = -0.05
+    ship_weapon_damage = 1.0
+    ship_fire_rate_mult = 1.0
+    # 【v6.9.0 射程封顶】0.10 = +10%
+    # 射程倍率过高时（社区反馈「射程叠太高方舟 T 槽没法用」）：
+    #   · 舰船 AI 会停在「最长武器射程 × COMBAT_DESIRED_RANGE_MULT(0.9)」处，
+    #     炮击电脑的舰船在战斗区域边缘反复后撤，进不了开火位置；
+    #   · 方舟舰 T 槽（ARKSHIP_DEVASTATOR_WEAPON：min_range = 30、firing_arc = 15°）
+    #     是窄射界武器，在超远距离既对不上目标，最小射程也会随倍率一起放大。
+    # 因此五档统一封顶在 +80%（0.10 / 0.20 / 0.30 / 0.50 / 0.80），
+    # 其它乘算数值保持原有档位梯度。
+    ship_weapon_range_mult = 0.10
+    ship_hull_mult = 1.0
+    ship_armor_mult = 1.0
+    ship_shield_mult = 1.0
+    ship_shield_regen_add_perc = 1.0
+    ship_armor_regen_add_perc = 1.0
+    ship_accuracy_add = 0.10
+    ship_tracking_add = 10
+    ship_evasion_add = 15
+    ship_speed_mult = 0.5
+    ship_ftl_jumpdrive_range_mult = 1.0
+    country_naval_cap_mult = 1.0
+    country_starbase_capacity_add = 3
+    # 4.5 已删除「行政容量」（country_admin_cap_add 不再存在，写了也无效），
+    # 改用帝国规模乘数：负数 = 规模更小。
+    empire_size_mult = -0.05
+    country_edict_fund_add = 100
+    planet_stability_add = 10
+    # 4.5 的领袖等级修正名是 leader_skill_add（leader_skill_levels 是无效键）
+    leader_skill_add = 1
+
+    # 游牧（Nomads DLC）：驿站与后勤舰的库存上限
+    starbase_stockpile_capacity_mult = 1.0
+    shipsize_nomads_constructor_stockpile_capacity_mult = 1.0
+    shipsize_nomads_engineer_vessel_stockpile_capacity_mult = 1.0
+}
+
+# 5倍爱：每种资源上限 +500,000
+xiaohui_love_5 = {
+    country_resource_max_energy_add = 500000
+    country_resource_max_minerals_add = 500000
+    country_resource_max_food_add = 500000
+    country_resource_max_alloys_add = 500000
+    country_resource_max_consumer_goods_add = 500000
+
+    country_resource_max_volatile_motes_add = 500000
+    country_resource_max_exotic_gases_add = 500000
+    country_resource_max_rare_crystals_add = 500000
+
+    country_resource_max_sr_living_metal_add = 500000
+    country_resource_max_sr_dark_matter_add = 500000
+    country_resource_max_sr_zro_add = 500000
+    country_resource_max_nanites_add = 500000
+    country_resource_max_minor_artifacts_add = 500000
+    country_resource_max_astral_threads_add = 500000
+
+    starbase_shipyard_build_speed_mult = 5.0
+    planet_pop_assembly_mult = 5.0
+    all_technology_research_speed = 5.0
+    planet_building_build_speed_mult = 5.0
+    ships_upkeep_mult = -0.5
+    planet_districts_cost_mult = -0.5
+    planet_buildings_cost_mult = -0.5
+
+    country_unity_produces_mult = 5.0
+    country_nanites_produces_mult = 5.0
+    country_influence_produces_mult = 5.0
+    planet_jobs_produces_mult = 5.0
+    planet_researchers_produces_mult = 5.0
+    planet_metallurgists_produces_mult = 5.0
+    planet_artisans_produces_mult = 5.0
+    planet_miners_produces_mult = 5.0
+    planet_technician_produces_mult = 5.0
+    planet_farmers_produces_mult = 5.0
+    planet_buildings_upkeep_mult = -0.30
+    planet_districts_upkeep_mult = -0.30
+    ship_weapon_damage = 5.0
+    ship_fire_rate_mult = 5.0
+    # 射程封顶 +20%（原因见 1 档 xiaohui_love_1 的注释）
+    ship_weapon_range_mult = 0.20
+    ship_hull_mult = 5.0
+    ship_armor_mult = 5.0
+    ship_shield_mult = 5.0
+    ship_shield_regen_add_perc = 5.0
+    ship_armor_regen_add_perc = 5.0
+    ship_accuracy_add = 0.30
+    ship_tracking_add = 30
+    ship_evasion_add = 30
+    ship_speed_mult = 2.0
+    ship_ftl_jumpdrive_range_mult = 3.0
+    country_naval_cap_mult = 5.0
+    country_starbase_capacity_add = 6
+    empire_size_mult = -0.10
+    country_edict_fund_add = 300
+    planet_stability_add = 25
+    leader_skill_add = 2
+
+    # 游牧（Nomads DLC）：驿站与后勤舰的库存上限
+    starbase_stockpile_capacity_mult = 2.0
+    shipsize_nomads_constructor_stockpile_capacity_mult = 2.0
+    shipsize_nomads_engineer_vessel_stockpile_capacity_mult = 2.0
+}
+
+# 10倍爱：每种资源上限 +1,000,000
+xiaohui_love_10 = {
+    country_resource_max_energy_add = 1000000
+    country_resource_max_minerals_add = 1000000
+    country_resource_max_food_add = 1000000
+    country_resource_max_alloys_add = 1000000
+    country_resource_max_consumer_goods_add = 1000000
+
+    country_resource_max_volatile_motes_add = 1000000
+    country_resource_max_exotic_gases_add = 1000000
+    country_resource_max_rare_crystals_add = 1000000
+
+    country_resource_max_sr_living_metal_add = 1000000
+    country_resource_max_sr_dark_matter_add = 1000000
+    country_resource_max_sr_zro_add = 1000000
+    country_resource_max_nanites_add = 1000000
+    country_resource_max_minor_artifacts_add = 1000000
+    country_resource_max_astral_threads_add = 1000000
+
+    starbase_shipyard_build_speed_mult = 10.0
+    planet_pop_assembly_mult = 10.0
+    all_technology_research_speed = 10.0
+    planet_building_build_speed_mult = 10.0
+    ships_upkeep_mult = -0.9
+    planet_districts_cost_mult = -0.9
+    planet_buildings_cost_mult = -0.9
+
+    country_unity_produces_mult = 10.0
+    country_nanites_produces_mult = 10.0
+    country_influence_produces_mult = 10.0
+    planet_jobs_produces_mult = 10.0
+    planet_researchers_produces_mult = 10.0
+    planet_metallurgists_produces_mult = 10.0
+    planet_artisans_produces_mult = 10.0
+    planet_miners_produces_mult = 10.0
+    planet_technician_produces_mult = 10.0
+    planet_farmers_produces_mult = 10.0
+    planet_buildings_upkeep_mult = -0.60
+    planet_districts_upkeep_mult = -0.60
+    ship_weapon_damage = 10.0
+    ship_fire_rate_mult = 10.0
+    # 射程封顶 +30%（原因见 1 档 xiaohui_love_1 的注释）
+    ship_weapon_range_mult = 0.30
+    ship_hull_mult = 10.0
+    ship_armor_mult = 10.0
+    ship_shield_mult = 10.0
+    ship_shield_regen_add_perc = 10.0
+    ship_armor_regen_add_perc = 10.0
+    ship_accuracy_add = 0.50
+    ship_tracking_add = 50
+    ship_evasion_add = 50
+    ship_speed_mult = 5.0
+    ship_ftl_jumpdrive_range_mult = 6.0
+    ship_jumpdrive_cooldown_mult = -0.25
+    country_naval_cap_mult = 10.0
+    country_starbase_capacity_add = 10
+    empire_size_mult = -0.15
+    country_edict_fund_add = 600
+    planet_stability_add = 40
+    leader_skill_add = 3
+
+    # 游牧（Nomads DLC）：驿站与后勤舰的库存上限
+    starbase_stockpile_capacity_mult = 3.0
+    shipsize_nomads_constructor_stockpile_capacity_mult = 3.0
+    shipsize_nomads_engineer_vessel_stockpile_capacity_mult = 3.0
+}
+
+# 100倍爱：每种资源上限 +10,000,000
+xiaohui_love_100 = {
+    country_resource_max_energy_add = 10000000
+    country_resource_max_minerals_add = 10000000
+    country_resource_max_food_add = 10000000
+    country_resource_max_alloys_add = 10000000
+    country_resource_max_consumer_goods_add = 10000000
+
+    country_resource_max_volatile_motes_add = 10000000
+    country_resource_max_exotic_gases_add = 10000000
+    country_resource_max_rare_crystals_add = 10000000
+
+    country_resource_max_sr_living_metal_add = 10000000
+    country_resource_max_sr_dark_matter_add = 10000000
+    country_resource_max_sr_zro_add = 10000000
+    country_resource_max_nanites_add = 10000000
+    country_resource_max_minor_artifacts_add = 10000000
+    country_resource_max_astral_threads_add = 10000000
+
+    starbase_shipyard_build_speed_mult = 100.0
+    planet_pop_assembly_mult = 100.0
+    all_technology_research_speed = 100.0
+    planet_building_build_speed_mult = 100.0
+    ships_upkeep_mult = -0.99
+    planet_districts_cost_mult = -0.99
+    planet_buildings_cost_mult = -0.99
+
+    country_unity_produces_mult = 100.0
+    country_nanites_produces_mult = 100.0
+    country_influence_produces_mult = 100.0
+    planet_jobs_produces_mult = 100.0
+    planet_researchers_produces_mult = 100.0
+    planet_metallurgists_produces_mult = 100.0
+    planet_artisans_produces_mult = 100.0
+    planet_miners_produces_mult = 100.0
+    planet_technician_produces_mult = 100.0
+    planet_farmers_produces_mult = 100.0
+    planet_buildings_upkeep_mult = -0.90
+    planet_districts_upkeep_mult = -0.90
+    ship_weapon_damage = 100.0
+    ship_fire_rate_mult = 100.0
+    # 射程封顶 +50%（原因见 1 档 xiaohui_love_1 的注释）
+    ship_weapon_range_mult = 0.50
+    ship_hull_mult = 100.0
+    ship_armor_mult = 100.0
+    ship_shield_mult = 100.0
+    ship_shield_regen_add_perc = 100.0
+    ship_armor_regen_add_perc = 100.0
+    ship_accuracy_add = 0.70
+    ship_tracking_add = 70
+    ship_evasion_add = 70
+    ship_speed_mult = 20.0
+    ship_ftl_jumpdrive_range_mult = 20.0
+    ship_jumpdrive_cooldown_mult = -0.50
+    country_naval_cap_mult = 100.0
+    country_starbase_capacity_add = 16
+    empire_size_mult = -0.30
+    country_edict_fund_add = 1500
+    planet_stability_add = 60
+    leader_skill_add = 4
+
+    # 游牧（Nomads DLC）：驿站与后勤舰的库存上限
+    starbase_stockpile_capacity_mult = 5.0
+    shipsize_nomads_constructor_stockpile_capacity_mult = 5.0
+    shipsize_nomads_engineer_vessel_stockpile_capacity_mult = 5.0
+}
+
+# 1000倍爱：每种资源上限 +100,000,000（永恒之火）
+xiaohui_love_1000 = {
+    country_resource_max_energy_add = 100000000
+    country_resource_max_minerals_add = 100000000
+    country_resource_max_food_add = 100000000
+    country_resource_max_alloys_add = 100000000
+    country_resource_max_consumer_goods_add = 100000000
+
+    country_resource_max_volatile_motes_add = 100000000
+    country_resource_max_exotic_gases_add = 100000000
+    country_resource_max_rare_crystals_add = 100000000
+
+    country_resource_max_sr_living_metal_add = 100000000
+    country_resource_max_sr_dark_matter_add = 100000000
+    country_resource_max_sr_zro_add = 100000000
+    country_resource_max_nanites_add = 100000000
+    country_resource_max_minor_artifacts_add = 100000000
+    country_resource_max_astral_threads_add = 100000000
+
+    starbase_shipyard_build_speed_mult = 1000.0
+    planet_pop_assembly_mult = 1000.0
+    all_technology_research_speed = 1000.0
+    planet_building_build_speed_mult = 1000.0
+    ships_upkeep_mult = -0.999
+    planet_districts_cost_mult = -0.999
+    planet_buildings_cost_mult = -0.999
+
+    country_unity_produces_mult = 1000.0
+    country_nanites_produces_mult = 1000.0
+    country_influence_produces_mult = 1000.0
+    planet_jobs_produces_mult = 1000.0
+    planet_researchers_produces_mult = 1000.0
+    planet_metallurgists_produces_mult = 1000.0
+    planet_artisans_produces_mult = 1000.0
+    planet_miners_produces_mult = 1000.0
+    planet_technician_produces_mult = 1000.0
+    planet_farmers_produces_mult = 1000.0
+    planet_buildings_upkeep_mult = -0.99
+    planet_districts_upkeep_mult = -0.99
+    ship_weapon_damage = 1000.0
+    ship_fire_rate_mult = 1000.0
+    # 射程封顶 +80%（原因见 1 档 xiaohui_love_1 的注释）
+    ship_weapon_range_mult = 0.80
+    ship_hull_mult = 1000.0
+    ship_armor_mult = 1000.0
+    ship_shield_mult = 1000.0
+    ship_shield_regen_add_perc = 1000.0
+    ship_armor_regen_add_perc = 1000.0
+    ship_accuracy_add = 0.90
+    ship_tracking_add = 90
+    ship_evasion_add = 90
+    ship_speed_mult = 50.0
+    ship_ftl_jumpdrive_range_mult = 50.0
+    ship_jumpdrive_cooldown_mult = -0.75
+    country_naval_cap_mult = 1000.0
+    country_starbase_capacity_add = 25
+    empire_size_mult = -0.50
+    country_edict_fund_add = 3000
+    planet_stability_add = 80
+    leader_skill_add = 5
+
+    # 游牧（Nomads DLC）：驿站与后勤舰的库存上限
+    starbase_stockpile_capacity_mult = 10.0
+    shipsize_nomads_constructor_stockpile_capacity_mult = 10.0
+    shipsize_nomads_engineer_vessel_stockpile_capacity_mult = 10.0
+}
+
+
+# ==========================================
+# 小灰 100% 修饰符 - 互动和剧情 BUFF
+# ==========================================
+
+# 小灰的共鸣（交谈后获得）
+xiaohui_communion = {
+    all_technology_research_speed = 0.1
+    pop_happiness = 0.05
+    country_unity_produces_mult = 0.1
+}
+
+# 小灰的记忆解锁（记忆碎片完成后）
+xiaohui_memory_unlocked = {
+    country_resource_max_nanites_add = 50000
+    ship_anomaly_generation_chance_mult = 0.2
+    science_ship_survey_speed = 0.3
+}
+
+# 小灰的羁绊（危机合作解决）
+xiaohui_bond_strong = {
+    ship_fire_rate_mult = 0.15
+    ship_hull_mult = 0.15
+    army_morale = 0.2
+    diplo_weight_mult = 0.1
+}
+
+# 小灰的独立（危机独立解决）
+xiaohui_independence = {
+    pop_government_ethic_attraction = 0.1
+    # 4.5 无行政容量：改用帝国规模乘数（负数 = 规模更小）
+    empire_size_mult = -0.05
+    leader_skill_add = 1
+}
+
+# 小灰的融合（最终觉醒选项A）
+xiaohui_fusion = {
+    country_resource_max_energy_add = 2000000
+    country_resource_max_minerals_add = 2000000
+    country_resource_max_food_add = 2000000
+    country_resource_max_alloys_add = 2000000
+    country_resource_max_consumer_goods_add = 2000000
+    country_resource_max_nanites_add = 500000
+    starbase_shipyard_build_speed_mult = 50.0
+    planet_pop_assembly_mult = 50.0
+    all_technology_research_speed = 50.0
+    planet_building_build_speed_mult = 50.0
+    ship_weapon_damage = 0.5
+    ship_hull_mult = 0.5
+}
+
+# 小灰的守护（最终觉醒选项B）
+xiaohui_guardian = {
+    pop_happiness = 0.2
+    country_unity_produces_mult = 0.3
+    leader_skill_add = 2
+    diplo_weight_mult = 0.3
+    empire_size_mult = -0.05
+}
+
+# 小灰的释放（最终觉醒选项C）
+xiaohui_released = {
+    country_influence_produces_mult = 0.5
+    planet_pop_assembly_mult = 0.2
+    planet_stability_add = 10
+    country_claim_influence_cost_mult = -0.3
+}
+
+# ==========================================
+# 小灰 100% 修饰符 - 任务/成就 BUFF
+# ==========================================
+
+# 纳米研究完成
+objective_nanite_research_complete = {
+    all_technology_research_speed = 0.2
+    country_nanites_produces_mult = 0.3
+}
+
+# 纳米舰队完成
+objective_nanite_fleet_complete = {
+    ship_weapon_damage = 0.25
+    ship_fire_rate_mult = 0.2
+    ships_upkeep_mult = -0.1
+}
+
+# 纳米建筑完成
+objective_nanite_buildings_complete = {
+    planet_buildings_produces_mult = 0.2
+    planet_buildings_upkeep_mult = -0.15
+}
+
+# 小灰的记忆完成
+objective_gray_memory_complete = {
+    ship_anomaly_generation_chance_mult = 0.3
+    science_ship_survey_speed = 0.4
+    country_resource_max_nanites_add = 100000
+}
+
+# 最终觉醒完成
+objective_final_awakening_complete = {
+    country_unity_produces_mult = 0.3
+    leader_skill_add = 2
+    diplo_weight_mult = 0.2
+}
+
+# 纳米大师成就
+achievement_nanite_master_complete = {
+    all_technology_research_speed = 0.15
+    country_nanites_produces_mult = 0.25
+    country_resource_max_nanites_add = 200000
+}
+
+# 纳米帝国成就
+achievement_nanite_empire_complete = {
+    country_nanites_produces_mult = 0.5
+    country_resource_max_nanites_add = 500000
+    country_nanites_produces_mult = 0.3
+}
+
+# 小灰的伴侣成就
+achievement_gray_partner_complete = {
+    pop_happiness = 0.15
+    country_unity_produces_mult = 0.2
+    leader_skill_add = 1
+}
+
+# 纳米舰队司令成就
+achievement_nanite_admiral_complete = {
+    ship_weapon_damage = 0.3
+    ship_fire_rate_mult = 0.25
+    ship_hull_mult = 0.2
+    ship_evasion_mult = 0.15
+}
+
+# 纳米建筑师成就
+achievement_nanite_architect_complete = {
+    planet_buildings_produces_mult = 0.25
+    planet_buildings_upkeep_mult = -0.2
+}
+
+# ==========================================
+# 小灰 100% 修饰符 - 危机事件 BUFF
+# ==========================================
+
+# 纳米风暴稳定
+xiaohui_nanostorm_stable = {
+    country_nanites_produces_mult = 0.2
+    planet_stability_add = 5
+}
+
+# 纳米风暴利用
+xiaohui_nanostorm_utilized = {
+    planet_metallurgists_produces_mult = 0.25
+    planet_miners_produces_mult = 0.15
+}
+
+# 纳米入侵击败
+xiaohui_nanoinvasion_defeated = {
+    ship_weapon_damage = 0.15
+    army_morale = 0.2
+    country_resource_max_nanites_add = 50000
+}
+
+# 纳米入侵谈判
+xiaohui_nanoinvasion_negotiated = {
+    diplo_weight_mult = 0.15
+    # 4.5 已不存在 country_trade_attractiveness（写了也无效），改用贸易产出。
+    country_trade_produces_mult = 0.1
+    country_resource_max_nanites_add = 25000
+}
+
+# 纳米融合促进
+xiaohui_nanofusion_promoted = {
+    planet_pop_assembly_mult = 0.5
+    country_nanites_produces_mult = 0.15
+}
+
+# 纳米融合观察
+xiaohui_nanofusion_observed = {
+    all_technology_research_speed = 0.1
+    country_nanites_produces_mult = 0.1
+}
+
+# 纳米回声追踪
+xiaohui_nanoecho_traced = {
+    ship_sensor_range_add = 0.3
+    ship_hyperlane_range_add = 0.2
+    country_resource_max_astral_threads_add = 50000
+}
+
+# 纳米回声屏蔽
+xiaohui_nanoecho_blocked = {
+    planet_stability_add = 10
+    pop_government_ethic_attraction = 0.1
+}
+
+# 纳米危机（危机事件期间生效，结算后移除）
+xiaohui_nanite_crisis = {
+    country_nanites_produces_mult = -0.5
+    all_technology_research_speed = -0.3
+    country_unity_produces_mult = -0.25
+    planet_stability_add = -10
+    planet_pop_assembly_mult = -0.5
+    ship_weapon_damage = -0.25
+    ship_armor_mult = -0.2
+    ship_shield_add = -50
+}
+
+# ==========================================
+# 羁绊等级修正（由国家变量 xiaohui_bond 驱动，0~100）
+# 初识 / 共鸣 / 羁绊 / 深情 / 永恒
+# ==========================================
+xiaohui_bond_1 = {
+    country_unity_produces_mult = 0.05
+}
+
+xiaohui_bond_2 = {
+    country_unity_produces_mult = 0.10
+    country_nanites_produces_mult = 0.05
+}
+
+xiaohui_bond_3 = {
+    country_unity_produces_mult = 0.15
+    country_nanites_produces_mult = 0.10
+    all_technology_research_speed = 0.05
+}
+
+xiaohui_bond_4 = {
+    country_unity_produces_mult = 0.20
+    country_nanites_produces_mult = 0.15
+    all_technology_research_speed = 0.10
+    planet_stability_add = 5
+}
+
+xiaohui_bond_5 = {
+    country_unity_produces_mult = 0.25
+    country_nanites_produces_mult = 0.20
+    all_technology_research_speed = 0.15
+    planet_stability_add = 10
+    leader_skill_add = 1
+}
+
+# 永恒之约：最终觉醒时羁绊达到"深情"以上的额外礼物
+xiaohui_eternal_bond = {
+    country_nanites_produces_mult = 0.25
+    all_technology_research_speed = 0.15
+    planet_stability_add = 5
+    country_resource_max_nanites_add = 500000
+}
+
+# ==========================================
+# 纳米危机惩罚（按馈赠档位分三档：档位越高，危机惩罚越重）
+# ==========================================
+xiaohui_nanite_crisis_1 = {
+    country_nanites_produces_mult = -0.25
+    all_technology_research_speed = -0.15
+    country_unity_produces_mult = -0.10
+    planet_stability_add = -5
+    planet_pop_assembly_mult = -0.25
+    ship_weapon_damage = -0.10
+    ship_armor_mult = -0.10
+    ship_shield_add = -25
+}
+
+xiaohui_nanite_crisis_2 = {
+    country_nanites_produces_mult = -0.50
+    all_technology_research_speed = -0.30
+    country_unity_produces_mult = -0.25
+    planet_stability_add = -10
+    planet_pop_assembly_mult = -0.50
+    ship_weapon_damage = -0.25
+    ship_armor_mult = -0.20
+    ship_shield_add = -50
+}
+
+xiaohui_nanite_crisis_3 = {
+    country_nanites_produces_mult = -0.75
+    all_technology_research_speed = -0.45
+    country_unity_produces_mult = -0.40
+    planet_stability_add = -15
+    planet_pop_assembly_mult = -0.75
+    ship_weapon_damage = -0.40
+    ship_armor_mult = -0.35
+    ship_shield_add = -100
+}
+
+# ==========================================
+# ==========================================
+# 灰蛊风暴强化档位（天灾随爱意档位走 1x/5x/10x/100x/1000x，并额外偏狠一档）
+# 由 xiaohui_tempest_apply_rage 挂到灰蛊风暴国家上。
+# 玩家在 1000x 拿 +100000%，风暴拿 +500000%（更狠），所以大额馈赠仍有代价。
+# ==========================================
+xiaohui_tempest_rage_0 = {
+    ship_weapon_damage = 1
+    ship_fire_rate_mult = 1
+    # 射程同样封顶：天灾舰船也会因为射程过高而在战斗区域边缘空转
+    # （方舟舰 T 槽同理），因此五档与玩家侧共用 0.10 / 0.20 / 0.30 / 0.50 / 0.80 的曲线。
+    ship_weapon_range_mult = 0.10
+    ship_hull_mult = 1
+    ship_armor_mult = 1
+    ship_shield_mult = 1
+    ship_shield_regen_add_perc = 1
+    ship_armor_regen_add_perc = 1
+    ship_speed_mult = 2
+    ship_evasion_add = 20
+    ship_tracking_add = 15
+}
+
+xiaohui_tempest_rage_1 = {
+    ship_weapon_damage = 8
+    ship_fire_rate_mult = 8
+    ship_weapon_range_mult = 0.20
+    ship_hull_mult = 8
+    ship_armor_mult = 8
+    ship_shield_mult = 8
+    ship_shield_regen_add_perc = 8
+    ship_armor_regen_add_perc = 8
+    ship_speed_mult = 4
+    ship_evasion_add = 40
+    ship_tracking_add = 30
+}
+
+xiaohui_tempest_rage_2 = {
+    ship_weapon_damage = 20
+    ship_fire_rate_mult = 20
+    ship_weapon_range_mult = 0.30
+    ship_hull_mult = 20
+    ship_armor_mult = 20
+    ship_shield_mult = 20
+    ship_shield_regen_add_perc = 20
+    ship_armor_regen_add_perc = 20
+    ship_speed_mult = 6
+    ship_evasion_add = 60
+    ship_tracking_add = 45
+}
+
+xiaohui_tempest_rage_3 = {
+    ship_weapon_damage = 300
+    ship_fire_rate_mult = 300
+    ship_weapon_range_mult = 0.50
+    ship_hull_mult = 300
+    ship_armor_mult = 300
+    ship_shield_mult = 300
+    ship_shield_regen_add_perc = 300
+    ship_armor_regen_add_perc = 300
+    ship_speed_mult = 8
+    ship_evasion_add = 80
+    ship_tracking_add = 60
+}
+
+xiaohui_tempest_rage_4 = {
+    ship_weapon_damage = 5000
+    ship_fire_rate_mult = 5000
+    ship_weapon_range_mult = 0.80
+    ship_hull_mult = 5000
+    ship_armor_mult = 5000
+    ship_shield_mult = 5000
+    ship_shield_regen_add_perc = 5000
+    ship_armor_regen_add_perc = 5000
+    ship_speed_mult = 10
+    ship_evasion_add = 100
+    ship_tracking_add = 75
+}
+
+# ==========================================
+# 灰蛊风暴强化档位 · 挑战模式（模式 1）专用
+# 与上面五档一一对应，但所有"乘算"战斗数值一律 ×5（更凶），
+# 机动/闪避/追踪三项保持与原版相同（只加乘算强度，不改机动性）。
+# 由 xiaohui_tempest_apply_rage 在模式 1 时择一挂载。
+# ==========================================
+xiaohui_tempest_rage_challenge_0 = {
+    ship_weapon_damage = 5
+    ship_fire_rate_mult = 5
+    # 挑战模式：射程比普通档略高一点（+15%），但一样封顶，避免 T 槽失效
+    ship_weapon_range_mult = 0.15
+    ship_hull_mult = 5
+    ship_armor_mult = 5
+    ship_shield_mult = 5
+    ship_shield_regen_add_perc = 5
+    ship_armor_regen_add_perc = 5
+    ship_speed_mult = 2
+    ship_evasion_add = 20
+    ship_tracking_add = 15
+}
+
+xiaohui_tempest_rage_challenge_1 = {
+    ship_weapon_damage = 40
+    ship_fire_rate_mult = 40
+    ship_weapon_range_mult = 0.30
+    ship_hull_mult = 40
+    ship_armor_mult = 40
+    ship_shield_mult = 40
+    ship_shield_regen_add_perc = 40
+    ship_armor_regen_add_perc = 40
+    ship_speed_mult = 4
+    ship_evasion_add = 40
+    ship_tracking_add = 30
+}
+
+xiaohui_tempest_rage_challenge_2 = {
+    ship_weapon_damage = 100
+    ship_fire_rate_mult = 100
+    ship_weapon_range_mult = 0.45
+    ship_hull_mult = 100
+    ship_armor_mult = 100
+    ship_shield_mult = 100
+    ship_shield_regen_add_perc = 100
+    ship_armor_regen_add_perc = 100
+    ship_speed_mult = 6
+    ship_evasion_add = 60
+    ship_tracking_add = 45
+}
+
+xiaohui_tempest_rage_challenge_3 = {
+    ship_weapon_damage = 1500
+    ship_fire_rate_mult = 1500
+    ship_weapon_range_mult = 0.75
+    ship_hull_mult = 1500
+    ship_armor_mult = 1500
+    ship_shield_mult = 1500
+    ship_shield_regen_add_perc = 1500
+    ship_armor_regen_add_perc = 1500
+    ship_speed_mult = 8
+    ship_evasion_add = 80
+    ship_tracking_add = 60
+}
+
+xiaohui_tempest_rage_challenge_4 = {
+    ship_weapon_damage = 25000
+    ship_fire_rate_mult = 25000
+    ship_weapon_range_mult = 1.20
+    ship_hull_mult = 25000
+    ship_armor_mult = 25000
+    ship_shield_mult = 25000
+    ship_shield_regen_add_perc = 25000
+    ship_armor_regen_add_perc = 25000
+    ship_speed_mult = 10
+    ship_evasion_add = 100
+    ship_tracking_add = 75
+}
+
