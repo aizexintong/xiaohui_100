@@ -1,0 +1,40 @@
+# ==========================================
+# 小灰100% - 通用脚本化触发器
+# ==========================================
+# 统一识别小灰的所有存在形态，避免只靠「gray 类型国家是否存在」判断：
+#   · 原版 graygoo.499 建立的 gray 类型国家（外交阶段）
+#   · 玩家麾下的官员领袖（gray_leader 标记 / leader_trait_governor_gray 特性）
+#   · 纳米战舰（gray_warship_active 国家标记 / graygoo_mothership 舰体）
+#   · 纳米陆军（gray_army_active 国家标记 / gray_army 陆军类型）
+#   · 本 MOD 在确认获得后写入的永久标记 xiaohui_gray_obtained
+#
+# 为什么需要它：
+#   Distant Stars 的 gray 国家只在外交接触期间存在；玩家招募小灰后，
+#   小灰会变成领袖 / 战舰 / 陆军，gray 国家随之消失。
+#   旧脚本只用 any_country = { is_country_type = gray } 判断「已获得小灰」，
+#   招募后立即变为假，导致记忆链、危机、天灾排程与最终觉醒永久卡死，
+#   同时保底事件 100.17 会反复弹出并重建小灰，覆盖玩家已有的那份。
+# ==========================================
+
+xiaohui_has_gray = {
+	OR = {
+		# 本 MOD 确认获得后写入的永久标记
+		has_country_flag = xiaohui_gray_obtained
+		# 原版外交阶段：gray 国家仍存在
+		any_country = { is_country_type = gray }
+		# 原版 create_gray_official：官员领袖
+		has_country_flag = gray_official_active
+		any_owned_leader = {
+			OR = {
+				has_leader_flag = gray_leader
+				has_trait = leader_trait_governor_gray
+			}
+		}
+		# 原版 create_gray_warship：纳米战舰
+		has_country_flag = gray_warship_active
+		any_owned_ship = { is_ship_size = graygoo_mothership }
+		# 原版 create_gray_army：纳米陆军
+		has_country_flag = gray_army_active
+		any_owned_army = { army_type = gray_army }
+	}
+}

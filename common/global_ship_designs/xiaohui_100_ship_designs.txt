@@ -385,5 +385,5 @@ ship_design = {
 	required_component = "NANO_THRUSTER_1"
 	required_component = "NANO_SENSOR_1"
 	required_component = "HYPER_DRIVE_3"
-	required_component = "COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_BASIC"
 }

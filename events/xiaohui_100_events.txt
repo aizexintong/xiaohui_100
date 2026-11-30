@@ -36,7 +36,7 @@ country_event = {
 
 		xiaohui_update_bond = yes
 		# 先选「故事模式」（xiaohui_100.24），再由该事件按所选模式触发六档抉择（xiaohui_100.1）
-		country_event = { id = xiaohui_100.24 days = -1 }
+		country_event = { id = xiaohui_100.24 }
 	}
 }
 
@@ -47,7 +47,7 @@ country_event = {
 #   · 挑战：灾难更强，且一份馈赠都不发；
 #   · 均衡：一切照旧；
 #   · 登神：馈赠照旧，但天灾永远不会发生。
-# 三个选项都必须接着触发 xiaohui_100.1（沿用原来的 days = -1），否则流程会断在这里。
+# 三个选项都必须接着触发 xiaohui_100.1（立即触发，不写 days），否则流程会断在这里。
 # ==========================================
 country_event = {
 	id = xiaohui_100.24
@@ -66,21 +66,21 @@ country_event = {
 	option = {
 		name = xiaohui_100.24.a
 		set_variable = { which = xiaohui_mode value = 1 }
-		country_event = { id = xiaohui_100.1 days = -1 }
+		country_event = { id = xiaohui_100.1 }
 	}
 
 	# 均衡：维持现状（默认）
 	option = {
 		name = xiaohui_100.24.b
 		set_variable = { which = xiaohui_mode value = 0 }
-		country_event = { id = xiaohui_100.1 days = -1 }
+		country_event = { id = xiaohui_100.1 }
 	}
 
 	# 登神：馈赠照旧，天灾永不降临
 	option = {
 		name = xiaohui_100.24.c
 		set_variable = { which = xiaohui_mode value = 2 }
-		country_event = { id = xiaohui_100.1 days = -1 }
+		country_event = { id = xiaohui_100.1 }
 	}
 }
 
@@ -379,6 +379,9 @@ country_event = {
 		remove_modifier = xiaohui_love_10
 		remove_modifier = xiaohui_love_100
 		remove_modifier = xiaohui_love_1000
+		# 放弃全部加成后，天灾档位必须同步归零：
+		# 否则玩家已经失去所有祝福，却仍要面对 1000x 档位强度的天灾。
+		set_variable = { which = xiaohui_tier value = 0 }
 		
 		add_resource = { unity = 5000 }
 	}
@@ -462,7 +465,7 @@ country_event = {
 		has_country_flag = xiaohui_100_mod_active
 		has_country_flag = xiaohui_lgate_processed
 		# 必须先收获小灰，记忆剧情才会开始
-		any_country = { is_country_type = gray }
+		xiaohui_has_gray = yes
 		NOT = { has_country_flag = xiaohui_memory_chain_started }
 	}
 
@@ -590,7 +593,7 @@ country_event = {
 		has_country_flag = xiaohui_100_mod_active
 		has_country_flag = xiaohui_lgate_processed
 		# 灾难必须发生在"已经收获小灰"之后
-		any_country = { is_country_type = gray }
+		xiaohui_has_gray = yes
 		NOT = { has_country_flag = xiaohui_crisis_triggered }
 	}
 
@@ -611,7 +614,16 @@ country_event = {
 			add_modifier = { modifier = "xiaohui_nanite_crisis_1" days = -1 }
 		}
 		# 全天灾：投入被强化的原版灰蛊风暴（并额外在首都直接投放一支）
-		xiaohui_unleash_tempest_full = yes
+		# 百年风暴只借用本事件的叙事与惩罚，不在这里重复投放全天灾舰队
+		# （否则百年风暴与全天灾会在同一天叠加两套舰队）。
+		# 标记由 xiaohui_doom_unleash_storm 以 1 天限时标记传入，这里读取后立即清除。
+		if = {
+			limit = { has_country_flag = xiaohui_storm_narrative_only }
+			remove_country_flag = xiaohui_storm_narrative_only
+		}
+		else = {
+			xiaohui_unleash_tempest_full = yes
+		}
 		xiaohui_add_bond = { AMOUNT = 5 }
 		log = xiaohui_100_log_crisis
 	}
@@ -717,7 +729,7 @@ country_event = {
 		is_ai = no
 		has_country_flag = xiaohui_100_mod_active
 		has_country_flag = xiaohui_lgate_processed
-		any_country = { is_country_type = gray }
+		xiaohui_has_gray = yes
 		has_country_flag = xiaohui_memory_chain_started
 		has_country_flag = xiaohui_crisis_resolved
 		NOT = { has_country_flag = xiaohui_awakening_wait }
@@ -1048,7 +1060,12 @@ country_event = {
 		is_ai = no
 		has_country_flag = xiaohui_100_mod_active
 		has_country_flag = xiaohui_lgate_processed
-		has_technology = tech_nano_sensors_1
+		# 走纳米科技线可以提前解锁；若玩家没研究纳米传感器，
+		# 记忆事件链开始后也会出现，避免这部分内容永远看不到。
+		OR = {
+			has_technology = tech_nano_sensors_1
+			has_country_flag = xiaohui_memory_chain_started
+		}
 		NOT = { has_country_flag = xiaohui_nanoecho_triggered }
 	}
 
@@ -1123,7 +1140,7 @@ country_event = {
 		has_country_flag = xiaohui_100_mod_active
 		has_country_flag = xiaohui_lgate_processed
 		# 只在已经收获小灰之后才补触发记忆链
-		any_country = { is_country_type = gray }
+		xiaohui_has_gray = yes
 		NOT = { has_country_flag = xiaohui_memory_chain_started }
 	}
 
@@ -1151,7 +1168,7 @@ country_event = {
 		is_ai = no
 		has_country_flag = xiaohui_100_mod_active
 		has_country_flag = xiaohui_lgate_processed
-		any_country = { is_country_type = gray }
+		xiaohui_has_gray = yes
 		NOT = { has_country_flag = xiaohui_doom_chain_started }
 	}
 
@@ -1203,7 +1220,7 @@ country_event = {
 		is_ai = no
 		has_country_flag = xiaohui_100_mod_active
 		has_country_flag = xiaohui_lgate_processed
-		any_country = { is_country_type = gray }
+		xiaohui_has_gray = yes
 		has_country_flag = xiaohui_memory_chain_started
 		NOT = { has_country_flag = xiaohui_final_awakening }
 		NOT = { has_country_flag = xiaohui_awakening_pending }
@@ -1352,7 +1369,7 @@ country_event = {
 		is_ai = no
 		has_country_flag = xiaohui_100_mod_active
 		has_country_flag = xiaohui_lgate_processed
-		any_country = { is_country_type = gray }
+		xiaohui_has_gray = yes
 		NOT = { has_country_flag = xiaohui_memory_chain_started }
 	}
 
@@ -1384,7 +1401,7 @@ country_event = {
 		# 这里再确认一次 L 星门确实已经开启（l_cluster_opened 是原版 L 星门开启时设置），
 		# 避免老存档继续在星门开启前弹「小灰跑到首都」。
 		has_global_flag = l_cluster_opened
-		NOT = { any_country = { is_country_type = gray } }
+		NOT = { xiaohui_has_gray = yes }
 		# 【v6.9.0 修复：反复触发】
 		# 本事件原本没有任何冷却：年度随机池（权重 40）每年都可能再抽到它，
 		# 「寻找灰风」决议每 90 天也能再叫一次，于是「小灰跑到首都」会一年又一年
@@ -1435,10 +1452,16 @@ country_event = {
 		hidden_effect = {
 			xiaohui_add_bond = { AMOUNT = 8 }
 			# 原版获取链：graygoo.401 -> ... -> graygoo.499（创建灰风）
-			# 幂等防护：若小灰（gray 类型国家）已存在，就绝不再触发第二次，
-			# 否则会出现两个小灰（决策「寻找灰风」也是同一条链）。
+			# 幂等防护：若小灰已经以任何形态存在（gray 国家 / 官员 / 战舰 / 陆军），
+			# 就绝不再触发第二次，否则会出现两个小灰
+			# （决策「寻找灰风」也是同一条链）。
+			# 注意：这里不要提前写入 xiaohui_gray_obtained。
+			# 此刻小灰可能还没有真正加入（原版 401→499 对话链可能被玩家中途关闭），
+			# 提前写标记会让记忆链在没有小灰的情况下启动，并永久挡住决议重试。
+			# 真正的永久标记由 xiaohui_gray_portrait.1/.2 在检测到领袖时写入；
+			# 战舰/陆军形态则由原版 gray_warship_active / gray_army_active 标记覆盖。
 			if = {
-				limit = { NOT = { any_country = { is_country_type = gray } } }
+				limit = { NOT = { xiaohui_has_gray = yes } }
 				if = {
 					limit = { NOT = { has_global_flag = xiaohui_gray_chain_fired } }
 					set_global_flag = xiaohui_gray_chain_fired
@@ -1484,7 +1507,7 @@ country_event = {
 		is_ai = no
 		has_country_flag = xiaohui_100_mod_active
 		has_country_flag = xiaohui_lgate_processed
-		any_country = { is_country_type = gray }
+		xiaohui_has_gray = yes
 		# 登神模式（模式 2）：旧存档里可能还留着本事件，一样拦下（未设置按 0 处理）
 		NOT = {
 			AND = {
@@ -1519,7 +1542,7 @@ country_event = {
 		is_ai = no
 		has_country_flag = xiaohui_100_mod_active
 		has_country_flag = xiaohui_lgate_processed
-		any_country = { is_country_type = gray }
+		xiaohui_has_gray = yes
 		NOT = { has_country_flag = xiaohui_crisis_triggered }
 		# 登神模式（模式 2）：旧存档里可能还留着本事件，一样拦下
 		NOT = {
@@ -1555,7 +1578,7 @@ country_event = {
 		is_ai = no
 		has_country_flag = xiaohui_100_mod_active
 		has_country_flag = xiaohui_lgate_processed
-		any_country = { is_country_type = gray }
+		xiaohui_has_gray = yes
 		# 登神模式（模式 2）：旧存档里可能还留着本事件，一样拦下
 		NOT = {
 			AND = {
@@ -1590,7 +1613,7 @@ country_event = {
 		is_ai = no
 		has_country_flag = xiaohui_100_mod_active
 		has_country_flag = xiaohui_lgate_processed
-		any_country = { is_country_type = gray }
+		xiaohui_has_gray = yes
 		# 登神模式（模式 2）：本检查永不生效。
 		# 即使旧存档早已把本事件排进队列，或玩家中途改成模式 2，这里也会直接拦住。
 		# 变量未设置时按 0（均衡）处理，因此旧存档行为不变。
@@ -1724,7 +1747,7 @@ country_event = {
 		is_ai = no
 		has_country_flag = xiaohui_100_mod_active
 		has_country_flag = xiaohui_lgate_processed
-		any_country = { is_country_type = gray }
+		xiaohui_has_gray = yes
 		# 登神模式（模式 2）：本检查永不生效（未设置按 0 处理）
 		NOT = {
 			AND = {
@@ -1842,7 +1865,7 @@ country_event = {
 		is_ai = no
 		has_country_flag = xiaohui_100_mod_active
 		has_country_flag = xiaohui_lgate_processed
-		any_country = { is_country_type = gray }
+		xiaohui_has_gray = yes
 		# 登神模式（模式 2）：百年风暴永不降临（未设置按 0 处理）
 		NOT = {
 			AND = {

@@ -74,12 +74,12 @@
  achievement_nanite_architect_hint: "§GBuild 10 Nanite Research Labs, 10 Nanite Factories and 10 Nanite Power Cores§!"
  xiaohui_100_log_eternal: "§R[This.GetName]: Final awakening - the eternal bond has been reached§!"
  # ---- v6.2.0 additions: gift tiers / crisis tiers / nanite raiders / homeworld fallback ----
- xiaohui_gift_0_tt: "Affection tier: no bonus · Silver Echo — Moving Forward Together\n§GResearch / unity / nanites +0% | Job output +0% | No static modifier; buildings, weapons and technologies stay at vanilla default values.§!\n§GBuild / assembly / shipyard speed +0% | Building & district cost 0%§!\n§BShip damage / fire rate / range / hull / shields / armor +0% | Ship upkeep -0%§!\n§BJump range +0% | Naval capacity +0% | Stability +0 | Leader level +0§!\n§GEach resource cap +0 (the 14 resources are counted separately; all caps stay at vanilla defaults) | One-time gift: 200 influence and no resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 3 fleets | year 20 full Tempest - 3 fleets | Storm attack multiplier x1§!"
- xiaohui_gift_1_tt: "Affection tier 1x · Silver Echo — Pure Footsteps\n§GResearch / unity / nanites +100% | Job output +100%§!\n§GBuild / assembly / shipyard speed +100% | Building & district cost -10%§!\n§BShip damage / fire rate / range / hull / shields / armor +100% | Ship upkeep -10%§!\n§BJump range +100% | Naval capacity +100% | Stability +10 | Leader level +2§!\n§GEach resource cap +100,000 (each of the 14 resources is counted separately) | One-time gift: 10,000 of each of the 14 resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 2 fleets | year 20 full Tempest - 3 fleets | Storm attack multiplier x1§!"
- xiaohui_gift_2_tt: "Affection tier 5x · Silver Echo — Gentle Touch\n§GResearch / unity / nanites +500% | Job output +500%§!\n§GBuild / assembly / shipyard speed +500% | Building & district cost -50%§!\n§BShip damage / fire rate / range / hull / shields / armor +500% | Ship upkeep -50%§!\n§BJump range +300% | Naval capacity +500% | Stability +25 | Leader level +4§!\n§GEach resource cap +500,000 (each of the 14 resources is counted separately) | One-time gift: 50,000 of each of the 14 resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 5 fleets | year 20 full Tempest - 10 fleets | Storm attack multiplier x8§!"
- xiaohui_gift_3_tt: "Affection tier 10x · Silver Echo — Shared Melody\n§GResearch / unity / nanites +1000% | Job output +1000%§!\n§GBuild / assembly / shipyard speed +1000% | Building & district cost -90%§!\n§BShip damage / fire rate / range / hull / shields / armor +1000% | Ship upkeep -90%§!\n§BJump range +600% | Naval capacity +1000% | Stability +40 | Leader level +6§!\n§GEach resource cap +1,000,000 (each of the 14 resources is counted separately) | One-time gift: 100,000 of each of the 14 resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 10 fleets | year 20 full Tempest - 20 fleets | Storm attack multiplier x20§!"
- xiaohui_gift_4_tt: "Affection tier 100x · Silver Echo — Deep Bond\n§GResearch / unity / nanites +10000% | Job output +10000%§!\n§GBuild / assembly / shipyard speed +10000% | Building & district cost -99%§!\n§BShip damage / fire rate / range / hull / shields / armor +10000% | Ship upkeep -99%§!\n§BJump range +2000% | Naval capacity +10000% | Stability +60 | Leader level +8§!\n§GEach resource cap +10,000,000 (each of the 14 resources is counted separately) | One-time gift: 1,000,000 of each of the 14 resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 22 fleets | year 20 full Tempest - 45 fleets | Storm attack multiplier x300§!"
- xiaohui_gift_5_tt: "Affection tier 1000x · Silver Echo — Eternal Flame\n§GResearch / unity / nanites +100000% | Job output +100000%§!\n§GBuild / assembly / shipyard speed +100000% | Building & district cost -99.9%§!\n§BShip damage / fire rate / range / hull / shields / armor +100000% | Ship upkeep -99.9%§!\n§BJump range +5000% | Naval capacity +100000% | Stability +80 | Leader level +10§!\n§GEach resource cap +100,000,000 (each of the 14 resources is counted separately) | One-time gift: 10,000,000 of each of the 14 resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 45 fleets | year 20 full Tempest - 90 fleets | Storm attack multiplier x5000§!"
+ xiaohui_gift_0_tt: "Affection tier: no bonus · Silver Echo — Moving Forward Together\n§GResearch / unity / nanites +0% | Job output +0% | No static modifier; buildings, weapons and technologies stay at vanilla default values.§!\n§GBuild / assembly / shipyard speed +0% | Building & district cost 0%§!\n§BShip damage / fire rate / hull / shields / armor +0% | Ship upkeep -0% | Weapon range +0%§!\n§BJump range +0% | Naval capacity +0% | Stability +0 | Leader level +0§!\n§GEach resource cap +0 (the 14 resources are counted separately; all caps stay at vanilla defaults) | One-time gift: 200 influence and no resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 2 fleets | year 20 full Tempest - 3 fleets | Storm attack multiplier x1§!"
+ xiaohui_gift_1_tt: "Affection tier 1x · Silver Echo — Pure Footsteps\n§GResearch / unity / nanites +100% | Job output +100%§!\n§GBuild / assembly / shipyard speed +100% | Building & district cost -10%§!\n§BShip damage / fire rate / hull / shields / armor +100% | Ship upkeep -10% | Weapon range +10%§!\n§BJump range +100% | Naval capacity +100% | Stability +10 | Leader level +1§!\n§GEach resource cap +100,000 (each of the 14 resources is counted separately) | One-time gift: 10,000 of each of the 14 resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 2 fleets | year 20 full Tempest - 3 fleets | Storm attack multiplier x1§!"
+ xiaohui_gift_2_tt: "Affection tier 5x · Silver Echo — Gentle Touch\n§GResearch / unity / nanites +500% | Job output +500%§!\n§GBuild / assembly / shipyard speed +500% | Building & district cost -50%§!\n§BShip damage / fire rate / hull / shields / armor +500% | Ship upkeep -50% | Weapon range +20%§!\n§BJump range +300% | Naval capacity +500% | Stability +25 | Leader level +2§!\n§GEach resource cap +500,000 (each of the 14 resources is counted separately) | One-time gift: 50,000 of each of the 14 resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 5 fleets | year 20 full Tempest - 10 fleets | Storm attack multiplier x8§!"
+ xiaohui_gift_3_tt: "Affection tier 10x · Silver Echo — Shared Melody\n§GResearch / unity / nanites +1000% | Job output +1000%§!\n§GBuild / assembly / shipyard speed +1000% | Building & district cost -90%§!\n§BShip damage / fire rate / hull / shields / armor +1000% | Ship upkeep -90% | Weapon range +30%§!\n§BJump range +600% | Naval capacity +1000% | Stability +40 | Leader level +3§!\n§GEach resource cap +1,000,000 (each of the 14 resources is counted separately) | One-time gift: 100,000 of each of the 14 resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 10 fleets | year 20 full Tempest - 20 fleets | Storm attack multiplier x20§!"
+ xiaohui_gift_4_tt: "Affection tier 100x · Silver Echo — Deep Bond\n§GResearch / unity / nanites +10000% | Job output +10000%§!\n§GBuild / assembly / shipyard speed +10000% | Building & district cost -99%§!\n§BShip damage / fire rate / hull / shields / armor +10000% | Ship upkeep -99% | Weapon range +50%§!\n§BJump range +2000% | Naval capacity +10000% | Stability +60 | Leader level +4§!\n§GEach resource cap +10,000,000 (each of the 14 resources is counted separately) | One-time gift: 1,000,000 of each of the 14 resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 22 fleets | year 20 full Tempest - 45 fleets | Storm attack multiplier x300§!"
+ xiaohui_gift_5_tt: "Affection tier 1000x · Silver Echo — Eternal Flame\n§GResearch / unity / nanites +100000% | Job output +100000%§!\n§GBuild / assembly / shipyard speed +100000% | Building & district cost -99.9%§!\n§BShip damage / fire rate / hull / shields / armor +100000% | Ship upkeep -99.9% | Weapon range +80%§!\n§BJump range +5000% | Naval capacity +100000% | Stability +80 | Leader level +5§!\n§GEach resource cap +100,000,000 (each of the 14 resources is counted separately) | One-time gift: 10,000,000 of each of the 14 resources | Capacity first, the resources the next day§!\n§RDisaster: year 10 half Tempest - 45 fleets | year 20 full Tempest - 90 fleets | Storm attack multiplier x5000§!"
  xiaohui_nanite_crisis_1: "§RNanite Overload (Light)§!"
  xiaohui_nanite_crisis_2: "§RNanite Overload (Moderate)§!"
  xiaohui_nanite_crisis_3: "§RNanite Overload (Severe)§!"
@@ -292,10 +292,10 @@
  policy_nanite_military_offensive_desc: "§GShip weapon damage: +20%§!\n§GShip fire rate: +15%§!"
 
  policy_nanite_military_defensive: "§BGuard our home§!"
- policy_nanite_military_defensive_desc: "§GShip armor: +15 additive +25%§!\n§GPlanet stability: +2§!"
+ policy_nanite_military_defensive_desc: "§GShip armor: +40%§!\n§GPlanet stability: +2§!"
 
  policy_nanite_military_balanced: "§WShield and sword alike§!"
- policy_nanite_military_balanced_desc: "§GShip weapon damage: +10%§!\n§GShip armor: +5 additive +10%§!"
+ policy_nanite_military_balanced_desc: "§GShip weapon damage: +10%§!\n§GShip armor: +15%§!"
 
  policy_nanite_population: "§YHymn of Life§!"
  policy_nanite_population_desc: "§YHow will you raise tomorrow's hope?§!\nLet it grow on its own, or shape it slowly into the best it can be."
@@ -319,7 +319,7 @@
  policy_nanite_diplomacy_desc: "§PWhen other voices call out of the dark, do you open the door or close it?§!\nHow far it opens is a kind of gentleness too."
 
  policy_nanite_diplomacy_open: "§BOpen our arms to the galaxy§!"
- policy_nanite_diplomacy_open_desc: "§GDiplomatic weight: +20%§!\n§GTrade attractiveness: +15%§!\n§GBorder friction: -25%§!"
+ policy_nanite_diplomacy_open_desc: "§GDiplomatic weight: +20%§!\n§GTrade production: +15%§!\n§GBorder friction: -25%§!"
 
  policy_nanite_diplomacy_isolationist: "§WOur stars, our sanctuary§!"
  policy_nanite_diplomacy_isolationist_desc: "§RBorder friction: +50%§!\n§RDiplomatic weight: -10%§!\n§GStability: +5§!"
@@ -328,7 +328,7 @@
  policy_nanite_privacy_desc: "§RHow close should your hearts be?§!\nNothing held back, or a small patch of night sky each of you keeps alone."
 
  policy_nanite_privacy_shared: "§RNo walls between us§!"
- policy_nanite_privacy_shared_desc: "§GPop happiness: +10%§!\n§GUnity: +15%§!\n§GLeader level cap: +1§!"
+ policy_nanite_privacy_shared_desc: "§GPop happiness: +10%§!\n§GUnity: +15%§!\n§GLeader effective level: +1§!"
 
  policy_nanite_privacy_private: "§WStars need space to shine§!"
  policy_nanite_privacy_private_desc: "§RPop happiness: -5%§!\n§GGoverning ethics attraction: +10%§!"
@@ -391,6 +391,7 @@
  NAME_Nano_Rapid_Response_Fleet: "§WStarmail Tempest Fleet§!"
  NAME_Nano_Main_Fleet: "§BGalactic Escort Fleet§!"
  NAME_Gray_Fleet: "§REternal Bond Fleet§!"
+ NAME_Tempest_Fleet: "§RGray Tempest Fleet§!"
 
  # ==========================================
  # Modifier Names

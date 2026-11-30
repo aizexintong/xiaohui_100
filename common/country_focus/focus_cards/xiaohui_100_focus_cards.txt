@@ -70,9 +70,20 @@ xiaohui_focus_nanite_fleet = {
 			fail_text = "objective_nanite_fleet_hint"
 			success_text = "objective_nanite_fleet"
 			fleet_power > 100000
+			# 支持全系列纳米武器：只建动能/导弹线的玩家同样可以完成。
 			any_owned_ship = {
 				is_ship_class = shipclass_military
-				has_component = NANO_ENERGY_WEAPON_1
+				OR = {
+					has_component = NANO_ENERGY_WEAPON_1
+					has_component = NANO_ENERGY_WEAPON_2
+					has_component = NANO_ENERGY_WEAPON_3
+					has_component = NANO_KINETIC_WEAPON_1
+					has_component = NANO_KINETIC_WEAPON_2
+					has_component = NANO_KINETIC_WEAPON_3
+					has_component = NANO_MISSILE_WEAPON_1
+					has_component = NANO_MISSILE_WEAPON_2
+					has_component = NANO_MISSILE_WEAPON_3
+				}
 			}
 		}
 	}

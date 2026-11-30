@@ -1,54 +1,58 @@
 # ==========================================
 # 小灰100% 建筑图标定义
-# 所有图标尺寸：52×52 DDS
+# 所有图标尺寸：544×544 DDS
 # 放置路径：gfx/interface/icons/buildings/
+#
+# 注意：建筑没有显式写 icon 字段时，引擎会按建筑 key 查找
+#       GFX_building_<key>。因此这里统一使用 GFX_building_* 命名，
+#       既匹配默认查找，也避免与事件图精灵（xiaohui_nanite_*）重名。
 # ==========================================
 
 spriteTypes = {
     spriteType = {
-        name = "xiaohui_nanite_research"
+        name = "GFX_building_nanite_research_lab"
         textureFile = "gfx/interface/icons/buildings/building_nanite_research_lab.dds"
         noOfFrames = 1
         alwaysTransparent = yes
     }
-    
+
     spriteType = {
-        name = "xiaohui_nanite_factory"
+        name = "GFX_building_nanite_factory"
         textureFile = "gfx/interface/icons/buildings/building_nanite_factory.dds"
         noOfFrames = 1
         alwaysTransparent = yes
     }
-    
+
     spriteType = {
-        name = "xiaohui_nanite_power_core"
+        name = "GFX_building_nanite_power_core"
         textureFile = "gfx/interface/icons/buildings/building_nanite_power_core.dds"
         noOfFrames = 1
         alwaysTransparent = yes
     }
-    
+
     spriteType = {
-        name = "xiaohui_nanite_reproduction"
+        name = "GFX_building_nanite_reproduction_center"
         textureFile = "gfx/interface/icons/buildings/building_nanite_reproduction_center.dds"
         noOfFrames = 1
         alwaysTransparent = yes
     }
-    
+
     spriteType = {
-        name = "xiaohui_nanite_command"
+        name = "GFX_building_nanite_command_center"
         textureFile = "gfx/interface/icons/buildings/building_nanite_command_center.dds"
         noOfFrames = 1
         alwaysTransparent = yes
     }
-    
+
     spriteType = {
-        name = "xiaohui_nanite_jump"
+        name = "GFX_building_nanite_jump_center"
         textureFile = "gfx/interface/icons/buildings/building_nanite_jump_center.dds"
         noOfFrames = 1
         alwaysTransparent = yes
     }
-    
+
     spriteType = {
-        name = "xiaohui_gray_temple"
+        name = "GFX_building_gray_temple"
         textureFile = "gfx/interface/icons/buildings/building_gray_temple.dds"
         noOfFrames = 1
         alwaysTransparent = yes

@@ -61,7 +61,7 @@ xiaohui_find_gray = {
 			has_country_flag = xiaohui_100_mod_active
 			has_country_flag = xiaohui_lgate_processed
 			NOT = { has_country_flag = xiaohui_find_gray_cooldown }
-			NOT = { any_country = { is_country_type = gray } }
+			NOT = { xiaohui_has_gray = yes }
 		}
 	}
 

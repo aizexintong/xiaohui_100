@@ -62,7 +62,7 @@ tech_nano_shields_1 = {
 	weight = 100
 	gateway = field_manipulation
 	modifier = {
-		ship_shield_add = 0.2
+		ship_shield_mult = 0.2
 	}
 	weight_modifier = {
 		factor = 1.5

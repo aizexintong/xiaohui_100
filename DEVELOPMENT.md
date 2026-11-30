@@ -28,6 +28,7 @@ cd xiaohui_100
 | `static_modifiers/xiaohui_100_modifiers.txt` | 六档爱意的全部数值修饰 |
 | `script_values/xiaohui_100_script_values.txt` | 档位倍率、天灾强度等公式 |
 | `scripted_effects/xiaohui_100_effects.txt` | 核心脚本效果（约 497 个块，改动需谨慎） |
+| `scripted_triggers/xiaohui_100_triggers.txt` | 通用触发器（`xiaohui_has_gray`：统一识别小灰的国家 / 领袖 / 战舰 / 陆军形态） |
 | `on_actions/xiaohui_100_actions.txt` | 开局锁定、周期检查钩子 |
 | `on_actions/xiaohui_100_portrait_actions.txt` | 立绘相关钩子 |
 | `buildings/xiaohui_100_buildings.txt` | 7 座建筑 |
@@ -59,7 +60,7 @@ cd xiaohui_100
 
 ### 本地化 `localisation/`
 
-9 个语言目录，各 395 个 key，必须保持完全一致。编码 **UTF-8 with BOM**。
+9 个语言目录，各 397 个 key，必须保持完全一致。编码 **UTF-8 with BOM**。
 
 ## 关键设计决策
 

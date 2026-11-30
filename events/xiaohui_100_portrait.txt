@@ -40,7 +40,12 @@ country_event = {
     trigger = {
         OR = {
             is_country_type = gray
-            any_owned_leader = { has_leader_flag = gray_leader }
+            any_owned_leader = {
+                OR = {
+                    has_leader_flag = gray_leader
+                    has_trait = leader_trait_governor_gray
+                }
+            }
         }
     }
 
@@ -63,6 +68,19 @@ country_event = {
             every_owned_leader = {
                 change_leader_portrait = xiaohui_gray
             }
+        }
+        # 只要该国确实领有小灰，就写入永久标记：
+        # 后续 gray 国家被销毁（玩家招募小灰）时，不再靠国家类型判断是否已获得。
+        if = {
+            limit = {
+                any_owned_leader = {
+                    OR = {
+                        has_leader_flag = gray_leader
+                        has_trait = leader_trait_governor_gray
+                    }
+                }
+            }
+            set_country_flag = xiaohui_gray_obtained
         }
     }
 }
@@ -110,6 +128,21 @@ country_event = {
                 }
             }
             change_leader_portrait = xiaohui_gray
+        }
+        # 小灰正式加入玩家（官员领袖形态）时写入永久标记。
+        # gray 类型国家自己创建统治者时也会触发本事件，但那时她还没有
+        # gray_leader 标记、且作用域仍是 gray 国家，因此不会误写。
+        if = {
+            limit = {
+                OR = {
+                    from = { has_leader_flag = gray_leader }
+                    AND = {
+                        NOT = { is_country_type = gray }
+                        from = { has_trait = leader_trait_governor_gray }
+                    }
+                }
+            }
+            set_country_flag = xiaohui_gray_obtained
         }
     }
 }
@@ -168,9 +201,10 @@ country_event = {
                 change_leader_portrait = xiaohui_gray
             }
         }
-        # 小灰之国还没建立（原版链没走完）：有限次重试
+        # 小灰尚未到手（无论是 gray 国家、领袖、战舰还是陆军形态）：有限次重试。
+        # 旧版只检查 gray 国家，玩家把她招募为领袖/战舰/陆军后仍会空转重试 40 次。
         if = {
-            limit = { NOT = { any_country = { is_country_type = gray } } }
+            limit = { NOT = { xiaohui_has_gray = yes } }
             if = {
                 limit = { NOT = { is_variable_set = xiaohui_gray_portrait_retry } }
                 set_variable = { which = xiaohui_gray_portrait_retry value = 0 }

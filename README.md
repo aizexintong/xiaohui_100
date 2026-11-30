@@ -212,7 +212,7 @@ python source/tools/build_assets.py --check
 - ⚖️ **平衡调整** — `common/static_modifiers/`、`common/script_values/` 是主要调节点
 - 📜 **新增事件** — `events/xiaohui_100_events.txt`
 
-**本地化约定**：9 个语言文件的 key 必须保持完全一致（当前各 395 个 key）。新增文本时请同步全部 9 个文件，缺失的键会导致游戏内显示原始 key。
+**本地化约定**：9 个语言文件的 key 必须保持完全一致（当前各 397 个 key）。新增文本时请同步全部 9 个文件，缺失的键会导致游戏内显示原始 key。
 
 ---
 

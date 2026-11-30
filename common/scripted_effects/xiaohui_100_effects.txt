@@ -332,6 +332,9 @@ xiaohui_clear_raiders = {
 			every_controlled_fleet = { destroy_fleet = this }
 			destroy_country = yes
 		}
+		# 国家销毁后同步清掉全局事件目标，避免旧目标残留导致下一次
+		# xiaohui_raider_setup 误判「叛军国家仍然存在」而不再重建。
+		clear_global_event_target = xiaohui_raider_country
 	}
 }
 
@@ -962,7 +965,17 @@ xiaohui_doom_unleash_full = {
 
 # 全银河风暴（原 100.46）：100.5 叙事/惩罚 + 全银河风暴
 xiaohui_doom_unleash_storm = {
-	country_event = { id = xiaohui_100.5 }
+	# 若全天灾危机尚未触发，借用 100.5 的叙事与惩罚；
+	# 打上临时标记让 100.5 跳过「全天灾舰队」投放，
+	# 避免百年风暴与全天灾在同一天叠加两套舰队。
+	# 100.5 本身仍会正常投入全银河风暴（由下面一行负责）。
+	if = {
+		limit = { NOT = { has_country_flag = xiaohui_crisis_triggered } }
+		# 用 1 天限时标记跨过事件排队：100.5 的 immediate 里读取并清除它。
+		# 不用普通国家标记，避免事件因故未执行时永久压制之后的全天灾。
+		set_timed_country_flag = { flag = xiaohui_storm_narrative_only days = 1 }
+		country_event = { id = xiaohui_100.5 }
+	}
 	xiaohui_unleash_tempest_storm = yes
 	set_timed_country_flag = { flag = xiaohui_disaster_cooldown days = 180 }
 }
@@ -1049,34 +1062,45 @@ xiaohui_end_crisis = {
 # 最终觉醒：小灰赠予的纳米舰队
 # ==========================================
 xiaohui_give_nano_fleet = {
-	capital_scope = { save_event_target_as = xiaohui_fleet_location }
-	create_fleet = {
-		name = NAME_Gray_Fleet
-		settings = {
-			can_upgrade = no
-			can_change_composition = no
-			can_change_leader = no
-			uses_naval_capacity = no
-			spawn_debris = no
-		}
-		effect = {
-			set_owner = root
-			create_ship = { name = NAME_Gray_Flagship design = NAME_Gray_Flagship prefix = no upgradable = no }
-			create_ship = { name = NAME_Nano_Battleship design = NAME_Nano_Battleship prefix = no upgradable = no }
-			create_ship = { name = NAME_Nano_Battleship design = NAME_Nano_Battleship prefix = no upgradable = no }
-			create_ship = { name = NAME_Nano_Cruiser design = NAME_Nano_Cruiser prefix = no upgradable = no }
-			create_ship = { name = NAME_Nano_Cruiser design = NAME_Nano_Cruiser prefix = no upgradable = no }
-			create_ship = { name = NAME_Nano_Cruiser design = NAME_Nano_Cruiser prefix = no upgradable = no }
-			create_ship = { name = NAME_Nano_Destroyer design = NAME_Nano_Destroyer prefix = no upgradable = no }
-			create_ship = { name = NAME_Nano_Destroyer design = NAME_Nano_Destroyer prefix = no upgradable = no }
-			create_ship = { name = NAME_Nano_Destroyer design = NAME_Nano_Destroyer prefix = no upgradable = no }
-			create_ship = { name = NAME_Nano_Destroyer design = NAME_Nano_Destroyer prefix = no upgradable = no }
-			create_ship = { name = NAME_Nano_Corvette design = NAME_Nano_Corvette prefix = no upgradable = no }
-			create_ship = { name = NAME_Nano_Corvette design = NAME_Nano_Corvette prefix = no upgradable = no }
-			create_ship = { name = NAME_Nano_Corvette design = NAME_Nano_Corvette prefix = no upgradable = no }
-			create_ship = { name = NAME_Nano_Corvette design = NAME_Nano_Corvette prefix = no upgradable = no }
-			create_ship = { name = NAME_Nano_Corvette design = NAME_Nano_Corvette prefix = no upgradable = no }
-			set_location = event_target:xiaohui_fleet_location
+	# 优先在首都投放；无首都时（例如控制台在异常作用域调用）退回到任意自有星球，
+	# 避免 capital_scope 无效导致整段舰队发放静默失败。
+	if = {
+		limit = { exists = capital_scope }
+		capital_scope = { save_event_target_as = xiaohui_fleet_location }
+	}
+	else = {
+		random_owned_planet = { save_event_target_as = xiaohui_fleet_location }
+	}
+	if = {
+		limit = { exists = event_target:xiaohui_fleet_location }
+		create_fleet = {
+			name = NAME_Gray_Fleet
+			settings = {
+				can_upgrade = no
+				can_change_composition = no
+				can_change_leader = no
+				uses_naval_capacity = no
+				spawn_debris = no
+			}
+			effect = {
+				set_owner = root
+				create_ship = { name = NAME_Gray_Flagship design = NAME_Gray_Flagship prefix = no }
+				create_ship = { name = NAME_Nano_Battleship design = NAME_Nano_Battleship prefix = no }
+				create_ship = { name = NAME_Nano_Battleship design = NAME_Nano_Battleship prefix = no }
+				create_ship = { name = NAME_Nano_Cruiser design = NAME_Nano_Cruiser prefix = no }
+				create_ship = { name = NAME_Nano_Cruiser design = NAME_Nano_Cruiser prefix = no }
+				create_ship = { name = NAME_Nano_Cruiser design = NAME_Nano_Cruiser prefix = no }
+				create_ship = { name = NAME_Nano_Destroyer design = NAME_Nano_Destroyer prefix = no }
+				create_ship = { name = NAME_Nano_Destroyer design = NAME_Nano_Destroyer prefix = no }
+				create_ship = { name = NAME_Nano_Destroyer design = NAME_Nano_Destroyer prefix = no }
+				create_ship = { name = NAME_Nano_Destroyer design = NAME_Nano_Destroyer prefix = no }
+				create_ship = { name = NAME_Nano_Corvette design = NAME_Nano_Corvette prefix = no }
+				create_ship = { name = NAME_Nano_Corvette design = NAME_Nano_Corvette prefix = no }
+				create_ship = { name = NAME_Nano_Corvette design = NAME_Nano_Corvette prefix = no }
+				create_ship = { name = NAME_Nano_Corvette design = NAME_Nano_Corvette prefix = no }
+				create_ship = { name = NAME_Nano_Corvette design = NAME_Nano_Corvette prefix = no }
+				set_location = event_target:xiaohui_fleet_location
+			}
 		}
 	}
 }

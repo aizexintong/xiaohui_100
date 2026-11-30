@@ -473,7 +473,6 @@ achievement_nanite_master_complete = {
 achievement_nanite_empire_complete = {
     country_nanites_produces_mult = 0.5
     country_resource_max_nanites_add = 500000
-    country_nanites_produces_mult = 0.3
 }
 
 # 小灰的伴侣成就
@@ -541,9 +540,11 @@ xiaohui_nanofusion_observed = {
 }
 
 # 纳米回声追踪
+# ship_sensor_range_add / ship_hyperlane_range_add 是整数型修正，
+# 写 0.3 / 0.2 会被引擎截断为 0，等于完全不生效；这里改为 +2 / +2。
 xiaohui_nanoecho_traced = {
-    ship_sensor_range_add = 0.3
-    ship_hyperlane_range_add = 0.2
+    ship_sensor_range_add = 2
+    ship_hyperlane_range_add = 2
     country_resource_max_astral_threads_add = 50000
 }
 
