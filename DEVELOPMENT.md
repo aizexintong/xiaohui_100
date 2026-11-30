@@ -60,7 +60,7 @@ cd xiaohui_100
 
 ### 本地化 `localisation/`
 
-9 个语言目录，各 397 个 key，必须保持完全一致。编码 **UTF-8 with BOM**。
+9 个语言目录，各 426 个 key，必须保持完全一致。编码 **UTF-8 with BOM**。
 
 ## 关键设计决策
 

@@ -544,3 +544,38 @@
  NANO_SENSOR_SET_DESC: "Распределённая нанитовая решётка, расширяющая радиус сенсоров и гипермагистралей.\n§LОна смотрит чуть дальше вперёд, чтобы тебе досталось меньше тёмных дорог.§!"
  NANO_JUMP_DRIVE_SET: "Нано-прыжковый привод"
  NANO_JUMP_DRIVE_SET_DESC: "FTL-привод, складывающий само пространство-время так, что между системами остаётся лишь один шаг.\n§LГде бы ты ни был в галактике, он указывает в одну и ту же сторону.§!"
+
+ # ==========================================
+ # Additions: focus card IDs, titan cannon set, remaining resource caps
+ # ==========================================
+ xiaohui_focus_nanite_research: "$objective_nanite_research$"
+ xiaohui_focus_nanite_research_desc: "$objective_nanite_research_desc$"
+ xiaohui_focus_nanite_fleet: "$objective_nanite_fleet$"
+ xiaohui_focus_nanite_fleet_desc: "$objective_nanite_fleet_desc$"
+ xiaohui_focus_nanite_buildings: "$objective_nanite_buildings$"
+ xiaohui_focus_nanite_buildings_desc: "$objective_nanite_buildings_desc$"
+ xiaohui_focus_gray_memory: "$objective_gray_memory$"
+ xiaohui_focus_gray_memory_desc: "$objective_gray_memory_desc$"
+ xiaohui_focus_final_awakening: "$objective_final_awakening$"
+ xiaohui_focus_final_awakening_desc: "$objective_final_awakening_desc$"
+ xiaohui_focus_nanite_master: "$achievement_nanite_master$"
+ xiaohui_focus_nanite_master_desc: "$achievement_nanite_master_desc$"
+ xiaohui_focus_nanite_empire: "$achievement_nanite_empire$"
+ xiaohui_focus_nanite_empire_desc: "$achievement_nanite_empire_desc$"
+ xiaohui_focus_gray_partner: "$achievement_gray_partner$"
+ xiaohui_focus_gray_partner_desc: "$achievement_gray_partner_desc$"
+ xiaohui_focus_nanite_admiral: "$achievement_nanite_admiral$"
+ xiaohui_focus_nanite_admiral_desc: "$achievement_nanite_admiral_desc$"
+ xiaohui_focus_nanite_architect: "$achievement_nanite_architect$"
+ xiaohui_focus_nanite_architect_desc: "$achievement_nanite_architect_desc$"
+
+ NANO_TITAN_WEAPON_SET: "Нанитовое титановое орудие"
+ NANO_TITAN_WEAPON_SET_DESC: "Целый нанитовый завод, сжатый в единый луч.\n§L«Если уж должно быть такое оружие, — сказала она, — пусть оно существует только для того, чтобы уберечь тебя.»§!"
+
+ mod_country_resource_max_energy_add: "Ёмкость хранения энергии"
+ mod_country_resource_max_food_add: "Ёмкость хранения пищи"
+ mod_country_resource_max_consumer_goods_add: "Ёмкость хранения товаров"
+ mod_country_resource_max_alloys_add: "Ёмкость хранения сплавов"
+ mod_country_resource_max_sr_dark_matter_add: "Ёмкость хранения тёмной материи"
+ mod_country_resource_max_minor_artifacts_add: "Ёмкость хранения артефактов"
+ mod_country_resource_max_astral_threads_add: "Ёмкость хранения астральных нитей"

@@ -544,3 +544,38 @@
  NANO_SENSOR_SET_DESC: "Un treillis nanitique distribué qui étend la portée des capteurs et des hypervoies.\n§LElle regarde un peu plus loin devant, pour que tu marches moins de routes sombres.§!"
  NANO_JUMP_DRIVE_SET: "Moteur à saut nanitique"
  NANO_JUMP_DRIVE_SET_DESC: "Un moteur FTL qui plie l'espace-temps lui-même, ne laissant qu'un seul pas entre les systèmes.\n§LOù que tu sois dans la galaxie, il pointe toujours dans la même direction.§!"
+
+ # ==========================================
+ # Additions: focus card IDs, titan cannon set, remaining resource caps
+ # ==========================================
+ xiaohui_focus_nanite_research: "$objective_nanite_research$"
+ xiaohui_focus_nanite_research_desc: "$objective_nanite_research_desc$"
+ xiaohui_focus_nanite_fleet: "$objective_nanite_fleet$"
+ xiaohui_focus_nanite_fleet_desc: "$objective_nanite_fleet_desc$"
+ xiaohui_focus_nanite_buildings: "$objective_nanite_buildings$"
+ xiaohui_focus_nanite_buildings_desc: "$objective_nanite_buildings_desc$"
+ xiaohui_focus_gray_memory: "$objective_gray_memory$"
+ xiaohui_focus_gray_memory_desc: "$objective_gray_memory_desc$"
+ xiaohui_focus_final_awakening: "$objective_final_awakening$"
+ xiaohui_focus_final_awakening_desc: "$objective_final_awakening_desc$"
+ xiaohui_focus_nanite_master: "$achievement_nanite_master$"
+ xiaohui_focus_nanite_master_desc: "$achievement_nanite_master_desc$"
+ xiaohui_focus_nanite_empire: "$achievement_nanite_empire$"
+ xiaohui_focus_nanite_empire_desc: "$achievement_nanite_empire_desc$"
+ xiaohui_focus_gray_partner: "$achievement_gray_partner$"
+ xiaohui_focus_gray_partner_desc: "$achievement_gray_partner_desc$"
+ xiaohui_focus_nanite_admiral: "$achievement_nanite_admiral$"
+ xiaohui_focus_nanite_admiral_desc: "$achievement_nanite_admiral_desc$"
+ xiaohui_focus_nanite_architect: "$achievement_nanite_architect$"
+ xiaohui_focus_nanite_architect_desc: "$achievement_nanite_architect_desc$"
+
+ NANO_TITAN_WEAPON_SET: "Canon Titanique Nanitique"
+ NANO_TITAN_WEAPON_SET_DESC: "Une usine de nanites entière comprimée en un seul faisceau.\n§L« S’il doit exister une arme pareille, dit-elle, qu’elle n’existe que pour te garder en vie. »§!"
+
+ mod_country_resource_max_energy_add: "Capacité de stockage des crédits énergétiques"
+ mod_country_resource_max_food_add: "Capacité de stockage de la nourriture"
+ mod_country_resource_max_consumer_goods_add: "Capacité de stockage des biens de consommation"
+ mod_country_resource_max_alloys_add: "Capacité de stockage des alliages"
+ mod_country_resource_max_sr_dark_matter_add: "Capacité de stockage de matière noire"
+ mod_country_resource_max_minor_artifacts_add: "Capacité de stockage des artefacts mineurs"
+ mod_country_resource_max_astral_threads_add: "Capacité de stockage des fils astraux"

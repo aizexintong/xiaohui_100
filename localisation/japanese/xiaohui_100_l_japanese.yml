@@ -544,3 +544,38 @@
  NANO_SENSOR_SET_DESC: "分散型ナノ格子は、センサーとハイパーレーンの範囲を広げる。\n§L彼女が少し先を見てくれるから、あなたが歩く暗い道は少なくなる。§!"
  NANO_JUMP_DRIVE_SET: "ナノジャンプドライブ"
  NANO_JUMP_DRIVE_SET_DESC: "時空そのものを折り畳み、星系のあいだをただ一歩にする超光速ドライブ。\n§L銀河のどこにいても、それは同じ方を指している。§!"
+
+ # ==========================================
+ # Additions: focus card IDs, titan cannon set, remaining resource caps
+ # ==========================================
+ xiaohui_focus_nanite_research: "$objective_nanite_research$"
+ xiaohui_focus_nanite_research_desc: "$objective_nanite_research_desc$"
+ xiaohui_focus_nanite_fleet: "$objective_nanite_fleet$"
+ xiaohui_focus_nanite_fleet_desc: "$objective_nanite_fleet_desc$"
+ xiaohui_focus_nanite_buildings: "$objective_nanite_buildings$"
+ xiaohui_focus_nanite_buildings_desc: "$objective_nanite_buildings_desc$"
+ xiaohui_focus_gray_memory: "$objective_gray_memory$"
+ xiaohui_focus_gray_memory_desc: "$objective_gray_memory_desc$"
+ xiaohui_focus_final_awakening: "$objective_final_awakening$"
+ xiaohui_focus_final_awakening_desc: "$objective_final_awakening_desc$"
+ xiaohui_focus_nanite_master: "$achievement_nanite_master$"
+ xiaohui_focus_nanite_master_desc: "$achievement_nanite_master_desc$"
+ xiaohui_focus_nanite_empire: "$achievement_nanite_empire$"
+ xiaohui_focus_nanite_empire_desc: "$achievement_nanite_empire_desc$"
+ xiaohui_focus_gray_partner: "$achievement_gray_partner$"
+ xiaohui_focus_gray_partner_desc: "$achievement_gray_partner_desc$"
+ xiaohui_focus_nanite_admiral: "$achievement_nanite_admiral$"
+ xiaohui_focus_nanite_admiral_desc: "$achievement_nanite_admiral_desc$"
+ xiaohui_focus_nanite_architect: "$achievement_nanite_architect$"
+ xiaohui_focus_nanite_architect_desc: "$achievement_nanite_architect_desc$"
+
+ NANO_TITAN_WEAPON_SET: "ナノタイタン砲"
+ NANO_TITAN_WEAPON_SET_DESC: "ナノ工場ひとつ分のエネルギーを、一筋のビームに圧し込んだもの。\n§L「どうしてもこんな武器が要るなら、それはあなたを守るためだけに在って」と彼女は言った。§!"
+
+ mod_country_resource_max_energy_add: "エネルギー貯蔵上限"
+ mod_country_resource_max_food_add: "食料貯蔵上限"
+ mod_country_resource_max_consumer_goods_add: "消費財貯蔵上限"
+ mod_country_resource_max_alloys_add: "合金貯蔵上限"
+ mod_country_resource_max_sr_dark_matter_add: "暗黒物質貯蔵上限"
+ mod_country_resource_max_minor_artifacts_add: "小遺物貯蔵上限"
+ mod_country_resource_max_astral_threads_add: "星界の糸貯蔵上限"

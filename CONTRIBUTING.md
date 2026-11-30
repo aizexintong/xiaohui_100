@@ -34,7 +34,7 @@ cd xiaohui_100
 braz_por  english  french  german  japanese  korean  russian  simp_chinese  spanish
 ```
 
-**重要约定**：所有语言文件的 key 必须完全一致（目前各 397 个 key）。
+**重要约定**：所有语言文件的 key 必须完全一致（目前各 426 个 key）。
 新增文本时请同步全部 9 个文件 —— 缺失的 key 会在游戏内直接显示原始键名。
 
 各文件编码为 **UTF-8 with BOM**，请保持不变，否则游戏读不到。

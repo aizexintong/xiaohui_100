@@ -545,3 +545,49 @@
  NANO_SENSOR_SET_DESC: "分布式纳米晶格，扩展传感器与超空间航道的探测范围。\n§L她替你看得远一些，好让你少走一点夜路。§!"
  NANO_JUMP_DRIVE_SET: "纳米跳跃引擎"
  NANO_JUMP_DRIVE_SET_DESC: "折叠时空本身的超光速引擎，让星系之间只剩一步。\n§L无论你在银河的哪一端，它指的都是同一个方向。§!"
+
+ # ==========================================
+ # 补充：帝国焦点卡片本体（Focus Cards）
+ # 说明：焦点卡的 name / desc / hint / lore 字段引用的是 objective_/achievement_ 文本，
+ # 下面这组是卡片本体 ID 的备用词条（卡片 ID 若被其它系统直接引用时显示用）。
+ # ==========================================
+ xiaohui_focus_nanite_research: "§L解读她的心§!"
+ xiaohui_focus_nanite_research_desc: "$objective_nanite_research_desc$"
+ xiaohui_focus_nanite_fleet: "§B守护之翼§!"
+ xiaohui_focus_nanite_fleet_desc: "$objective_nanite_fleet_desc$"
+ xiaohui_focus_nanite_buildings: "§Y共建家园§!"
+ xiaohui_focus_nanite_buildings_desc: "$objective_nanite_buildings_desc$"
+ xiaohui_focus_gray_memory: "§W聆听过往§!"
+ xiaohui_focus_gray_memory_desc: "$objective_gray_memory_desc$"
+ xiaohui_focus_final_awakening: "§R永恒的承诺§!"
+ xiaohui_focus_final_awakening_desc: "$objective_final_awakening_desc$"
+
+ xiaohui_focus_nanite_master: "§L知心之人§!"
+ xiaohui_focus_nanite_master_desc: "$achievement_nanite_master_desc$"
+ xiaohui_focus_nanite_empire: "§W银色帝国§!"
+ xiaohui_focus_nanite_empire_desc: "$achievement_nanite_empire_desc$"
+ xiaohui_focus_gray_partner: "§R永恒的伴侣§!"
+ xiaohui_focus_gray_partner_desc: "$achievement_gray_partner_desc$"
+ xiaohui_focus_nanite_admiral: "§B星海守护者§!"
+ xiaohui_focus_nanite_admiral_desc: "$achievement_nanite_admiral_desc$"
+ xiaohui_focus_nanite_architect: "§Y筑梦之人§!"
+ xiaohui_focus_nanite_architect_desc: "$achievement_nanite_architect_desc$"
+
+ # ==========================================
+ # 补充：泰坦主炮组件集
+ # 说明：component_sets 里没有单独的 NANO_TITAN_WEAPON_SET（泰坦主炮沿用
+ #       NANO_ENERGY_WEAPON_SET），这里补一份备用词条，避免将来改用时显示原始键名。
+ # ==========================================
+ NANO_TITAN_WEAPON_SET: "纳米泰坦主炮"
+ NANO_TITAN_WEAPON_SET_DESC: "把整座纳米工厂的能量压成一束。\n§L她说：如果非要有一把这样的武器，那就让它只为护住你而存在。§!"
+
+ # ==========================================
+ # 补充：其余资源储存上限修正词条
+ # ==========================================
+ mod_country_resource_max_energy_add: "能量币储存上限"
+ mod_country_resource_max_food_add: "食物储存上限"
+ mod_country_resource_max_consumer_goods_add: "消费品储存上限"
+ mod_country_resource_max_alloys_add: "合金储存上限"
+ mod_country_resource_max_sr_dark_matter_add: "暗物质储存上限"
+ mod_country_resource_max_minor_artifacts_add: "稀世文物储存上限"
+ mod_country_resource_max_astral_threads_add: "星界丝缕储存上限"

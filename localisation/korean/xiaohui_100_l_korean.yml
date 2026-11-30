@@ -544,3 +544,38 @@
  NANO_SENSOR_SET_DESC: "분산형 나노 격자로 센서와 초공간 항로 범위를 확장합니다.\n§L그녀는 조금 더 멀리 내다봅니다, 당신이 어두운 길을 덜 걷도록.§!"
  NANO_JUMP_DRIVE_SET: "나노 점프 드라이브"
  NANO_JUMP_DRIVE_SET_DESC: "시공간 그 자체를 접어, 항성계 사이에 단 한 걸음만을 남기는 FTL 엔진.\n§L당신이 은하 어디에 있든, 그것은 늘 같은 곳을 가리킵니다.§!"
+
+ # ==========================================
+ # Additions: focus card IDs, titan cannon set, remaining resource caps
+ # ==========================================
+ xiaohui_focus_nanite_research: "$objective_nanite_research$"
+ xiaohui_focus_nanite_research_desc: "$objective_nanite_research_desc$"
+ xiaohui_focus_nanite_fleet: "$objective_nanite_fleet$"
+ xiaohui_focus_nanite_fleet_desc: "$objective_nanite_fleet_desc$"
+ xiaohui_focus_nanite_buildings: "$objective_nanite_buildings$"
+ xiaohui_focus_nanite_buildings_desc: "$objective_nanite_buildings_desc$"
+ xiaohui_focus_gray_memory: "$objective_gray_memory$"
+ xiaohui_focus_gray_memory_desc: "$objective_gray_memory_desc$"
+ xiaohui_focus_final_awakening: "$objective_final_awakening$"
+ xiaohui_focus_final_awakening_desc: "$objective_final_awakening_desc$"
+ xiaohui_focus_nanite_master: "$achievement_nanite_master$"
+ xiaohui_focus_nanite_master_desc: "$achievement_nanite_master_desc$"
+ xiaohui_focus_nanite_empire: "$achievement_nanite_empire$"
+ xiaohui_focus_nanite_empire_desc: "$achievement_nanite_empire_desc$"
+ xiaohui_focus_gray_partner: "$achievement_gray_partner$"
+ xiaohui_focus_gray_partner_desc: "$achievement_gray_partner_desc$"
+ xiaohui_focus_nanite_admiral: "$achievement_nanite_admiral$"
+ xiaohui_focus_nanite_admiral_desc: "$achievement_nanite_admiral_desc$"
+ xiaohui_focus_nanite_architect: "$achievement_nanite_architect$"
+ xiaohui_focus_nanite_architect_desc: "$achievement_nanite_architect_desc$"
+
+ NANO_TITAN_WEAPON_SET: "나노 타이탄 주포"
+ NANO_TITAN_WEAPON_SET_DESC: "나노 공장 하나의 에너지를 단 한 줄기의 빔으로 압축했습니다.\n§L"이런 무기가 꼭 있어야 한다면, 당신을 지키는 데에만 쓰이게 해"라고 그녀가 말했습니다.§!"
+
+ mod_country_resource_max_energy_add: "에너지 저장 상한"
+ mod_country_resource_max_food_add: "식량 저장 상한"
+ mod_country_resource_max_consumer_goods_add: "소비재 저장 상한"
+ mod_country_resource_max_alloys_add: "합금 저장 상한"
+ mod_country_resource_max_sr_dark_matter_add: "암흑 물질 저장 상한"
+ mod_country_resource_max_minor_artifacts_add: "소형 유물 저장 상한"
+ mod_country_resource_max_astral_threads_add: "성계 실타래 저장 상한"

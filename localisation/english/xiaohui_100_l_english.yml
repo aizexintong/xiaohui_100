@@ -544,3 +544,38 @@
  NANO_SENSOR_SET_DESC: "A distributed nanite lattice that extends sensor and hyperlane range.\n§LShe looks a little further ahead, so you walk fewer dark roads.§!"
  NANO_JUMP_DRIVE_SET: "Nanite Jump Drive"
  NANO_JUMP_DRIVE_SET_DESC: "An FTL drive that folds spacetime itself, leaving only one step between systems.\n§LWherever you are in the galaxy, it points the same way.§!"
+
+ # ==========================================
+ # Additions: focus card IDs, titan cannon set, remaining resource caps
+ # ==========================================
+ xiaohui_focus_nanite_research: "$objective_nanite_research$"
+ xiaohui_focus_nanite_research_desc: "$objective_nanite_research_desc$"
+ xiaohui_focus_nanite_fleet: "$objective_nanite_fleet$"
+ xiaohui_focus_nanite_fleet_desc: "$objective_nanite_fleet_desc$"
+ xiaohui_focus_nanite_buildings: "$objective_nanite_buildings$"
+ xiaohui_focus_nanite_buildings_desc: "$objective_nanite_buildings_desc$"
+ xiaohui_focus_gray_memory: "$objective_gray_memory$"
+ xiaohui_focus_gray_memory_desc: "$objective_gray_memory_desc$"
+ xiaohui_focus_final_awakening: "$objective_final_awakening$"
+ xiaohui_focus_final_awakening_desc: "$objective_final_awakening_desc$"
+ xiaohui_focus_nanite_master: "$achievement_nanite_master$"
+ xiaohui_focus_nanite_master_desc: "$achievement_nanite_master_desc$"
+ xiaohui_focus_nanite_empire: "$achievement_nanite_empire$"
+ xiaohui_focus_nanite_empire_desc: "$achievement_nanite_empire_desc$"
+ xiaohui_focus_gray_partner: "$achievement_gray_partner$"
+ xiaohui_focus_gray_partner_desc: "$achievement_gray_partner_desc$"
+ xiaohui_focus_nanite_admiral: "$achievement_nanite_admiral$"
+ xiaohui_focus_nanite_admiral_desc: "$achievement_nanite_admiral_desc$"
+ xiaohui_focus_nanite_architect: "$achievement_nanite_architect$"
+ xiaohui_focus_nanite_architect_desc: "$achievement_nanite_architect_desc$"
+
+ NANO_TITAN_WEAPON_SET: "Nanite Titan Cannon"
+ NANO_TITAN_WEAPON_SET_DESC: "A whole nanite foundry squeezed into a single beam.\n§LShe said: if there must be a weapon like this, let it exist only to keep you safe.§!"
+
+ mod_country_resource_max_energy_add: "Energy Credits Storage Capacity"
+ mod_country_resource_max_food_add: "Food Storage Capacity"
+ mod_country_resource_max_consumer_goods_add: "Consumer Goods Storage Capacity"
+ mod_country_resource_max_alloys_add: "Alloys Storage Capacity"
+ mod_country_resource_max_sr_dark_matter_add: "Dark Matter Storage Capacity"
+ mod_country_resource_max_minor_artifacts_add: "Minor Artifacts Storage Capacity"
+ mod_country_resource_max_astral_threads_add: "Astral Threads Storage Capacity"
